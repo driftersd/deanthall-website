@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 import {
   Menu,
   X,
@@ -8,6 +9,7 @@ import {
   FileText,
   Download,
   ExternalLink,
+  Send,
 } from "lucide-react";
 
 // CDN URLs for the two images used on this site (photo + CogniMap logo)
@@ -15,6 +17,9 @@ const DEAN_PHOTO =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663092514217/4DUwqJqxrA4PfU6PEa9PvU/dean-hall_0cd99a96.jpeg";
 const COGNIMAP_LOGO =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663092514217/4DUwqJqxrA4PfU6PEa9PvU/cognimap-logo_8b949f15.png";
+
+const CV_PDF_URL =
+  "https://d2xsxph8kpxj0f.cloudfront.net/310519663092514217/4DUwqJqxrA4PfU6PEa9PvU/DeanHall_CV_6c76b221.pdf";
 
 const NAV_SECTIONS = [
   "about",
@@ -26,9 +31,47 @@ const NAV_SECTIONS = [
   "connect",
 ];
 
+type ContactForm = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+};
+
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [form, setForm] = useState<ContactForm>({
+    name: "",
+    email: "",
+    subject: "General Inquiry",
+    message: "",
+  });
+  const [formSending, setFormSending] = useState(false);
+
+  const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.name || !form.email || !form.message) {
+      toast.error("Please fill in all required fields.");
+      return;
+    }
+    setFormSending(true);
+    // Compose mailto link with form data
+    const subject = encodeURIComponent(`[${form.subject}] Message from ${form.name}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nSubject: ${form.subject}\n\n${form.message}`
+    );
+    window.location.href = `mailto:dean@deanthall.com?subject=${subject}&body=${body}`;
+    setTimeout(() => {
+      setFormSending(false);
+      setForm({ name: "", email: "", subject: "General Inquiry", message: "" });
+      toast.success("Your email client has been opened. Thank you for reaching out!");
+    }, 1000);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -732,14 +775,28 @@ export default function Home() {
                     Full CV
                   </h3>
                   <p className="text-muted-foreground">
-                    A detailed CV is available upon request. Please contact me
-                    directly to receive the most current version.
+                    Download the current version of my CV as a PDF.
                   </p>
-                  <div className="pt-4">
-                    <a href="mailto:dean@deanthall.com?subject=CV%20Request">
-                      <Button size="lg" className="text-base px-6 py-4">
+                  <div className="pt-4 flex flex-col sm:flex-row gap-3">
+                    <a
+                      href={CV_PDF_URL}
+                      download="DeanHall_CV.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button size="lg" className="text-base px-6 py-4 w-full sm:w-auto">
                         <Download className="w-5 h-5 mr-2" />
-                        Request CV
+                        Download CV (PDF)
+                      </Button>
+                    </a>
+                    <a
+                      href={CV_PDF_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button variant="outline" size="lg" className="text-base px-6 py-4 w-full sm:w-auto">
+                        <ExternalLink className="w-5 h-5 mr-2" />
+                        View CV
                       </Button>
                     </a>
                   </div>
@@ -886,54 +943,128 @@ export default function Home() {
               talk.
             </p>
 
+            {/* Contact Form */}
             <div className="pt-8">
               <div className="bg-muted/50 border border-border rounded-lg p-8 space-y-6">
                 <h3
                   className="text-2xl font-semibold text-foreground"
                   style={{ fontFamily: "Georgia, serif" }}
                 >
-                  Get in Touch
+                  Send a Message
                 </h3>
                 <p className="text-muted-foreground">
-                  Reach out to discuss collaboration, speaking engagements, or
-                  research partnerships.
+                  Reach out to discuss collaboration, speaking engagements, research partnerships, or media inquiries.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 pt-2">
-                  <a href="mailto:dean@deanthall.com">
-                    <Button size="lg" className="text-lg px-8 py-6 w-full sm:w-auto">
-                      Email Me
-                    </Button>
-                  </a>
-                  <a
-                    href="https://deanthall.substack.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button
-                      variant="outline"
-                      size="lg"
-                      className="text-lg px-8 py-6 w-full sm:w-auto"
+                <form onSubmit={handleFormSubmit} className="space-y-4">
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div className="flex flex-col gap-1">
+                      <label htmlFor="name" className="text-sm font-medium text-foreground">
+                        Name <span className="text-accent">*</span>
+                      </label>
+                      <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        required
+                        value={form.name}
+                        onChange={handleFormChange}
+                        placeholder="Your full name"
+                        className="w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label htmlFor="email" className="text-sm font-medium text-foreground">
+                        Email <span className="text-accent">*</span>
+                      </label>
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        required
+                        value={form.email}
+                        onChange={handleFormChange}
+                        placeholder="your@email.com"
+                        className="w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                      />
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <label htmlFor="subject" className="text-sm font-medium text-foreground">
+                      Subject
+                    </label>
+                    <select
+                      id="subject"
+                      name="subject"
+                      value={form.subject}
+                      onChange={handleFormChange}
+                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                     >
-                      <ExternalLink className="w-5 h-5 mr-2" />
-                      Substack
-                    </Button>
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/deanthallsd"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                      <option value="General Inquiry">General Inquiry</option>
+                      <option value="Speaking Engagement">Speaking Engagement</option>
+                      <option value="Research Collaboration">Research Collaboration</option>
+                      <option value="Media / Press">Media / Press</option>
+                      <option value="Teaching / Academic">Teaching / Academic</option>
+                      <option value="CogniMap / Alumbra">CogniMap / Alumbra</option>
+                    </select>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <label htmlFor="message" className="text-sm font-medium text-foreground">
+                      Message <span className="text-accent">*</span>
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      required
+                      rows={5}
+                      value={form.message}
+                      onChange={handleFormChange}
+                      placeholder="Tell me about your project, question, or inquiry..."
+                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none"
+                    />
+                  </div>
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-2">
                     <Button
-                      variant="outline"
+                      type="submit"
                       size="lg"
-                      className="text-lg px-8 py-6 w-full sm:w-auto"
+                      disabled={formSending}
+                      className="text-base px-8 py-4"
                     >
-                      <ExternalLink className="w-5 h-5 mr-2" />
-                      LinkedIn
+                      <Send className="w-4 h-4 mr-2" />
+                      {formSending ? "Opening email..." : "Send Message"}
                     </Button>
-                  </a>
-                </div>
+                    <p className="text-sm text-muted-foreground">
+                      Or email directly:{" "}
+                      <a href="mailto:dean@deanthall.com" className="text-accent hover:underline">
+                        dean@deanthall.com
+                      </a>
+                    </p>
+                  </div>
+                </form>
               </div>
+            </div>
+
+            {/* Social Links */}
+            <div className="pt-4 flex flex-col sm:flex-row gap-4">
+              <a
+                href="https://deanthall.substack.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button variant="outline" size="lg" className="text-base px-6 py-4 w-full sm:w-auto">
+                  <ExternalLink className="w-5 h-5 mr-2" />
+                  Substack
+                </Button>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/deanthallsd"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button variant="outline" size="lg" className="text-base px-6 py-4 w-full sm:w-auto">
+                  <ExternalLink className="w-5 h-5 mr-2" />
+                  LinkedIn
+                </Button>
+              </a>
             </div>
           </div>
         </div>
