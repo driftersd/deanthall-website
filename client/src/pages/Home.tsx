@@ -713,6 +713,36 @@ export default function Home() {
               </div>
             </div>
 
+            {/* Despertar */}
+            <div className="mt-8 bg-muted/50 border border-border rounded-lg p-8">
+              <div className="flex items-start gap-4">
+                <BookOpen className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h3
+                      className="text-2xl font-semibold text-foreground"
+                      style={{ fontFamily: "Georgia, serif" }}
+                    >
+                      Despertar
+                    </h3>
+                    <span className="text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded bg-muted text-muted-foreground">
+                      Album
+                    </span>
+                  </div>
+                  <p className="text-sm text-muted-foreground font-medium">Dean T. Hall — Sociological Concepts through Sonic Praxis</p>
+                  <p className="text-foreground">
+                    <em>Despertar</em> is a concept album that teaches core sociological
+                    ideas through music — translating theory into lived sound. Each track
+                    engages a distinct sociological concept, using sonic praxis as a
+                    pedagogical tool to make abstract frameworks accessible, embodied,
+                    and emotionally resonant. The album reflects Dean's commitment to
+                    education as a practice of freedom and his belief that knowledge
+                    should be felt, not just read.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             {/* Substack */}
             <div className="mt-8 bg-muted/50 border border-border rounded-lg p-8">
               <div className="flex items-start gap-4">
