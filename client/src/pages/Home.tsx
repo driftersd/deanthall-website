@@ -28,6 +28,7 @@ const NAV_SECTIONS = [
   "writing",
   "cv",
   "speaking",
+  "press",
   "connect",
 ];
 
@@ -37,6 +38,42 @@ type ContactForm = {
   subject: string;
   message: string;
 };
+
+type FormErrors = {
+  name?: string;
+  email?: string;
+  message?: string;
+};
+
+const PRESS_ITEMS = [
+  {
+    outlet: "CSUSM News",
+    date: "May 11, 2023",
+    title: "Showing Resilience in Face of Tragedy",
+    description:
+      "A profile of Dean Hall's journey from incarceration to becoming the first in his family to graduate from college, and his work with Project Rebound at California State University San Marcos.",
+    url: "https://news.csusm.edu/showing-resilience-in-face-of-tragedy/",
+    type: "Feature Article",
+  },
+  {
+    outlet: "1000 Hours Outside Podcast",
+    date: "April 16, 2025",
+    title: "Nature Is Ready and Prepared to Be Our Ally",
+    description:
+      "Dean Hall speaks with host Ginny Yurich about the healing power of purpose, the wildness of adventure, and the surprising role nature played in his recovery and transformation.",
+    url: "https://open.spotify.com/episode/2Q01cBB6IL9Wl5wNRe7q8R",
+    type: "Podcast",
+  },
+  {
+    outlet: "Academia.edu — SDSU",
+    date: "2025–2026",
+    title: "Research Papers & Working Papers",
+    description:
+      "Dean's academic working papers — including \"Belief in Election Conspiracies: The Interplay of Evangelical Identity and Alienation in Democratic Trust\" and \"Gay Gentrification: A Case Study of the 1993 Transition in Atlanta's Northeast Neighborhoods\" — are available on his Academia.edu profile.",
+    url: "https://sdsu.academia.edu/DeanHall",
+    type: "Academic Profile",
+  },
+];
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -48,15 +85,55 @@ export default function Home() {
     message: "",
   });
   const [formSending, setFormSending] = useState(false);
+  const [formErrors, setFormErrors] = useState<FormErrors>({});
+  const [formTouched, setFormTouched] = useState<Record<string, boolean>>({});
+
+  const validateField = (name: string, value: string): string | undefined => {
+    if (name === "name") {
+      if (!value.trim()) return "Name is required.";
+      if (value.trim().length < 2) return "Name must be at least 2 characters.";
+    }
+    if (name === "email") {
+      if (!value.trim()) return "Email address is required.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "Please enter a valid email address.";
+    }
+    if (name === "message") {
+      if (!value.trim()) return "Message is required.";
+      if (value.trim().length < 10) return "Message must be at least 10 characters.";
+    }
+    return undefined;
+  };
 
   const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (formTouched[name]) {
+      const error = validateField(name, value);
+      setFormErrors((prev) => ({ ...prev, [name]: error }));
+    }
+  };
+
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormTouched((prev) => ({ ...prev, [name]: true }));
+    const error = validateField(name, value);
+    setFormErrors((prev) => ({ ...prev, [name]: error }));
   };
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) {
-      toast.error("Please fill in all required fields.");
+    // Validate all fields on submit
+    const nameError = validateField("name", form.name);
+    const emailError = validateField("email", form.email);
+    const messageError = validateField("message", form.message);
+    const errors: FormErrors = {};
+    if (nameError) errors.name = nameError;
+    if (emailError) errors.email = emailError;
+    if (messageError) errors.message = messageError;
+    setFormErrors(errors);
+    setFormTouched({ name: true, email: true, message: true });
+    if (Object.keys(errors).length > 0) {
+      toast.error("Please fix the errors below before sending.");
       return;
     }
     setFormSending(true);
@@ -69,6 +146,8 @@ export default function Home() {
     setTimeout(() => {
       setFormSending(false);
       setForm({ name: "", email: "", subject: "General Inquiry", message: "" });
+      setFormErrors({});
+      setFormTouched({});
       toast.success("Your email client has been opened. Thank you for reaching out!");
     }, 1000);
   };
@@ -911,10 +990,58 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Press & Media Section ── */}
+      <section id="press" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
+        <div className="max-w-4xl mx-auto">
+          <h2
+            className="text-4xl sm:text-5xl font-bold text-foreground mb-4"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
+            Press &amp; Media
+          </h2>
+          <p className="text-lg text-muted-foreground mb-10">
+            For media inquiries, interview requests, or press materials, please use the contact form below or email{" "}
+            <a href="mailto:dean@deanthall.com" className="text-accent hover:underline">dean@deanthall.com</a>.
+          </p>
+          <div className="space-y-6">
+            {PRESS_ITEMS.map((item) => (
+              <a
+                key={item.url}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block bg-background border border-border rounded-lg p-6 hover:border-foreground/30 hover:shadow-md transition-all"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded bg-muted text-muted-foreground">
+                      {item.type}
+                    </span>
+                    <span className="text-sm font-medium text-foreground">{item.outlet}</span>
+                  </div>
+                  <span className="text-sm text-muted-foreground flex-shrink-0">{item.date}</span>
+                </div>
+                <h3
+                  className="text-xl font-semibold text-foreground mb-2 group-hover:underline"
+                  style={{ fontFamily: "Georgia, serif" }}
+                >
+                  {item.title}
+                </h3>
+                <p className="text-base text-muted-foreground leading-relaxed">{item.description}</p>
+                <div className="mt-3 flex items-center gap-1 text-sm text-accent font-medium">
+                  <ExternalLink size={14} />
+                  <span>Read more</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── Connect Section ── */}
       <section
         id="connect"
-        className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30"
+        className="py-20 px-4 sm:px-6 lg:px-8"
       >
         <div className="max-w-4xl mx-auto">
           <h2
@@ -965,12 +1092,17 @@ export default function Home() {
                         id="name"
                         name="name"
                         type="text"
-                        required
                         value={form.name}
                         onChange={handleFormChange}
+                        onBlur={handleBlur}
                         placeholder="Your full name"
-                        className="w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                        className={`w-full rounded-md border px-3 py-2 text-base text-foreground placeholder:text-muted-foreground bg-background focus:outline-none focus:ring-2 focus:ring-ring transition-colors ${
+                          formErrors.name ? "border-destructive focus:ring-destructive/30" : "border-input"
+                        }`}
                       />
+                      {formErrors.name && (
+                        <p className="text-sm text-destructive mt-1">{formErrors.name}</p>
+                      )}
                     </div>
                     <div className="flex flex-col gap-1">
                       <label htmlFor="email" className="text-sm font-medium text-foreground">
@@ -980,12 +1112,17 @@ export default function Home() {
                         id="email"
                         name="email"
                         type="email"
-                        required
                         value={form.email}
                         onChange={handleFormChange}
+                        onBlur={handleBlur}
                         placeholder="your@email.com"
-                        className="w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                        className={`w-full rounded-md border px-3 py-2 text-base text-foreground placeholder:text-muted-foreground bg-background focus:outline-none focus:ring-2 focus:ring-ring transition-colors ${
+                          formErrors.email ? "border-destructive focus:ring-destructive/30" : "border-input"
+                        }`}
                       />
+                      {formErrors.email && (
+                        <p className="text-sm text-destructive mt-1">{formErrors.email}</p>
+                      )}
                     </div>
                   </div>
                   <div className="flex flex-col gap-1">
@@ -1014,13 +1151,18 @@ export default function Home() {
                     <textarea
                       id="message"
                       name="message"
-                      required
                       rows={5}
                       value={form.message}
                       onChange={handleFormChange}
+                      onBlur={handleBlur}
                       placeholder="Tell me about your project, question, or inquiry..."
-                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none"
+                      className={`w-full rounded-md border px-3 py-2 text-base text-foreground placeholder:text-muted-foreground bg-background focus:outline-none focus:ring-2 focus:ring-ring resize-none transition-colors ${
+                        formErrors.message ? "border-destructive focus:ring-destructive/30" : "border-input"
+                      }`}
                     />
+                    {formErrors.message && (
+                      <p className="text-sm text-destructive mt-1">{formErrors.message}</p>
+                    )}
                   </div>
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-2">
                     <Button
