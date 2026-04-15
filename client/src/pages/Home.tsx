@@ -435,6 +435,18 @@ export default function Home() {
                     insight and practical application — creating tools that
                     serve communities working toward justice and systemic change.
                   </p>
+                  <div className="pt-2">
+                    <a
+                      href="https://cognimap.org"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button variant="outline" size="sm" className="gap-2">
+                        <ExternalLink size={14} />
+                        Visit cognimap.org
+                      </Button>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -453,8 +465,22 @@ export default function Home() {
                   community-powered mobile alert system that notifies trusted
                   contacts when users are detained by law enforcement or ICE.
                   Alumbra is a direct application of sociological insight to
-                  community safety and immigrant rights.
+                  community safety and immigrant rights. Available in 10
+                  languages including English, Spanish, Arabic, Vietnamese,
+                  Tagalog, and more.
                 </p>
+                <div className="pt-2">
+                  <a
+                    href="https://alumbra.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Button variant="outline" size="sm" className="gap-2">
+                      <ExternalLink size={14} />
+                      Visit alumbra.app
+                    </Button>
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -1213,20 +1239,47 @@ export default function Home() {
       </section>
 
       {/* ── Footer ── */}
-      <footer className="py-12 px-4 sm:px-6 lg:px-8 border-t border-border">
+      <footer className="py-12 px-4 sm:px-6 lg:px-8 border-t border-border bg-muted/20">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center text-muted-foreground">
-            <p className="text-sm">
-              © {new Date().getFullYear()} Dean T. Hall. All rights reserved.
-            </p>
-            <p className="text-sm mt-1">
-              Escondido, CA ·{" "}
-              <a
-                href="mailto:dean@deanthall.com"
-                className="hover:text-foreground transition-colors"
-              >
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-8">
+            {/* Brand */}
+            <div className="space-y-2">
+              <h3 className="font-semibold text-foreground" style={{ fontFamily: "Georgia, serif" }}>Dean T. Hall</h3>
+              <p className="text-sm text-muted-foreground">Sociologist. Writer. Founder.</p>
+              <p className="text-sm text-muted-foreground">Escondido, CA</p>
+              <a href="mailto:dean@deanthall.com" className="text-sm text-accent hover:underline block">
                 dean@deanthall.com
               </a>
+            </div>
+            {/* Site Links */}
+            <div className="space-y-2">
+              <h3 className="font-semibold text-foreground text-sm uppercase tracking-wider">Site</h3>
+              {["about", "work", "teaching", "writing", "cv", "speaking", "press", "connect"].map((s) => (
+                <button
+                  key={s}
+                  onClick={() => scrollToSection(s)}
+                  className="block text-sm text-muted-foreground hover:text-foreground transition-colors capitalize"
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+            {/* Projects & Social */}
+            <div className="space-y-2">
+              <h3 className="font-semibold text-foreground text-sm uppercase tracking-wider">Projects</h3>
+              <a href="https://cognimap.org" target="_blank" rel="noopener noreferrer" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">CogniMap → cognimap.org</a>
+              <a href="https://alumbra.app" target="_blank" rel="noopener noreferrer" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">Alumbra → alumbra.app</a>
+              <div className="pt-2">
+                <h3 className="font-semibold text-foreground text-sm uppercase tracking-wider mb-2">Follow</h3>
+                <a href="https://deanthall.substack.com" target="_blank" rel="noopener noreferrer" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">Substack</a>
+                <a href="https://www.linkedin.com/in/deanthallsd" target="_blank" rel="noopener noreferrer" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">LinkedIn</a>
+                <a href="https://sdsu.academia.edu/DeanHall" target="_blank" rel="noopener noreferrer" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">Academia.edu</a>
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-border pt-6 text-center">
+            <p className="text-sm text-muted-foreground">
+              © {new Date().getFullYear()} Dean T. Hall. All rights reserved.
             </p>
           </div>
         </div>
