@@ -1,856 +1,960 @@
-/* =============================================================
-   DEAN T. HALL — APPALACHIAN NOIR
-   Home.tsx — Single-page layout with all sections
-   Sections: Hero, About, Music, Poetry, Stories, Contact
-   Design: Cinematic, literary, dark atmosphere
-   Images: All CDN URLs from generated assets
-   ============================================================= */
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Menu,
+  X,
+  ChevronDown,
+  BookOpen,
+  FileText,
+  Download,
+  ExternalLink,
+} from "lucide-react";
 
-import { useEffect, useRef, useState } from "react";
-import Navigation from "@/components/Navigation";
-import OrnamentDivider from "@/components/OrnamentDivider";
-import { Music, BookOpen, FileText, Mail, ChevronDown, Play } from "lucide-react";
+// CDN URLs for the two images used on this site (photo + CogniMap logo)
+const DEAN_PHOTO =
+  "https://d2xsxph8kpxj0f.cloudfront.net/310519663092514217/4DUwqJqxrA4PfU6PEa9PvU/dean-hall_0cd99a96.jpeg";
+const COGNIMAP_LOGO =
+  "https://d2xsxph8kpxj0f.cloudfront.net/310519663092514217/4DUwqJqxrA4PfU6PEa9PvU/cognimap-logo_8b949f15.png";
 
-// CDN URLs for generated visual assets
-const ASSETS = {
-  heroBg: "https://d2xsxph8kpxj0f.cloudfront.net/310519663092514217/4DUwqJqxrA4PfU6PEa9PvU/dean_hero_bg-Pv4en9sbrzDA4AHo6X222v.webp",
-  musicBg: "https://d2xsxph8kpxj0f.cloudfront.net/310519663092514217/4DUwqJqxrA4PfU6PEa9PvU/dean_music_bg-62hgx3HSN6hfkc8SU7r84v.webp",
-  poetryBg: "https://d2xsxph8kpxj0f.cloudfront.net/310519663092514217/4DUwqJqxrA4PfU6PEa9PvU/dean_poetry_bg-Y8NXJ4D6Lse9zsPj4TmXsn.webp",
-  portrait: "https://d2xsxph8kpxj0f.cloudfront.net/310519663092514217/4DUwqJqxrA4PfU6PEa9PvU/dean_about_portrait-BVGC3DLmMrsdKX7Mcwtpe2.webp",
-  storiesBg: "https://d2xsxph8kpxj0f.cloudfront.net/310519663092514217/4DUwqJqxrA4PfU6PEa9PvU/dean_stories_bg-FryNsYxHxKyhGHpfVCsVet.webp",
-};
-
-// Song list for the music section
-const SONGS = [
-  { title: "Cold Hard Rain", album: "Hallowed Ground", year: "2016" },
-  { title: "Hallowed Ground", album: "Hallowed Ground", year: "2016" },
-  { title: "Black Sun", album: "Hallowed Ground", year: "2016" },
-  { title: "Where Are All The Angels?", album: "Hallowed Ground", year: "2016" },
-  { title: "Nourishment to the Gods", album: "Hallowed Ground", year: "2016" },
-  { title: "A Little Travelin' Song", album: "Hallowed Ground", year: "2016" },
-  { title: "Waiting for Willie", album: "Hallowed Ground", year: "2016" },
-  { title: "Moving Forward", album: "Hallowed Ground", year: "2016" },
+const NAV_SECTIONS = [
+  "about",
+  "work",
+  "teaching",
+  "writing",
+  "cv",
+  "speaking",
+  "connect",
 ];
-
-// Poetry excerpts
-const POEMS = [
-  {
-    title: "Hallowed Ground",
-    excerpt:
-      "Days pass by, while the earth\nReeks of hate\nAnd corruption — corruption of the\nSoul in all its glorious\nRage against humanity.\n\nBut from this narrow row of inanity\nI will Fly Away, because this ain't\nMy Hallowed Ground.",
-  },
-  {
-    title: "Nourishment to the Gods",
-    excerpt:
-      "The knife plunged deep into his chest,\nAnd the gods smiled.\nProof, they said,\nOf divine devotion as the worshipers ripped\nHis heart from his gaping chest —\nAnd held high for all the devout to see.",
-  },
-];
-
-// Short story excerpt
-const STORY_EXCERPT = {
-  title: "You Can't Get There From Here",
-  text: `I was daydreaming out my kitchen window, staring at the new I-64 road construction, when Ray yanked the guitar from my hands to show me how to properly make the Hendrix chord. "You can't get there from here," he said with a wry chuckle. A partially-lit Lucky Strike bounced in Ray's mouth as he prattled through the sound of each note in the chord, while he raked his thumb-pick over the strings on his Gretsch Country Gentleman.
-
-Guitar lessons were hard to come by in Grayson, Kentucky, during the 60s and 70s. Life lessons even more so. A restless spirit and a healthy dose of childhood curiosity often conflict with worldviews limited by fundamentalist religion and cultural mobility.`,
-};
-
-// Scroll reveal hook (inline for simplicity)
-function useReveal() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    const reveals = el.querySelectorAll(".reveal");
-    reveals.forEach((r) => observer.observe(r));
-    if (el.classList.contains("reveal")) observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  return ref;
-}
-
-// Contact form state
-interface FormState {
-  name: string;
-  email: string;
-  message: string;
-  sent: boolean;
-}
 
 export default function Home() {
-  const aboutRef = useReveal();
-  const musicRef = useReveal();
-  const poetryRef = useReveal();
-  const storiesRef = useReveal();
-  const contactRef = useReveal();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
-  const [form, setForm] = useState<FormState>({
-    name: "",
-    email: "",
-    message: "",
-    sent: false,
-  });
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ["home", ...NAV_SECTIONS];
+      const scrollPosition = window.scrollY + 100;
 
-  const handleFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setForm((prev) => ({ ...prev, sent: true }));
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const { offsetTop, offsetHeight } = element;
+          if (
+            scrollPosition >= offsetTop &&
+            scrollPosition < offsetTop + offsetHeight
+          ) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+      setMobileMenuOpen(false);
+    }
   };
 
   return (
-    <div className="min-h-screen" style={{ background: "oklch(0.12 0.01 80)" }}>
-      <Navigation />
-
-      {/* ═══════════════════════════════════════════════════════
-          HERO SECTION
-          Full-bleed cinematic image with Ken Burns zoom
-          ═══════════════════════════════════════════════════════ */}
-      <section
-        id="home"
-        className="relative h-screen overflow-hidden flex items-center"
-      >
-        {/* Background image with Ken Burns */}
-        <div className="absolute inset-0 overflow-hidden">
-          <img
-            src={ASSETS.heroBg}
-            alt="Dean T. Hall — Blues Musician"
-            className="w-full h-full object-cover ken-burns"
-            style={{ transformOrigin: "center center" }}
-          />
-          {/* Gradient overlays for text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.12_0.01_80/0.85)] via-[oklch(0.12_0.01_80/0.5)] to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.12_0.01_80/0.8)] via-transparent to-[oklch(0.12_0.01_80/0.3)]" />
-        </div>
-
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full">
-          <div className="max-w-2xl">
-            <p
-              className="section-label mb-6"
-              style={{ animationDelay: "0.2s" }}
+    <div className="min-h-screen bg-background">
+      {/* ── Navigation ── */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <button
+              onClick={() => scrollToSection("home")}
+              className="text-xl font-bold text-foreground hover:text-accent transition-colors tracking-tight"
+              style={{ fontFamily: "Georgia, serif" }}
             >
-              Official Site
-            </p>
-            <h1
-              className="font-display text-6xl md:text-7xl lg:text-8xl font-light leading-[0.95] mb-6"
-              style={{
-                color: "oklch(0.90 0.03 85)",
-                fontFamily: "'Cormorant Garamond', serif",
-              }}
-            >
-              Dean
-              <br />
-              <span style={{ color: "oklch(0.72 0.12 75)" }}>T.</span> Hall
-            </h1>
-            <p
-              className="text-lg md:text-xl font-light leading-relaxed mb-10"
-              style={{
-                color: "oklch(0.72 0.025 85)",
-                fontFamily: "'Source Serif 4', serif",
-                fontStyle: "italic",
-                maxWidth: "480px",
-              }}
-            >
-              Blues-rock singer, songwriter, musician, producer,
-              and part-time poet — Middle Tennessee.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <button
-                onClick={() => {
-                  document.querySelector("#music")?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="font-ui text-xs tracking-widest px-8 py-3 border transition-all duration-300"
-                style={{
-                  borderColor: "oklch(0.52 0.10 195)",
-                  color: "oklch(0.52 0.10 195)",
-                  background: "transparent",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.52 0.10 195)";
-                  (e.currentTarget as HTMLButtonElement).style.color = "oklch(0.12 0.01 80)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.background = "transparent";
-                  (e.currentTarget as HTMLButtonElement).style.color = "oklch(0.52 0.10 195)";
-                }}
-              >
-                Hear the Music
-              </button>
-              <button
-                onClick={() => {
-                  document.querySelector("#about")?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="font-ui text-xs tracking-widest px-8 py-3 border transition-all duration-300"
-                style={{
-                  borderColor: "oklch(0.90 0.03 85 / 0.3)",
-                  color: "oklch(0.75 0.025 85)",
-                  background: "transparent",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = "oklch(0.90 0.03 85 / 0.6)";
-                  (e.currentTarget as HTMLButtonElement).style.color = "oklch(0.90 0.03 85)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = "oklch(0.90 0.03 85 / 0.3)";
-                  (e.currentTarget as HTMLButtonElement).style.color = "oklch(0.75 0.025 85)";
-                }}
-              >
-                About Dean
-              </button>
-            </div>
-          </div>
-        </div>
+              Dean T. Hall
+            </button>
 
-        {/* Scroll indicator */}
-        <button
-          onClick={() => document.querySelector("#about")?.scrollIntoView({ behavior: "smooth" })}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-50 hover:opacity-100 transition-opacity"
-          style={{ color: "oklch(0.90 0.03 85)" }}
-        >
-          <span className="font-ui text-[0.6rem] tracking-widest">Scroll</span>
-          <ChevronDown size={16} className="animate-bounce" />
-        </button>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════
-          ABOUT SECTION
-          Split layout: portrait left, text right
-          ═══════════════════════════════════════════════════════ */}
-      <section id="about" ref={aboutRef} className="py-24 lg:py-32">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-            {/* Portrait */}
-            <div className="reveal relative">
-              <div
-                className="relative overflow-hidden"
-                style={{ aspectRatio: "3/4", maxHeight: "600px" }}
-              >
-                <img
-                  src={ASSETS.portrait}
-                  alt="Dean T. Hall"
-                  className="w-full h-full object-cover object-top"
-                  style={{ filter: "grayscale(20%) contrast(1.05)" }}
-                />
-                {/* Vignette */}
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse at center, transparent 50%, oklch(0.12 0.01 80 / 0.6) 100%)",
-                  }}
-                />
-                {/* Gold accent border */}
-                <div
-                  className="absolute bottom-0 left-0 w-16 h-1"
-                  style={{ background: "oklch(0.72 0.12 75)" }}
-                />
-              </div>
-            </div>
-
-            {/* Text */}
-            <div className="reveal" style={{ transitionDelay: "0.15s" }}>
-              <p className="section-label mb-4">About</p>
-              <h2
-                className="font-display text-5xl lg:text-6xl font-light mb-8 leading-tight"
-                style={{ color: "oklch(0.90 0.03 85)" }}
-              >
-                You Can't Get There
-                <br />
-                <span style={{ fontStyle: "italic", color: "oklch(0.72 0.12 75)" }}>
-                  From Here
-                </span>
-              </h2>
-
-              <div
-                className="space-y-5 text-base leading-relaxed"
-                style={{
-                  color: "oklch(0.72 0.025 85)",
-                  fontFamily: "'Source Serif 4', serif",
-                }}
-              >
-                <p>
-                  Dean T. Hall is a blues-rock singer, songwriter, musician, producer,
-                  and part-time poet living in Middle Tennessee. His passions are blues,
-                  civil rights, equality, and social justice.
-                </p>
-                <p>
-                  He holds a degree in Philosophy from MTSU and is completing a degree
-                  in music business at MTSU's College of Media and Entertainment.
-                  Growing up in Grayson, Kentucky — a small town where guitar lessons
-                  were hard to come by — Dean found his way to the stage through
-                  restless curiosity and sheer determination.
-                </p>
-                <p>
-                  A short-lived football scholarship to the University of Kentucky got
-                  him out of Grayson. Hard-to-come-by guitar lessons, countless hours
-                  of practice, and three CDs worth of songs have since taken him around
-                  the world a few times.
-                </p>
-                <p
-                  style={{
-                    fontStyle: "italic",
-                    color: "oklch(0.60 0.02 85)",
-                    borderLeft: "2px solid oklch(0.72 0.12 75)",
-                    paddingLeft: "1.25rem",
-                  }}
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex space-x-8">
+              {NAV_SECTIONS.map((section) => (
+                <button
+                  key={section}
+                  onClick={() => scrollToSection(section)}
+                  className={`capitalize text-sm font-medium transition-colors ${
+                    activeSection === section
+                      ? "text-foreground border-b border-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
                 >
-                  "The best aspect of life comes by way of personal experience; the
-                  second best is sharing that experience with someone else."
-                </p>
-              </div>
-
-              <OrnamentDivider className="my-8" />
-
-              <div className="flex gap-12">
-                {[
-                  { label: "Albums", value: "3" },
-                  { label: "Years Playing", value: "40+" },
-                  { label: "Home", value: "Tennessee" },
-                ].map((stat) => (
-                  <div key={stat.label}>
-                    <p
-                      className="font-display text-3xl font-semibold"
-                      style={{ color: "oklch(0.72 0.12 75)" }}
-                    >
-                      {stat.value}
-                    </p>
-                    <p
-                      className="font-ui text-[0.6rem] tracking-widest mt-1"
-                      style={{ color: "oklch(0.52 0.10 195)" }}
-                    >
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════
-          MUSIC SECTION
-          Full-bleed background with song list
-          ═══════════════════════════════════════════════════════ */}
-      <section id="music" ref={musicRef} className="relative py-24 lg:py-32 overflow-hidden">
-        {/* Background */}
-        <div className="absolute inset-0">
-          <img
-            src={ASSETS.musicBg}
-            alt="Music"
-            className="w-full h-full object-cover"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to right, oklch(0.12 0.01 80 / 0.97) 0%, oklch(0.12 0.01 80 / 0.85) 50%, oklch(0.12 0.01 80 / 0.6) 100%)",
-            }}
-          />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="max-w-3xl">
-            <div className="reveal">
-              <p className="section-label mb-4">Discography</p>
-              <h2
-                className="font-display text-5xl lg:text-6xl font-light mb-4 leading-tight"
-                style={{ color: "oklch(0.90 0.03 85)" }}
-              >
-                Hallowed Ground
-              </h2>
-              <p
-                className="text-base leading-relaxed mb-12"
-                style={{
-                  color: "oklch(0.65 0.02 85)",
-                  fontFamily: "'Source Serif 4', serif",
-                  fontStyle: "italic",
-                  maxWidth: "520px",
-                }}
-              >
-                An eleven-song journey through the metaphysical ore of Appalachian
-                Christian fundamentalism, Deep South racism, drugs, deceit,
-                disappointment, and death — and the lighter side of life.
-              </p>
-            </div>
-
-            {/* Song list */}
-            <div className="space-y-0">
-              {SONGS.map((song, i) => (
-                <div
-                  key={song.title}
-                  className="reveal flex items-center justify-between py-4 border-b group cursor-pointer"
-                  style={{
-                    borderColor: "oklch(1 0 0 / 0.08)",
-                    transitionDelay: `${i * 0.06}s`,
-                  }}
-                >
-                  <div className="flex items-center gap-5">
-                    <span
-                      className="font-ui text-[0.6rem] tracking-widest w-6"
-                      style={{ color: "oklch(0.40 0.01 85)" }}
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <p
-                        className="font-display text-lg font-medium group-hover:text-[oklch(0.72_0.12_75)] transition-colors duration-300"
-                        style={{ color: "oklch(0.85 0.03 85)" }}
-                      >
-                        {song.title}
-                      </p>
-                      <p
-                        className="font-ui text-[0.6rem] tracking-widest"
-                        style={{ color: "oklch(0.45 0.01 85)" }}
-                      >
-                        {song.album}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <span
-                      className="font-ui text-[0.6rem] tracking-widest"
-                      style={{ color: "oklch(0.40 0.01 85)" }}
-                    >
-                      {song.year}
-                    </span>
-                    <div
-                      className="w-8 h-8 rounded-full border flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                      style={{ borderColor: "oklch(0.52 0.10 195)" }}
-                    >
-                      <Play
-                        size={10}
-                        style={{ color: "oklch(0.52 0.10 195)" }}
-                        fill="oklch(0.52 0.10 195)"
-                      />
-                    </div>
-                  </div>
-                </div>
+                  {section === "cv" ? "CV" : section}
+                </button>
               ))}
             </div>
 
-            <div className="reveal mt-10" style={{ transitionDelay: "0.5s" }}>
-              <a
-                href="https://www.deanhall.com/music/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-ui text-xs tracking-widest inline-flex items-center gap-3 transition-colors duration-300"
-                style={{ color: "oklch(0.52 0.10 195)" }}
-              >
-                <Music size={14} />
-                View Full Archive at deanhall.com
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════
-          POETRY SECTION
-          Candlelit notebook background, poem excerpts
-          ═══════════════════════════════════════════════════════ */}
-      <section id="poetry" ref={poetryRef} className="relative py-24 lg:py-32 overflow-hidden">
-        {/* Background */}
-        <div className="absolute inset-0">
-          <img
-            src={ASSETS.poetryBg}
-            alt="Poetry"
-            className="w-full h-full object-cover"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to left, oklch(0.12 0.01 80 / 0.97) 0%, oklch(0.12 0.01 80 / 0.88) 50%, oklch(0.12 0.01 80 / 0.65) 100%)",
-            }}
-          />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="flex justify-end">
-            <div className="max-w-2xl">
-              <div className="reveal">
-                <p className="section-label mb-4">Poetry</p>
-                <h2
-                  className="font-display text-5xl lg:text-6xl font-light mb-12 leading-tight"
-                  style={{ color: "oklch(0.90 0.03 85)" }}
-                >
-                  Words from the
-                  <br />
-                  <span style={{ fontStyle: "italic", color: "oklch(0.72 0.12 75)" }}>
-                    Dark Corners
-                  </span>
-                </h2>
-              </div>
-
-              <div className="space-y-12">
-                {POEMS.map((poem, i) => (
-                  <div
-                    key={poem.title}
-                    className="reveal"
-                    style={{ transitionDelay: `${i * 0.15}s` }}
-                  >
-                    <h3
-                      className="font-display text-2xl font-semibold mb-4"
-                      style={{ color: "oklch(0.72 0.12 75)" }}
-                    >
-                      {poem.title}
-                    </h3>
-                    <pre
-                      className="text-sm leading-loose whitespace-pre-wrap"
-                      style={{
-                        fontFamily: "'Source Serif 4', serif",
-                        fontStyle: "italic",
-                        color: "oklch(0.70 0.02 85)",
-                        fontWeight: 300,
-                      }}
-                    >
-                      {poem.excerpt}
-                    </pre>
-                    <div
-                      className="mt-4 h-px w-12"
-                      style={{ background: "oklch(0.72 0.12 75 / 0.4)" }}
-                    />
-                  </div>
-                ))}
-              </div>
-
-              <div className="reveal mt-10" style={{ transitionDelay: "0.35s" }}>
-                <a
-                  href="https://www.deanhall.com/poetry/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-ui text-xs tracking-widest inline-flex items-center gap-3 transition-colors duration-300"
-                  style={{ color: "oklch(0.52 0.10 195)" }}
-                >
-                  <BookOpen size={14} />
-                  Read More Poetry at deanhall.com
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════
-          SHORT STORIES SECTION
-          Appalachian road background, story excerpt
-          ═══════════════════════════════════════════════════════ */}
-      <section id="stories" ref={storiesRef} className="relative py-24 lg:py-32 overflow-hidden">
-        {/* Background */}
-        <div className="absolute inset-0">
-          <img
-            src={ASSETS.storiesBg}
-            alt="Short Stories"
-            className="w-full h-full object-cover"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to bottom, oklch(0.12 0.01 80 / 0.7) 0%, oklch(0.12 0.01 80 / 0.85) 50%, oklch(0.12 0.01 80 / 0.95) 100%)",
-            }}
-          />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="reveal">
-              <p className="section-label mb-4">Short Stories</p>
-              <h2
-                className="font-display text-5xl lg:text-6xl font-light mb-8 leading-tight"
-                style={{ color: "oklch(0.90 0.03 85)" }}
-              >
-                {STORY_EXCERPT.title}
-              </h2>
-            </div>
-
-            <div
-              className="reveal"
-              style={{ transitionDelay: "0.15s" }}
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 text-foreground"
+              aria-label="Toggle menu"
             >
-              <div
-                className="text-base leading-loose text-left space-y-4 mb-10"
-                style={{
-                  fontFamily: "'Source Serif 4', serif",
-                  color: "oklch(0.68 0.02 85)",
-                  fontWeight: 300,
-                }}
-              >
-                {STORY_EXCERPT.text.split("\n\n").map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
-                <p
-                  style={{
-                    fontStyle: "italic",
-                    color: "oklch(0.50 0.015 85)",
-                  }}
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+
+          {/* Mobile Navigation */}
+          {mobileMenuOpen && (
+            <div className="md:hidden py-4 space-y-2 border-t border-border">
+              {NAV_SECTIONS.map((section) => (
+                <button
+                  key={section}
+                  onClick={() => scrollToSection(section)}
+                  className="block w-full text-left px-4 py-2 capitalize text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted rounded-md transition-colors"
                 >
-                  — Continue reading at deanhall.com
+                  {section === "cv" ? "CV" : section}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </nav>
+
+      {/* ── Hero Section ── */}
+      <section id="home" className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Text Content */}
+            <div className="space-y-6 order-2 md:order-1">
+              <h1
+                className="text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground leading-tight"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
+                Dean T. Hall
+              </h1>
+              <p
+                className="text-2xl sm:text-3xl text-muted-foreground font-light"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
+                Sociologist. Writer. Founder.
+              </p>
+              <p className="text-lg sm:text-xl text-foreground leading-relaxed">
+                I study how belief systems shape power, belonging, and democracy
+                in American life. My work examines how ideology becomes habit
+                and how consciousness becomes a site of resistance.
+              </p>
+              <p className="text-base sm:text-lg text-foreground leading-relaxed">
+                If you're working on projects that challenge power, create space
+                for honest dialogue, or build tools for systemic change, let's
+                talk.
+              </p>
+              <div className="pt-4">
+                <Button
+                  onClick={() => scrollToSection("connect")}
+                  size="lg"
+                  className="text-lg px-8 py-6"
+                >
+                  Let's Connect
+                </Button>
+              </div>
+            </div>
+
+            {/* Photo */}
+            <div className="order-1 md:order-2">
+              <div className="relative">
+                <img
+                  src={DEAN_PHOTO}
+                  alt="Dean T. Hall"
+                  className="w-full max-w-md mx-auto rounded-lg shadow-2xl"
+                />
+              </div>
+            </div>
+          </div>
+
+          <button
+            onClick={() => scrollToSection("about")}
+            className="mt-16 mx-auto block text-muted-foreground hover:text-foreground transition-colors animate-bounce"
+            aria-label="Scroll to About"
+          >
+            <ChevronDown size={32} />
+          </button>
+        </div>
+      </section>
+
+      {/* ── About Section ── */}
+      <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
+        <div className="max-w-4xl mx-auto">
+          <h2
+            className="text-4xl sm:text-5xl font-bold text-foreground mb-8"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
+            About
+          </h2>
+          <div className="space-y-6 text-lg text-foreground leading-relaxed">
+            <p>
+              I'm a sociologist, writer, and public speaker whose work sits at
+              the intersection of politics, religion, race, and power. I study
+              belief systems — especially what I call{" "}
+              <em>American Sacred Nationalism</em> — not as abstract ideologies,
+              but as deeply embedded worldviews that shape behavior, belonging,
+              and policy in everyday life.
+            </p>
+            <p>
+              My research asks hard questions: Who gets to feel at home in
+              America? Who's left out and why? Who gets to trust the system?
+              These aren't abstract puzzles to me — they're lived realities I've
+              witnessed and survived.
+            </p>
+            <p>
+              As a formerly incarcerated scholar, I've experienced what systemic
+              exclusion looks and feels like. I grew up in North Augusta, South
+              Carolina, attended The Citadel, and came out as gay in the early
+              1990s — a moment that fundamentally changed the trajectory of my
+              life. After years of loss, addiction, and incarceration, I rebuilt
+              through recovery, education, and purpose. I became the first in my
+              family to graduate from college (CSUSM, 2023) and am completing my
+              M.A. in Sociology at San Diego State University (GPA 3.96).
+            </p>
+            <p>
+              That experience doesn't just inform my research — it drives it. I
+              bring clarity, purpose, and no-nonsense honesty into every space I
+              enter, whether it's a classroom, a conference, or a community
+              forum.
+            </p>
+            <p>
+              People describe my style as calm, direct, and fully present. I
+              don't posture or perform. I listen deeply, speak plainly, and
+              invite others to do the same. My approach is grounded in care,
+              critical thought, and a refusal to accept the world as it is when
+              we know it can be otherwise.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Work & Research Section ── */}
+      <section id="work" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <h2
+            className="text-4xl sm:text-5xl font-bold text-foreground mb-8"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
+            Work &amp; Research
+          </h2>
+          <div className="space-y-6 text-lg text-foreground leading-relaxed">
+            <p>
+              My research focuses on belief systems as lived experience —
+              particularly examining how{" "}
+              <strong>American Sacred Nationalism (ASN)</strong> functions not
+              only as a political ideology but as a 400-year religio-political
+              worldview that sacralizes violence, structures social
+              relationships, and defines who counts as a "real" American.
+            </p>
+            <p>
+              Theoretically grounded in the work of{" "}
+              <strong>Antonio Gramsci</strong>,{" "}
+              <strong>Paulo Freire</strong>, and{" "}
+              <strong>Pierre Bourdieu</strong>, my work explores how hegemonic
+              power operates through cultural institutions, how consciousness
+              can be transformed through critical pedagogy, and how social and
+              cultural capital reproduce inequality across generations. I extend
+              Du Bois's concept of the "wages of whiteness" to introduce what I
+              call the <em>theologized wages of whiteness</em> — the moral and
+              spiritual compensation that makes punitive policies feel righteous
+              to their supporters.
+            </p>
+            <p>
+              My M.A. thesis, <em>"Dismantling the Sacred Veil: American Sacred
+              Nationalism as America's Embedded Worldview"</em>, was defended at
+              SDSU in 2026. A companion article,{" "}
+              <em>"American Sacred Nationalism: Sacralized Violence and the
+              Long Liturgy of Domination"</em>, is currently under review at{" "}
+              <em>Political Theology</em>.
+            </p>
+            <p>
+              A second strand of my research examines{" "}
+              <strong>election conspiracism</strong> — specifically the
+              relationship between Evangelical identity, political alienation,
+              and democratic trust, using ANES survey data and quantitative
+              methods (OLS, logistic regression, factor and cluster analysis).
+            </p>
+            <p>
+              Earlier work as a Primary Investigator at the{" "}
+              <strong>Project Rebound Research Lab</strong> investigated food
+              insecurity at Hispanic-Serving Institutions, examining barriers to
+              CalFresh enrollment. Findings were presented at the Pacific
+              Sociological Association (2023, 2024, 2025) and published in the{" "}
+              <em>Project Rebound Journal</em>.
+            </p>
+
+            {/* CogniMap */}
+            <div className="my-12 bg-muted/50 border border-border rounded-lg p-8">
+              <div className="flex flex-col md:flex-row items-center gap-8">
+                <div className="flex-shrink-0">
+                  <img
+                    src={COGNIMAP_LOGO}
+                    alt="CogniMap Logo"
+                    className="w-32 h-32 md:w-40 md:h-40 object-contain"
+                  />
+                </div>
+                <div className="flex-1 space-y-4">
+                  <h3
+                    className="text-2xl font-bold text-foreground"
+                    style={{ fontFamily: "Georgia, serif" }}
+                  >
+                    CogniMap
+                  </h3>
+                  <p className="text-foreground">
+                    Beyond traditional academic research, I founded{" "}
+                    <strong>CogniMap</strong> (May 2025), an AI-driven research
+                    synthesis platform that maps relationships among scholarly
+                    concepts to reveal new directions for inquiry. This project
+                    reflects my commitment to bridging the gap between scholarly
+                    insight and practical application — creating tools that
+                    serve communities working toward justice and systemic change.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Alumbra */}
+            <div className="my-8 bg-muted/50 border border-border rounded-lg p-8">
+              <div className="space-y-4">
+                <h3
+                  className="text-2xl font-bold text-foreground"
+                  style={{ fontFamily: "Georgia, serif" }}
+                >
+                  Alumbra
+                </h3>
+                <p className="text-foreground">
+                  I also founded <strong>Alumbra</strong> (March 2025), a
+                  community-powered mobile alert system that notifies trusted
+                  contacts when users are detained by law enforcement or ICE.
+                  Alumbra is a direct application of sociological insight to
+                  community safety and immigrant rights.
                 </p>
               </div>
             </div>
 
-            <div className="reveal" style={{ transitionDelay: "0.3s" }}>
-              <OrnamentDivider className="my-8" />
-              <a
-                href="https://www.deanhall.com/short-stories/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-ui text-xs tracking-widest inline-flex items-center gap-3 transition-colors duration-300"
-                style={{ color: "oklch(0.52 0.10 195)" }}
+            <p>
+              My approach is rooted in the understanding that research should
+              serve those most affected by the systems we study. I'm interested
+              in work that doesn't just describe inequality, but actively
+              contributes to dismantling it.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Teaching Section ── */}
+      <section
+        id="teaching"
+        className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30"
+      >
+        <div className="max-w-4xl mx-auto">
+          <h2
+            className="text-4xl sm:text-5xl font-bold text-foreground mb-8"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
+            Teaching
+          </h2>
+          <div className="space-y-6 text-lg text-foreground leading-relaxed">
+            <p>
+              My teaching philosophy is rooted in the transformative pedagogies
+              of <strong>bell hooks</strong> and <strong>Paulo Freire</strong>.
+              I see education as a practice of freedom — a space where students
+              bring their full selves: their experiences, questions, and
+              struggles. Together, we critically examine the systems that shape
+              our lives and imagine alternatives that move us toward justice.
+            </p>
+            <p>
+              Learning in my classroom isn't about depositing information into
+              passive students; it's about cultivating critical consciousness. I
+              structure courses around problem-posing rather than
+              problem-solving, asking students not <em>what</em> to think but{" "}
+              <em>how</em> to think about power, history, and possibility.
+            </p>
+            <p>
+              Drawing from Freire's concept of <em>conscientização</em>, I
+              encourage students to interrogate how power operates, whose
+              interests are served by existing arrangements, and what
+              possibilities exist for transformation. We treat knowledge as
+              something co-created, not consumed.
+            </p>
+            <p>
+              I created <strong>The Sociological 10th Step</strong> — a
+              reflexivity tool that helps students integrate newly learned
+              sociological concepts and theories into their own lives. I provide
+              bilingual (English/Spanish) office hours and scaffolded assignment
+              support, and consistently receive strong feedback on clarity and
+              inclusivity of instruction.
+            </p>
+
+            <div className="mt-8 bg-muted/50 border border-border rounded-lg p-8">
+              <h3
+                className="text-xl font-semibold text-foreground mb-4"
+                style={{ fontFamily: "Georgia, serif" }}
               >
-                <FileText size={14} />
-                Read All Stories at deanhall.com
-              </a>
+                Courses Taught — San Diego State University
+              </h3>
+              <ul className="space-y-3 text-foreground">
+                {[
+                  {
+                    term: "Spring 2026",
+                    course: "SOC 101 — Introductory Sociology (discussion section)",
+                  },
+                  {
+                    term: "Fall 2025",
+                    course:
+                      "SOC 101 — Introductory Sociology; SOC 101/SOC 296 — Community Engagement Lab (two linked sections, ~25 students each)",
+                  },
+                  {
+                    term: "AY 2024–2025",
+                    course:
+                      "SOC 101 — Introductory Sociology, Instructor of Record (3 sections, 82 students)",
+                  },
+                ].map((item) => (
+                  <li key={item.term} className="flex flex-col sm:flex-row sm:gap-4">
+                    <span className="text-muted-foreground font-medium min-w-[120px]">
+                      {item.term}
+                    </span>
+                    <span>{item.course}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-6 bg-muted/50 border border-border rounded-lg p-8">
+              <h3
+                className="text-xl font-semibold text-foreground mb-4"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
+                Selected Guest Lectures
+              </h3>
+              <ul className="space-y-3 text-foreground">
+                {[
+                  {
+                    context: "SOC 101, SDSU (Oct 2025)",
+                    title:
+                      '"The Invisible Curriculum: How Public Schools Reproduce American Sacred Nationalism"',
+                  },
+                  {
+                    context: "SOC 101, SDSU (Sept 2025)",
+                    title:
+                      '"Your Life as Data: Autoethnography, Standpoint Epistemology, and Carnal Knowledge"',
+                  },
+                  {
+                    context: "Women, Gender & Sexuality Studies, CSUSM (Mar 2024)",
+                    title:
+                      '"Incarceration and LGBTQIA+ Experiences from a Gay Man\'s Perspective"',
+                  },
+                ].map((item) => (
+                  <li key={item.context} className="flex flex-col sm:flex-row sm:gap-4">
+                    <span className="text-muted-foreground font-medium min-w-[200px]">
+                      {item.context}
+                    </span>
+                    <span>{item.title}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p>
+              My own experience of incarceration and reentry shapes how I teach.
+              I know what it means to be written off by institutions, to be told
+              you don't belong in spaces of learning or power. That experience
+              grounds my commitment to ensuring that all students — especially
+              those historically marginalized — are recognized as knowers,
+              thinkers, and agents of change.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Writing Section ── */}
+      <section id="writing" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <h2
+            className="text-4xl sm:text-5xl font-bold text-foreground mb-8"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
+            Writing
+          </h2>
+          <div className="space-y-6 text-lg text-foreground leading-relaxed">
+            <p>
+              My writing bridges academic scholarship and public engagement,
+              translating complex sociological analysis into accessible prose
+              that speaks to a wide range of audiences. I write for scholars and
+              organizers, practitioners and citizens — anyone working to
+              understand and challenge systems of power.
+            </p>
+            <p>
+              Whether for academic journals or public forums, my goal is the
+              same: to make visible the systems that shape our lives, to ask
+              hard questions about power and belonging, and to move conversations
+              toward more just and equitable arrangements.
+            </p>
+
+            {/* Book */}
+            <div className="mt-8 bg-muted/50 border border-border rounded-lg p-8">
+              <div className="flex items-start gap-4">
+                <BookOpen className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
+                <div className="space-y-3">
+                  <h3
+                    className="text-2xl font-semibold text-foreground"
+                    style={{ fontFamily: "Georgia, serif" }}
+                  >
+                    Book
+                  </h3>
+                  <div>
+                    <p className="font-semibold text-foreground">
+                      The 12 Steps for the Rest of Us: Honesty, Responsibility,
+                      and a Practical Path to Living in Alignment
+                    </p>
+                    <p className="text-muted-foreground text-base mt-1">
+                      Dean T. Hall — Independently published, 2026
+                    </p>
+                    <p className="mt-3 text-foreground">
+                      A reframing of the Twelve Steps as a universal moral
+                      technology — not just for people in recovery, but for
+                      anyone tired of repeating the same patterns. The book
+                      argues that the Steps are a structured practice of
+                      accountability, repair, and honest self-examination that
+                      our culture desperately needs.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Academic Publications */}
+            <div className="mt-8 bg-muted/50 border border-border rounded-lg p-8">
+              <div className="flex items-start gap-4">
+                <FileText className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
+                <div className="space-y-4 w-full">
+                  <h3
+                    className="text-2xl font-semibold text-foreground"
+                    style={{ fontFamily: "Georgia, serif" }}
+                  >
+                    Academic Publications
+                  </h3>
+                  <ul className="space-y-4 text-foreground">
+                    {[
+                      {
+                        citation:
+                          'Hall, D. (2026). "Serving Hungry College Students: An Investigation into Barriers to CalFresh at a Hispanic-Serving University." Project Rebound Journal.',
+                        status: "Published",
+                      },
+                      {
+                        citation:
+                          'Hall, D. (2026). "American Sacred Nationalism: Sacralized Violence and the Long Liturgy of Domination." Political Theology.',
+                        status: "Under Review",
+                      },
+                      {
+                        citation:
+                          'Hall, D. (2026). "The Precautionary Principle of Dignity: Toward a Freirean Ethics for Human-AI Collaboration." AI & Society.',
+                        status: "Under Review",
+                      },
+                    ].map((pub) => (
+                      <li key={pub.citation} className="flex flex-col gap-1">
+                        <p className="text-sm leading-relaxed">{pub.citation}</p>
+                        <span
+                          className={`text-xs font-medium px-2 py-0.5 rounded-full w-fit ${
+                            pub.status === "Published"
+                              ? "bg-green-100 text-green-800"
+                              : "bg-amber-100 text-amber-800"
+                          }`}
+                        >
+                          {pub.status}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Substack */}
+            <div className="mt-8 bg-muted/50 border border-border rounded-lg p-8">
+              <div className="flex items-start gap-4">
+                <ExternalLink className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
+                <div className="space-y-3">
+                  <h3
+                    className="text-2xl font-semibold text-foreground"
+                    style={{ fontFamily: "Georgia, serif" }}
+                  >
+                    Structure and Biography — Substack
+                  </h3>
+                  <p className="text-foreground">
+                    My Substack newsletter connects the personal, the
+                    structural, and the political. Recent essays include:{" "}
+                    <em>
+                      "Not With Theory, With Stone: American Sacred Nationalism,
+                      Cultural Hegemony, and the Monument at the Center of
+                      Everything"
+                    </em>
+                    ;{" "}
+                    <em>
+                      "God Outranks Everyone: What Pete Hegseth Just Told Us
+                      About America"
+                    </em>
+                    ; and{" "}
+                    <em>
+                      "The Checklist and the Body: On Othering, Formation, and
+                      What Happens Underneath."
+                    </em>
+                  </p>
+                  <a
+                    href="https://deanthall.substack.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-accent hover:underline font-medium"
+                  >
+                    Read on Substack <ExternalLink size={16} />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          CONTACT SECTION
-          Dark surface, simple form
-          ═══════════════════════════════════════════════════════ */}
-      <section
-        id="contact"
-        ref={contactRef}
-        className="py-24 lg:py-32"
-        style={{ background: "oklch(0.16 0.012 80)" }}
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-16 items-start">
-            {/* Left: Info */}
-            <div className="reveal">
-              <p className="section-label mb-4">Get in Touch</p>
-              <h2
-                className="font-display text-5xl lg:text-6xl font-light mb-8 leading-tight"
-                style={{ color: "oklch(0.90 0.03 85)" }}
-              >
-                Say Hello
-              </h2>
-              <p
-                className="text-base leading-relaxed mb-10"
-                style={{
-                  fontFamily: "'Source Serif 4', serif",
-                  color: "oklch(0.65 0.02 85)",
-                  maxWidth: "400px",
-                }}
-              >
-                Whether you want to talk music, book a show, discuss poetry,
-                or just share a story — Dean would love to hear from you.
-                Sit back, relax, and enjoy yourself. It's relatively free.
-              </p>
+      {/* ── CV Section ── */}
+      <section id="cv" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
+        <div className="max-w-4xl mx-auto">
+          <h2
+            className="text-4xl sm:text-5xl font-bold text-foreground mb-8"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
+            Curriculum Vitae
+          </h2>
+          <div className="space-y-8 text-lg text-foreground leading-relaxed">
 
-              <div className="space-y-4">
+            {/* Education */}
+            <div>
+              <h3
+                className="text-2xl font-semibold text-foreground mb-4 border-b border-border pb-2"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
+                Education
+              </h3>
+              <ul className="space-y-4">
                 {[
-                  { label: "Official Site", value: "deanhall.com", href: "https://www.deanhall.com" },
-                  { label: "Facebook", value: "facebook.com/deanhallmusic", href: "https://www.facebook.com" },
-                ].map((link) => (
-                  <div key={link.label} className="flex items-center gap-4">
-                    <span
-                      className="font-ui text-[0.6rem] tracking-widest w-24"
-                      style={{ color: "oklch(0.45 0.01 85)" }}
-                    >
-                      {link.label}
-                    </span>
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm teal-underline transition-colors duration-300"
-                      style={{
-                        fontFamily: "'Source Serif 4', serif",
-                        color: "oklch(0.52 0.10 195)",
-                      }}
-                    >
-                      {link.value}
-                    </a>
+                  {
+                    degree: "M.A. Sociology (expected May 2026)",
+                    institution: "San Diego State University",
+                    detail:
+                      'Thesis: "Dismantling the Sacred Veil: American Sacred Nationalism as America\'s Embedded Worldview" — GPA 3.96',
+                  },
+                  {
+                    degree: "B.A. Social Sciences (Dec 2023)",
+                    institution: "California State University San Marcos",
+                    detail:
+                      "Psychology (primary) | Communications & Political Science (secondary) — First in family to graduate from college",
+                  },
+                ].map((ed) => (
+                  <li key={ed.degree} className="flex flex-col gap-1">
+                    <span className="font-semibold">{ed.degree}</span>
+                    <span className="text-muted-foreground">{ed.institution}</span>
+                    <span className="text-base">{ed.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Skills */}
+            <div>
+              <h3
+                className="text-2xl font-semibold text-foreground mb-4 border-b border-border pb-2"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
+                Skills &amp; Methods
+              </h3>
+              <div className="grid sm:grid-cols-2 gap-6">
+                {[
+                  {
+                    category: "Quantitative Methods",
+                    items: "OLS, Logistic, Factor & Cluster Analysis (R, Stata)",
+                  },
+                  {
+                    category: "Qualitative Methods",
+                    items: "Thematic Coding, Grounded Theory (MAXQDA, NVivo)",
+                  },
+                  {
+                    category: "Mixed Methods",
+                    items: "Survey design, cognitive interviewing, critical-theory analysis",
+                  },
+                  {
+                    category: "Technical",
+                    items: "Python, JavaScript/React, SQL, Supabase, Firebase, Git/GitHub",
+                  },
+                  {
+                    category: "Languages",
+                    items: "English (native), Spanish (professional fluency)",
+                  },
+                  {
+                    category: "Public Engagement",
+                    items: "Bilingual content creation, public speaking, op-ed writing",
+                  },
+                ].map((skill) => (
+                  <div key={skill.category}>
+                    <p className="font-semibold text-base">{skill.category}</p>
+                    <p className="text-muted-foreground text-base">{skill.items}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Right: Form */}
-            <div className="reveal" style={{ transitionDelay: "0.15s" }}>
-              {form.sent ? (
-                <div
-                  className="p-8 border text-center"
-                  style={{
-                    borderColor: "oklch(0.72 0.12 75 / 0.3)",
-                    background: "oklch(0.20 0.01 80)",
-                  }}
-                >
-                  <p
-                    className="font-display text-2xl mb-3"
-                    style={{ color: "oklch(0.72 0.12 75)" }}
+            {/* Affiliations */}
+            <div>
+              <h3
+                className="text-2xl font-semibold text-foreground mb-4 border-b border-border pb-2"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
+                Professional Affiliations
+              </h3>
+              <ul className="space-y-2 text-foreground">
+                <li>American Sociological Association</li>
+                <li>Pacific Sociological Association</li>
+                <li>Project Rebound Fellow</li>
+              </ul>
+            </div>
+
+            {/* Download */}
+            <div className="mt-8 bg-muted/50 border border-border rounded-lg p-8">
+              <div className="flex items-start gap-4">
+                <FileText className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
+                <div className="flex-1 space-y-4">
+                  <h3
+                    className="text-2xl font-semibold text-foreground"
+                    style={{ fontFamily: "Georgia, serif" }}
                   >
-                    Message Received
+                    Full CV
+                  </h3>
+                  <p className="text-muted-foreground">
+                    A detailed CV is available upon request. Please contact me
+                    directly to receive the most current version.
                   </p>
-                  <p
-                    className="text-sm"
-                    style={{
-                      fontFamily: "'Source Serif 4', serif",
-                      color: "oklch(0.60 0.02 85)",
-                    }}
-                  >
-                    Thank you for reaching out. Dean will be in touch.
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleFormSubmit} className="space-y-5">
-                  {[
-                    { id: "name", label: "Your Name", type: "text", placeholder: "John Doe" },
-                    { id: "email", label: "Email Address", type: "email", placeholder: "you@example.com" },
-                  ].map((field) => (
-                    <div key={field.id}>
-                      <label
-                        htmlFor={field.id}
-                        className="font-ui text-[0.6rem] tracking-widest block mb-2"
-                        style={{ color: "oklch(0.52 0.10 195)" }}
-                      >
-                        {field.label}
-                      </label>
-                      <input
-                        id={field.id}
-                        type={field.type}
-                        placeholder={field.placeholder}
-                        required
-                        value={field.id === "name" ? form.name : form.email}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            [field.id]: e.target.value,
-                          }))
-                        }
-                        className="w-full px-4 py-3 text-sm outline-none transition-all duration-300"
-                        style={{
-                          background: "oklch(0.20 0.01 80)",
-                          border: "1px solid oklch(1 0 0 / 0.1)",
-                          color: "oklch(0.90 0.03 85)",
-                          fontFamily: "'Source Serif 4', serif",
-                        }}
-                        onFocus={(e) => {
-                          e.currentTarget.style.borderColor = "oklch(0.52 0.10 195 / 0.5)";
-                        }}
-                        onBlur={(e) => {
-                          e.currentTarget.style.borderColor = "oklch(1 0 0 / 0.1)";
-                        }}
-                      />
-                    </div>
-                  ))}
-                  <div>
-                    <label
-                      htmlFor="message"
-                      className="font-ui text-[0.6rem] tracking-widest block mb-2"
-                      style={{ color: "oklch(0.52 0.10 195)" }}
-                    >
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      rows={5}
-                      placeholder="Your message..."
-                      required
-                      value={form.message}
-                      onChange={(e) =>
-                        setForm((prev) => ({ ...prev, message: e.target.value }))
-                      }
-                      className="w-full px-4 py-3 text-sm outline-none transition-all duration-300 resize-none"
-                      style={{
-                        background: "oklch(0.20 0.01 80)",
-                        border: "1px solid oklch(1 0 0 / 0.1)",
-                        color: "oklch(0.90 0.03 85)",
-                        fontFamily: "'Source Serif 4', serif",
-                      }}
-                      onFocus={(e) => {
-                        e.currentTarget.style.borderColor = "oklch(0.52 0.10 195 / 0.5)";
-                      }}
-                      onBlur={(e) => {
-                        e.currentTarget.style.borderColor = "oklch(1 0 0 / 0.1)";
-                      }}
-                    />
+                  <div className="pt-4">
+                    <a href="mailto:dean@deanthall.com?subject=CV%20Request">
+                      <Button size="lg" className="text-base px-6 py-4">
+                        <Download className="w-5 h-5 mr-2" />
+                        Request CV
+                      </Button>
+                    </a>
                   </div>
-                  <button
-                    type="submit"
-                    className="w-full font-ui text-xs tracking-widest py-4 flex items-center justify-center gap-3 transition-all duration-300"
-                    style={{
-                      background: "oklch(0.52 0.10 195)",
-                      color: "oklch(0.12 0.01 80)",
-                      border: "none",
-                    }}
-                    onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.65 0.09 195)";
-                    }}
-                    onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.52 0.10 195)";
-                    }}
-                  >
-                    <Mail size={14} />
-                    Send Message
-                  </button>
-                </form>
-              )}
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          FOOTER
-          ═══════════════════════════════════════════════════════ */}
-      <footer
-        className="py-10 border-t"
-        style={{
-          background: "oklch(0.12 0.01 80)",
-          borderColor: "oklch(1 0 0 / 0.06)",
-        }}
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p
-            className="font-display text-lg"
-            style={{ color: "oklch(0.72 0.12 75)" }}
+      {/* ── Speaking & Engagement Section ── */}
+      <section id="speaking" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <h2
+            className="text-4xl sm:text-5xl font-bold text-foreground mb-8"
+            style={{ fontFamily: "Georgia, serif" }}
           >
-            Dean T. Hall
-          </p>
-          <p
-            className="font-ui text-[0.6rem] tracking-widest"
-            style={{ color: "oklch(0.40 0.01 85)" }}
-          >
-            Blues-Rock · Middle Tennessee · © {new Date().getFullYear()}
-          </p>
-          <div className="flex gap-6">
-            {[
-              { label: "Music", href: "https://www.deanhall.com/music/" },
-              { label: "Poetry", href: "https://www.deanhall.com/poetry/" },
-              { label: "Stories", href: "https://www.deanhall.com/short-stories/" },
-            ].map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-ui text-[0.6rem] tracking-widest transition-colors duration-300"
-                style={{ color: "oklch(0.40 0.01 85)" }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.color = "oklch(0.72 0.12 75)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.color = "oklch(0.40 0.01 85)";
-                }}
+            Speaking &amp; Engagement
+          </h2>
+          <div className="space-y-6 text-lg text-foreground leading-relaxed">
+            <p>
+              I speak to diverse audiences — from academic conferences to
+              community forums — about the systems that shape belonging,
+              exclusion, and power in American life. My talks cut through
+              abstraction to address the concrete ways belief systems operate in
+              policy, institutions, and everyday interactions.
+            </p>
+            <p>
+              Whether I'm addressing scholars, practitioners, or community
+              members, my approach stays the same: direct, grounded, and focused
+              on actionable insight. I don't perform complexity; I invite
+              understanding. My presentations balance clarity with rigor,
+              offering analysis rooted in both research and lived experience.
+            </p>
+
+            <div className="my-8 bg-muted/50 border border-border rounded-lg p-8">
+              <h3
+                className="text-xl font-semibold text-foreground mb-4"
+                style={{ fontFamily: "Georgia, serif" }}
               >
-                {link.label}
+                My speaking engagements often explore:
+              </h3>
+              <ul className="space-y-2 text-foreground">
+                {[
+                  "American Sacred Nationalism as an embedded 400-year worldview",
+                  "Systemic exclusion, mass incarceration, and reentry",
+                  "Race, religion, and political belonging in America",
+                  "Election conspiracism and the erosion of democratic trust",
+                  "AI ethics and the Precautionary Principle of Dignity",
+                  "Building democratic trust and inclusive institutions",
+                ].map((topic) => (
+                  <li key={topic} className="flex items-start">
+                    <span className="mr-3 text-accent font-bold">—</span>
+                    <span>{topic}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-8 bg-muted/50 border border-border rounded-lg p-8">
+              <h3
+                className="text-xl font-semibold text-foreground mb-4"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
+                Recent Conference Presentations
+              </h3>
+              <ul className="space-y-4 text-foreground">
+                {[
+                  {
+                    event: "Dignified Learning Projects — 8th Annual Praxis in Education Conference, SDSU (Mar 2026)",
+                    title:
+                      '"Dismantling the Sacred Veil: Why American Sacred Nationalism Is Not a Movement, But an Atmosphere"',
+                  },
+                  {
+                    event: "Student Research Symposium, SDSU (Feb 2026)",
+                    title:
+                      '"The Precautionary Principle of Dignity: Towards a Freirean Ethic for Human-AI Collaboration"',
+                  },
+                  {
+                    event: "Project Rebound Research Lab Conference, Long Beach (Aug 2025)",
+                    title:
+                      '"Sacralized Violence: How American Sacred Nationalism Became America\'s Long Liturgy"',
+                  },
+                  {
+                    event: "Pacific Sociological Association, San Francisco (Mar 2025)",
+                    title:
+                      '"Belief in Election Conspiracies: The Interplay of Evangelical Identity and Alienation in Democratic Trust"',
+                  },
+                  {
+                    event: "Pacific Sociological Association, San Diego (Mar 2024)",
+                    title:
+                      '"Serving Hungry Students: Barriers to CalFresh Enrollment at a Hispanic-Serving Institution"',
+                  },
+                ].map((pres) => (
+                  <li key={pres.event} className="flex flex-col gap-1">
+                    <span className="text-muted-foreground text-base font-medium">
+                      {pres.event}
+                    </span>
+                    <span className="text-base">{pres.title}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p>
+              I bring the same energy to public dialogue that I bring to
+              teaching — calm, purposeful, and committed to honest engagement. I
+              create space for difficult conversations and invite audiences to
+              think critically about systems we often take for granted.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Connect Section ── */}
+      <section
+        id="connect"
+        className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30"
+      >
+        <div className="max-w-4xl mx-auto">
+          <h2
+            className="text-4xl sm:text-5xl font-bold text-foreground mb-8"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
+            Let's Connect
+          </h2>
+          <div className="space-y-6 text-lg text-foreground leading-relaxed">
+            <p>
+              I'm interested in connecting with people and organizations working
+              toward systems that are less exclusionary and more just, honest,
+              and human.
+            </p>
+            <p>
+              Whether you're engaged in research, organizing, policy work, or
+              building tools and platforms that serve marginalized communities,
+              I'd welcome the conversation. I'm particularly interested in
+              collaborations that bridge different forms of expertise and center
+              the voices of those most affected by systemic inequality.
+            </p>
+            <p>
+              If you're working on projects that challenge existing power
+              structures, create space for honest dialogue about difficult
+              topics, or develop practical solutions to systemic problems, let's
+              talk.
+            </p>
+
+            <div className="pt-8">
+              <div className="bg-muted/50 border border-border rounded-lg p-8 space-y-6">
+                <h3
+                  className="text-2xl font-semibold text-foreground"
+                  style={{ fontFamily: "Georgia, serif" }}
+                >
+                  Get in Touch
+                </h3>
+                <p className="text-muted-foreground">
+                  Reach out to discuss collaboration, speaking engagements, or
+                  research partnerships.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 pt-2">
+                  <a href="mailto:dean@deanthall.com">
+                    <Button size="lg" className="text-lg px-8 py-6 w-full sm:w-auto">
+                      Email Me
+                    </Button>
+                  </a>
+                  <a
+                    href="https://deanthall.substack.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Button
+                      variant="outline"
+                      size="lg"
+                      className="text-lg px-8 py-6 w-full sm:w-auto"
+                    >
+                      <ExternalLink className="w-5 h-5 mr-2" />
+                      Substack
+                    </Button>
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/deanthallsd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Button
+                      variant="outline"
+                      size="lg"
+                      className="text-lg px-8 py-6 w-full sm:w-auto"
+                    >
+                      <ExternalLink className="w-5 h-5 mr-2" />
+                      LinkedIn
+                    </Button>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Footer ── */}
+      <footer className="py-12 px-4 sm:px-6 lg:px-8 border-t border-border">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center text-muted-foreground">
+            <p className="text-sm">
+              © {new Date().getFullYear()} Dean T. Hall. All rights reserved.
+            </p>
+            <p className="text-sm mt-1">
+              Escondido, CA ·{" "}
+              <a
+                href="mailto:dean@deanthall.com"
+                className="hover:text-foreground transition-colors"
+              >
+                dean@deanthall.com
               </a>
-            ))}
+            </p>
           </div>
         </div>
       </footer>

@@ -1,9 +1,3 @@
-/* =============================================================
-   DEAN T. HALL — APPALACHIAN NOIR
-   App.tsx — Root routing and theme configuration
-   Theme: Dark (near-black #111008 base), single-page with hash navigation
-   ============================================================= */
-
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
@@ -25,7 +19,7 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="dark">
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
           <Router />
