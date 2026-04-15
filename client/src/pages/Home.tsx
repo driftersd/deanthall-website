@@ -56,15 +56,6 @@ const PRESS_ITEMS = [
     type: "Feature Article",
   },
   {
-    outlet: "1000 Hours Outside Podcast",
-    date: "April 16, 2025",
-    title: "Nature Is Ready and Prepared to Be Our Ally",
-    description:
-      "Dean Hall speaks with host Ginny Yurich about the healing power of purpose, the wildness of adventure, and the surprising role nature played in his recovery and transformation.",
-    url: "https://open.spotify.com/episode/2Q01cBB6IL9Wl5wNRe7q8R",
-    type: "Podcast",
-  },
-  {
     outlet: "Academia.edu — SDSU",
     date: "2025–2026",
     title: "Research Papers & Working Papers",
