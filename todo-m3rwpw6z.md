@@ -8,5 +8,5 @@
 - [x] Add or retain focused automated coverage for production static-file and SPA deep-link fallback behavior.
 - [x] Run `pnpm check`, `pnpm test`, and `pnpm build` successfully.
 - [x] Run a production preview smoke test for the homepage and a non-root deep link.
-- [ ] Review the complete task tracker and save an unpublished checkpoint for user review.
-- [ ] Save the unpublished review checkpoint and record its version identifier.
+- [x] Review the complete task tracker and save an unpublished checkpoint for user review.
+- [x] Save the unpublished review checkpoint and record its version identifier: `1c307529`.
