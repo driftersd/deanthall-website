@@ -19,4 +19,4 @@
 - [x] Diagnose the deployment failure caused by the managed build packaging step expecting `dist/public` after Vite emits to `dist`.
 - [x] Reconcile managed deployment packaging with the requirement that the production Express server serves Vite output from `dist`, not `dist/public`.
 - [x] Run checks, rebuild, and rerun a production smoke test for the deployment repair.
-- [ ] Save an unpublished checkpoint containing the deployment repair.
+- [x] Save an unpublished checkpoint containing the deployment repair: `2c5b99fb`.
