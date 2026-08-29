@@ -16,3 +16,7 @@
 - [x] Omit all articles no longer in process from the public publication section.
 - [x] Verify the updated publication and About-section copy in the browser and run the project quality checks.
 - [x] Save an unpublished review checkpoint for the academic-content update: `32e35659`.
+- [x] Diagnose the deployment failure caused by the managed build packaging step expecting `dist/public` after Vite emits to `dist`.
+- [x] Reconcile managed deployment packaging with the requirement that the production Express server serves Vite output from `dist`, not `dist/public`.
+- [x] Run checks, rebuild, and rerun a production smoke test for the deployment repair.
+- [ ] Save an unpublished checkpoint containing the deployment repair.
