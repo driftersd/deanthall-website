@@ -10,3 +10,9 @@
 - [x] Run a production preview smoke test for the homepage and a non-root deep link.
 - [x] Review the complete task tracker and save an unpublished checkpoint for user review.
 - [x] Save the unpublished review checkpoint and record its version identifier: `1c307529`.
+- [x] Replace the inaccurate About-section teaching sentence with the confirmed SDICCCA Regional Fellow through SDSU at Palomar College role.
+- [x] Change the Ethical Domain publication status to published and link the final AI & SOCIETY Version of Record supplied by Dean.
+- [x] Add the three newly supplied under-review manuscripts with their exact titles, journals, dates, and status while retaining the site’s established publication-section design and order.
+- [x] Omit all articles no longer in process from the public publication section.
+- [x] Verify the updated publication and About-section copy in the browser and run the project quality checks.
+- [ ] Save an unpublished review checkpoint for the academic-content update.

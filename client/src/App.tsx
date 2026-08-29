@@ -141,7 +141,7 @@ function App() {
               I am a formerly incarcerated scholar. I know what it means to have your claim on recognition suspended by institutions. That experience does not merely inform my research. It is the ground from which the questions arise. Who is excluded? Why? And what arrangements make that exclusion appear natural, necessary, or deserved?
             </p>
             <p>
-              I hold a Master of Arts in Sociology from San Diego State University, where my thesis, <em>Dismantling the Sacred Veil: American Sacred Nationalism as America's Embedded Worldview</em>, laid the foundation for my current book project. I teach sociology at the community college level and am developing a research program that bridges critical theory, AI ethics, and public scholarship.
+              I hold a Master of Arts in Sociology from San Diego State University, where my thesis, <em>Dismantling the Sacred Veil: American Sacred Nationalism as America's Embedded Worldview</em>, laid the foundation for my current book project. I am a SDICCCA Regional Fellow through SDSU at Palomar College and am developing a research program that bridges critical theory, AI ethics, and public scholarship.
             </p>
           </div>
         </div>
@@ -172,7 +172,9 @@ function App() {
               <p className="text-foreground">
                 When the moral status of an entity is uncertain, ethical actors should act as if that entity merits dignity, respect, and transparency. PPoD shifts AI ethics from the ontological status of the machine to the reflexive formation of the human subject. It protects our capacity for liberatory subjectivity by refusing habits of domination in interaction.
               </p>
-              <p className="text-sm text-muted-foreground">Article under review at <em>AI & Society</em>.</p>
+              <p className="text-sm text-muted-foreground">
+                Published in <a href="https://link.springer.com/article/10.1007%2Fs00146-026-03305-1?utm_medium=organic_social&utm_source=partner&utm_content=null&utm_term=null&utm_campaign=CONR_JRNLS_LYLT_GL_PJNL_06PJ3_ARTPROMTK" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary transition-colors"><em>AI & Society</em></a>.
+              </p>
             </div>
 
             <div className="bg-muted/50 border border-border rounded-lg p-8 space-y-4">
@@ -209,19 +211,33 @@ function App() {
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8">Publications & Manuscripts</h2>
           <div className="space-y-8">
             <div>
+              <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><FileText className="w-5 h-5 text-primary" />Published</h3>
+              <div className="space-y-6">
+                <div className="border-l-2 border-primary/50 pl-6 space-y-1">
+                  <p className="text-foreground font-medium">
+                    <a href="https://link.springer.com/article/10.1007%2Fs00146-026-03305-1?utm_medium=organic_social&utm_source=partner&utm_content=null&utm_term=null&utm_campaign=CONR_JRNLS_LYLT_GL_PJNL_06PJ3_ARTPROMTK" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                      "The precautionary principle of dignity: toward a Freirean ethic of human–AI collaboration" <ExternalLink className="w-4 h-4 inline ml-1" />
+                    </a>
+                  </p>
+                  <p className="text-muted-foreground text-sm"><em>AI & SOCIETY</em> (Version of Record)</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-10">
               <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><FileText className="w-5 h-5 text-primary" />Under Review</h3>
               <div className="space-y-6">
                 <div className="border-l-2 border-primary/50 pl-6 space-y-1">
-                  <p className="text-foreground font-medium">"When the Worldview Exceeds the Index: American Sacred Nationalism and the Limits of Christian Nationalism Measurement"</p>
-                  <p className="text-muted-foreground text-sm"><em>Sociological Theory</em> (submitted 2025)</p>
+                  <p className="text-foreground font-medium">"Despertar: A Sociological Album Suite"</p>
+                  <p className="text-muted-foreground text-sm"><em>TRAILS</em> (under review, 07/22/2026)</p>
                 </div>
                 <div className="border-l-2 border-primary/50 pl-6 space-y-1">
-                  <p className="text-foreground font-medium">"America's Long Liturgy"</p>
-                  <p className="text-muted-foreground text-sm"><em>Religion, State and Society</em> (submitted 2025)</p>
+                  <p className="text-foreground font-medium">"From Religious Identity to Perceived Dispossession: Political Powerlessness, Group Grievance, and Electoral Distrust in the 2020 ANES"</p>
+                  <p className="text-muted-foreground text-sm"><em>Politics and Religion</em> (under review, 08/06/2026)</p>
                 </div>
                 <div className="border-l-2 border-primary/50 pl-6 space-y-1">
-                  <p className="text-foreground font-medium">"The Precautionary Principle of Dignity: Toward a Freirean Ethics of Human-AI Collaboration"</p>
-                  <p className="text-muted-foreground text-sm"><em>AI & Society</em> (submitted 2025)</p>
+                  <p className="text-foreground font-medium">"The Algorithmic Generalized Other: Extending Mead's Theory of Self"</p>
+                  <p className="text-muted-foreground text-sm"><em>Journal for the Theory of Social Behaviour</em> (under review, 07/28/2026)</p>
                 </div>
               </div>
             </div>
