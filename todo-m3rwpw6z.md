@@ -15,4 +15,4 @@
 - [x] Add the three newly supplied under-review manuscripts with their exact titles, journals, dates, and status while retaining the site’s established publication-section design and order.
 - [x] Omit all articles no longer in process from the public publication section.
 - [x] Verify the updated publication and About-section copy in the browser and run the project quality checks.
-- [ ] Save an unpublished review checkpoint for the academic-content update.
+- [x] Save an unpublished review checkpoint for the academic-content update: `32e35659`.
