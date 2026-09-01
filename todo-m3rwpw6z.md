@@ -26,7 +26,7 @@
 - [x] Locate and remove the visible Manus tag from the public academic site without changing the site’s established visual design: the user disabled the host-level branding toggle, with no site-code workaround needed.
 - [x] Verify the public site no longer exposes visible Manus branding and confirm the DNS-only custom domain remains reachable.
 - [x] Verify that the hosting-level branding toggle removed the live “Made with Manus” badge from the custom domain.
-- [ ] Save an unpublished review checkpoint for the branding-removal update.
+- [x] Save an unpublished review checkpoint for the branding-removal update: `b6c56566`.
 - [x] Recover the user-described Google-indexed baseline and map its design, content, navigation, and information architecture against the current site, using Dean’s supplied restoration specification because the exact version was not available in the Git history or public archive.
 - [x] Remove “Sociology of Liberation” and related premature umbrella framing from visible copy, browser titles, SEO, social metadata, structured data, footer text, and other public metadata.
 - [x] Restore the exact requested page title, hero identity, hero research-line copy, restrained SEO description, and footer identity.
@@ -38,6 +38,6 @@
 - [x] Add the fellowship to the professional appointments portion of the CV and remove inactive manuscript claims.
 - [x] Verify no unintended current-use “liberation” framing remains, then verify metadata, visual fidelity, mobile presentation, links, checks, production build, and deep-link behavior in the project preview and local production server.
 - [ ] After the restored checkpoint is activated, verify that the live custom domains show the updated title and framing rather than the prior published version.
-- [ ] Save an unpublished review checkpoint for the restored and corrected academic-site baseline.
+- [x] Save an unpublished review checkpoint for the restored and corrected academic-site baseline: `b6c56566`.
 - [x] Add the Springer Nature Research Communities Behind the Paper feature beside the published AI & SOCIETY article, clearly separated from peer-reviewed scholarship and using the supplied short URL.
 - [x] Verify the feature’s visual fit, link target, and labeling during the restored-site quality review.
