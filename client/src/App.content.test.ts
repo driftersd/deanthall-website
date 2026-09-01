@@ -3,24 +3,51 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const appSource = readFileSync(path.resolve(process.cwd(), "client/src/App.tsx"), "utf8");
+const documentHead = readFileSync(path.resolve(process.cwd(), "client/index.html"), "utf8");
 
 describe("academic profile content", () => {
-  it("shows the confirmed SDICCCA Regional Fellow role", () => {
-    expect(appSource).toContain("SDICCCA Regional Fellow through SDSU at Palomar College");
-    expect(appSource).not.toContain("I teach sociology at the community college level");
+  it("shows the current fellowship accurately in the About section and CV", () => {
+    expect(appSource).toContain("2026–2027 San Diego and Imperial Counties Community College Association Regional Fellow assigned to Palomar College");
+    expect(appSource).toContain("Professional Appointments");
+    expect(appSource).toContain("fellowship housed through San Diego State University");
   });
 
-  it("links the published AI & SOCIETY Version of Record", () => {
-    expect(appSource).toContain("Published in");
+  it("uses the restored public identity across the hero, footer, and metadata", () => {
+    const legacyFramework = ["Sociology", "of", "Liber" + "ation"].join(" ");
+    expect(`${appSource}\n${documentHead}`.toLocaleLowerCase()).not.toContain(legacyFramework.toLocaleLowerCase());
+    expect(appSource).toContain("Sociologist of power, recognition, and social formation.");
+    expect(documentHead).toContain("Dean T. Hall | Sociologist of Power, Recognition, and Social Formation");
+    expect(documentHead).toContain("human-AI sociality");
+    expect(documentHead).toContain('"@type": "Person"');
+  });
+
+  it("links the published AI & SOCIETY article with its publication date", () => {
+    expect(appSource).toContain("Selected Publications");
     expect(appSource).toContain("10.1007%2Fs00146-026-03305-1");
     expect(appSource).toContain("The precautionary principle of dignity: toward a Freirean ethic of human–AI collaboration");
+    expect(appSource).toContain("published August 25, 2026");
   });
 
-  it("lists only the confirmed active under-review manuscripts", () => {
+  it("distinguishes the Springer Nature Behind the Paper feature from peer-reviewed scholarship", () => {
+    expect(appSource).toContain("Even Solo-Authored Papers Aren’t Really Solo");
+    expect(appSource).toContain("https://go.nature.com/4zHGcX6");
+    expect(appSource).toContain("Springer Nature Research Communities");
+    expect(appSource).toContain("Behind the Paper (August 27, 2026)");
+  });
+
+  it("separates current manuscripts from published work using verified statuses", () => {
+    expect(appSource).toContain("Current Research / Manuscripts");
+    expect(appSource).toContain("Critical Research on Religion");
+    expect(appSource).toContain("The Algorithmic Generalized Other: Extending Mead's Theory of Self");
     expect(appSource).toContain("Despertar: A Sociological Album Suite");
     expect(appSource).toContain("From Religious Identity to Perceived Dispossession: Political Powerlessness, Group Grievance, and Electoral Distrust in the 2020 ANES");
-    expect(appSource).toContain("The Algorithmic Generalized Other: Extending Mead's Theory of Self");
-    expect(appSource).not.toContain("When the Worldview Exceeds the Index");
-    expect(appSource).not.toContain("America's Long Liturgy");
+    expect(appSource).not.toContain("Politics and Religion");
+    expect(appSource).not.toContain("Journal for the Theory of Social Behaviour");
+  });
+
+  it("places Stagecraft-AI at the center of the current technology research area", () => {
+    expect(appSource).toContain("Stagecraft-AI");
+    expect(appSource).toContain("human-centered multi-agent AI system");
+    expect(appSource).toContain("CogniMap and Alumbra are earlier projects");
   });
 });

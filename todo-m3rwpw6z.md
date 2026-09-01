@@ -20,3 +20,24 @@
 - [x] Reconcile managed deployment packaging with the requirement that the production Express server serves Vite output from `dist`, not `dist/public`.
 - [x] Run checks, rebuild, and rerun a production smoke test for the deployment repair.
 - [x] Save an unpublished checkpoint containing the deployment repair: `2c5b99fb`.
+- [x] Diagnose the redirect loop reported when `deanthall.com` redirects to `www.deanthall.com`: the apex returns a 301 to `www`, while `www` returns a 301 to the apex.
+- [x] Identify the conflicting DNS target or custom-domain canonical-host setting and provide the minimal repair: retain DNS-only target records and remove the competing Cloudflare host redirects.
+- [ ] After the restored checkpoint is activated, verify that both custom-domain URLs render the updated site without a redirect loop.
+- [x] Locate and remove the visible Manus tag from the public academic site without changing the site’s established visual design: the user disabled the host-level branding toggle, with no site-code workaround needed.
+- [x] Verify the public site no longer exposes visible Manus branding and confirm the DNS-only custom domain remains reachable.
+- [x] Verify that the hosting-level branding toggle removed the live “Made with Manus” badge from the custom domain.
+- [ ] Save an unpublished review checkpoint for the branding-removal update.
+- [x] Recover the user-described Google-indexed baseline and map its design, content, navigation, and information architecture against the current site, using Dean’s supplied restoration specification because the exact version was not available in the Git history or public archive.
+- [x] Remove “Sociology of Liberation” and related premature umbrella framing from visible copy, browser titles, SEO, social metadata, structured data, footer text, and other public metadata.
+- [x] Restore the exact requested page title, hero identity, hero research-line copy, restrained SEO description, and footer identity.
+- [x] Replace the About opening with the requested scholarship-first biography, add the 2026–2027 SDICCCA Regional Fellow appointment, retain formerly incarcerated scholar standpoint without making it the primary credential, and remove self-promotional language.
+- [x] Restore the requested research introduction and the four connected research-area frames without naming a new umbrella theory.
+- [x] Update the AI & SOCIETY article as a published peer-reviewed work dated August 25, 2026 and link its Springer Version of Record separately from current manuscripts.
+- [x] Update current manuscript records using only supplied or verifiable statuses, including Critical Research on Religion for “When the Worldview Exceeds the Index,” the active Algorithmic Generalized Other manuscript, and the current ANES electoral-distrust record.
+- [x] Add Stagecraft-AI as the primary current technology and research project, retain CogniMap and Alumbra as less-prominent earlier projects when present in the indexed baseline, and preserve their intellectual connection to the broader scholarship.
+- [x] Add the fellowship to the professional appointments portion of the CV and remove inactive manuscript claims.
+- [x] Verify no unintended current-use “liberation” framing remains, then verify metadata, visual fidelity, mobile presentation, links, checks, production build, and deep-link behavior in the project preview and local production server.
+- [ ] After the restored checkpoint is activated, verify that the live custom domains show the updated title and framing rather than the prior published version.
+- [ ] Save an unpublished review checkpoint for the restored and corrected academic-site baseline.
+- [x] Add the Springer Nature Research Communities Behind the Paper feature beside the published AI & SOCIETY article, clearly separated from peer-reviewed scholarship and using the supplied short URL.
+- [x] Verify the feature’s visual fit, link target, and labeling during the restored-site quality review.

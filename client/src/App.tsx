@@ -102,12 +102,12 @@ function App() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6 order-2 md:order-1">
               <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground leading-tight">Dean T. Hall</h1>
-              <p className="text-2xl sm:text-3xl text-muted-foreground font-light">Dignity. Power. Recognition.</p>
-              <p className="text-lg sm:text-xl text-foreground leading-relaxed">
-                Sociologist studying the production of recognition, the normalization of domination, and the social conditions through which liberation becomes possible.
-              </p>
+              <p className="text-2xl sm:text-3xl text-muted-foreground font-light">Sociologist of power, recognition, and social formation.</p>
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed italic">
-                Building a Sociology of Liberation across religion, technology, and pedagogy.
+                American Sacred Nationalism · Critical Pedagogy · AI &amp; Society
+              </p>
+              <p className="text-lg sm:text-xl text-foreground leading-relaxed">
+                I study how social orders determine who and what becomes recognizable, legitimate, sacred, deviant, or disposable. My research follows those questions across religion, nationalism, punishment, democratic life, and technology.
               </p>
               <div className="pt-4">
                 <Button onClick={() => scrollToSection("research")} size="lg" className="text-lg px-8 py-6">Explore the Work</Button>
@@ -132,16 +132,10 @@ function App() {
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8">About</h2>
           <div className="space-y-6 text-lg text-foreground leading-relaxed">
             <p>
-              I am a sociologist whose work examines how institutions produce recognition, normalize domination, and foreclose dignity. My research program develops liberation-oriented frameworks for transforming those conditions across religion, artificial intelligence, and pedagogy.
+              Dean Thomas Hall is a sociologist whose work examines power, recognition, nationalism, inequality, and the social consequences of emerging technologies. He earned his M.A. in Sociology from San Diego State University, where his thesis developed the concept of American Sacred Nationalism to examine the historical and cultural processes through which nationalism, religion, and social hierarchy become mutually reinforcing. His current research extends this work into questions of recognition, human–AI collaboration, and emergent sociality.
             </p>
             <p>
-              Theoretically grounded in <strong>Gramsci</strong>, <strong>Freire</strong>, <strong>Mead</strong>, and <strong>Bourdieu</strong>, I investigate how systems of exclusion become common sense and how counter-formations emerge. My work moves beyond diagnosis toward construction: asking not only how domination reproduces itself, but what social arrangements make collective flourishing possible.
-            </p>
-            <p>
-              I am a formerly incarcerated scholar. I know what it means to have your claim on recognition suspended by institutions. That experience does not merely inform my research. It is the ground from which the questions arise. Who is excluded? Why? And what arrangements make that exclusion appear natural, necessary, or deserved?
-            </p>
-            <p>
-              I hold a Master of Arts in Sociology from San Diego State University, where my thesis, <em>Dismantling the Sacred Veil: American Sacred Nationalism as America's Embedded Worldview</em>, laid the foundation for my current book project. I am a SDICCCA Regional Fellow through SDSU at Palomar College and am developing a research program that bridges critical theory, AI ethics, and public scholarship.
+              Hall is a 2026–2027 San Diego and Imperial Counties Community College Association Regional Fellow assigned to Palomar College, with the fellowship housed through San Diego State University, and has taught sociology at SDSU. His scholarship is informed by his experience as a formerly incarcerated scholar and by a commitment to understanding how institutions produce exclusion, whose knowledge is recognized, and how those processes might be transformed.
             </p>
           </div>
         </div>
@@ -151,56 +145,56 @@ function App() {
         <div className="max-w-5xl mx-auto">
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">Research Program</h2>
           <p className="text-xl text-muted-foreground mb-12 max-w-3xl">
-            My work is organized around a central framework: a <strong className="text-foreground">Sociology of Liberation</strong>. This framework investigates how domination becomes common sense and how social arrangements can be redesigned to support dignity, plurality, and collective flourishing. It operates across four domains.
+            I study how power becomes ordinary: how institutions, stories, moral vocabularies, and technologies organize recognition, belonging, and legitimacy.
           </p>
 
           <div className="grid md:grid-cols-2 gap-8">
             <div className="bg-muted/50 border border-border rounded-lg p-8 space-y-4">
-              <div className="text-sm font-semibold text-primary uppercase tracking-wide">Ideological Domain</div>
-              <h3 className="text-2xl font-bold text-foreground">American Sacred Nationalism</h3>
-              <p className="text-sm text-muted-foreground italic">How does domination become sacred, moral, or common sense?</p>
+              <div className="text-sm font-semibold text-primary uppercase tracking-wide">Research Area</div>
+              <h3 className="text-2xl font-bold text-foreground">Sacred Nation &amp; Political Formation</h3>
+              <p className="text-sm text-muted-foreground italic">American Sacred Nationalism, Christian nationalism, race, religion, and political legitimacy.</p>
               <p className="text-foreground">
-                This project argues that "Christian nationalism" misnames a deeper, four-century-old embedded worldview. American Sacred Nationalism is not Christianity entering politics. It is nationalism appearing in Christian form: a pedagogical regime that sacralizes conquest, racial hierarchy, capitalism, punishment, and national innocence through everyday institutional life.
+                American Sacred Nationalism examines how national authority, hierarchy, and belonging become sacralized in American political life. It traces the historical and cultural processes through which nationalism, religion, and social hierarchy become mutually reinforcing.
               </p>
               <p className="text-sm text-muted-foreground">Book proposal under review at Springer Nature.</p>
             </div>
 
             <div className="bg-muted/50 border border-border rounded-lg p-8 space-y-4">
-              <div className="text-sm font-semibold text-primary uppercase tracking-wide">Ethical Domain</div>
-              <h3 className="text-2xl font-bold text-foreground">The Precautionary Principle of Dignity</h3>
-              <p className="text-sm text-muted-foreground italic">What ethical commitments make liberation possible under uncertainty?</p>
+              <div className="text-sm font-semibold text-primary uppercase tracking-wide">Research Area</div>
+              <h3 className="text-2xl font-bold text-foreground">Recognition, Dignity &amp; Social Sorting</h3>
+              <p className="text-sm text-muted-foreground italic">How institutions classify persons, distribute worth, and make inequality feel natural or deserved.</p>
               <p className="text-foreground">
-                When the moral status of an entity is uncertain, ethical actors should act as if that entity merits dignity, respect, and transparency. PPoD shifts AI ethics from the ontological status of the machine to the reflexive formation of the human subject. It protects our capacity for liberatory subjectivity by refusing habits of domination in interaction.
+                This work examines the institutional practices and moral vocabularies through which persons and groups are granted recognition, legitimacy, and belonging while others are rendered deviant, disposable, or outside the circle of concern.
               </p>
               <p className="text-sm text-muted-foreground">
-                Published in <a href="https://link.springer.com/article/10.1007%2Fs00146-026-03305-1?utm_medium=organic_social&utm_source=partner&utm_content=null&utm_term=null&utm_campaign=CONR_JRNLS_LYLT_GL_PJNL_06PJ3_ARTPROMTK" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary transition-colors"><em>AI & Society</em></a>.
+                Includes <em>The Precautionary Principle of Dignity</em>, published in <a href="https://link.springer.com/article/10.1007%2Fs00146-026-03305-1?utm_medium=organic_social&utm_source=partner&utm_content=null&utm_term=null&utm_campaign=CONR_JRNLS_LYLT_GL_PJNL_06PJ3_ARTPROMTK" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary transition-colors"><em>AI &amp; Society</em></a>.
               </p>
             </div>
 
             <div className="bg-muted/50 border border-border rounded-lg p-8 space-y-4">
-              <div className="text-sm font-semibold text-primary uppercase tracking-wide">Structural Domain</div>
-              <h3 className="text-2xl font-bold text-foreground">Stagecraft</h3>
-              <p className="text-sm text-muted-foreground italic">What institutional arrangements support plurality and dissent?</p>
+              <div className="text-sm font-semibold text-primary uppercase tracking-wide">Research Area</div>
+              <h3 className="text-2xl font-bold text-foreground">Democratic Trust &amp; Political Alienation</h3>
+              <p className="text-sm text-muted-foreground italic">Election conspiracism, grievance, evangelical identity, and the conditions of democratic legitimacy.</p>
               <p className="text-foreground">
-                Current AI development treats intelligence as an individual property of a system. Stagecraft begins from a different premise: human intelligence in complex environments is a social accomplishment produced through interaction, role-taking, and negotiated sense-making. The project develops an ethnographic study of how AI researchers collaboratively produce "intelligence" in practice.
+                This research examines how political powerlessness, group grievance, and religious identity shape electoral distrust and the conditions under which democratic institutions are viewed as legitimate.
               </p>
-              <p className="text-sm text-muted-foreground">NSF proposal in development (SBE / Human-Centered AI).</p>
+              <p className="text-sm text-muted-foreground"><em>From Religious Identity to Perceived Dispossession</em> is under review.</p>
             </div>
 
             <div className="bg-muted/50 border border-border rounded-lg p-8 space-y-4">
-              <div className="text-sm font-semibold text-primary uppercase tracking-wide">Pedagogical Domain</div>
-              <h3 className="text-2xl font-bold text-foreground">Despertar</h3>
-              <p className="text-sm text-muted-foreground italic">How do people develop the capacity to name the world and transform it?</p>
+              <div className="text-sm font-semibold text-primary uppercase tracking-wide">Research Area</div>
+              <h3 className="text-2xl font-bold text-foreground">AI, Technology &amp; Human Dignity</h3>
+              <p className="text-sm text-muted-foreground italic">Human-AI collaboration, critical pedagogy, and technical systems designed to preserve human agency.</p>
               <p className="text-foreground">
-                Despertar is an eighteen-track concept album that translates sociological theory into music, designed for pedagogical use in introductory sociology. It rejects the assumption that theory must remain confined to academic texts and treats art as a legitimate site of sociological learning. Each track is anchored in specific theorists and follows the arc of a sociology course.
+                <strong>Stagecraft-AI</strong> is a human-centered multi-agent AI system designed to improve human-AI collaboration by bringing multiple structured perspectives into a single reasoning process. Rather than relying on one model response, Stagecraft organizes distinct AI roles and synthesizes their contributions while preserving human judgment and agency. Dean Hall is the founder of Stagecraft-AI. The underlying system is patent pending.
               </p>
-              <p className="text-sm text-muted-foreground">Active pedagogical infrastructure with Teaching Hub.</p>
+              <p className="text-sm text-muted-foreground">CogniMap and Alumbra are earlier projects arising from related concerns with recognition, agency, dignity, social systems, and human-centered technology.</p>
             </div>
           </div>
 
           <div className="mt-12 p-8 border-l-4 border-primary bg-muted/20 rounded-r-lg">
             <p className="text-lg text-foreground leading-relaxed">
-              These projects are not separate interests. They are a single argument built across four registers. Formation produces exclusion by teaching hierarchy as common sense. Liberation requires ethical reorientation, structural redesign, and pedagogical practices that restore dignity, plurality, and collective agency.
+              These research areas are related strands of one research program, not separate brands. Together they examine how social orders produce recognition, legitimacy, belonging, exclusion, and particular kinds of subjects.
             </p>
           </div>
         </div>
@@ -211,7 +205,7 @@ function App() {
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8">Publications & Manuscripts</h2>
           <div className="space-y-8">
             <div>
-              <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><FileText className="w-5 h-5 text-primary" />Published</h3>
+              <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><FileText className="w-5 h-5 text-primary" />Selected Publications</h3>
               <div className="space-y-6">
                 <div className="border-l-2 border-primary/50 pl-6 space-y-1">
                   <p className="text-foreground font-medium">
@@ -219,25 +213,38 @@ function App() {
                       "The precautionary principle of dignity: toward a Freirean ethic of human–AI collaboration" <ExternalLink className="w-4 h-4 inline ml-1" />
                     </a>
                   </p>
-                  <p className="text-muted-foreground text-sm"><em>AI & SOCIETY</em> (Version of Record)</p>
+                  <p className="text-muted-foreground text-sm"><em>AI &amp; SOCIETY</em> (published August 25, 2026)</p>
+                </div>
+                <div className="border-l-2 border-border pl-6 space-y-1">
+                  <p className="text-foreground font-medium">
+                    <a href="https://go.nature.com/4zHGcX6" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                      "Even Solo-Authored Papers Aren’t Really Solo" <ExternalLink className="w-4 h-4 inline ml-1" />
+                    </a>
+                  </p>
+                  <p className="text-muted-foreground text-sm"><em>Springer Nature Research Communities</em>, Behind the Paper (August 27, 2026)</p>
+                  <p className="text-muted-foreground text-sm">A feature on the intellectual development of the Precautionary Principle of Dignity, including its connections to Despertar, George Herbert Mead, Paulo Freire, and human–AI collaboration.</p>
                 </div>
               </div>
             </div>
 
             <div className="mt-10">
-              <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><FileText className="w-5 h-5 text-primary" />Under Review</h3>
+              <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><FileText className="w-5 h-5 text-primary" />Current Research / Manuscripts</h3>
               <div className="space-y-6">
                 <div className="border-l-2 border-primary/50 pl-6 space-y-1">
-                  <p className="text-foreground font-medium">"Despertar: A Sociological Album Suite"</p>
-                  <p className="text-muted-foreground text-sm"><em>TRAILS</em> (under review, 07/22/2026)</p>
-                </div>
-                <div className="border-l-2 border-primary/50 pl-6 space-y-1">
-                  <p className="text-foreground font-medium">"From Religious Identity to Perceived Dispossession: Political Powerlessness, Group Grievance, and Electoral Distrust in the 2020 ANES"</p>
-                  <p className="text-muted-foreground text-sm"><em>Politics and Religion</em> (under review, 08/06/2026)</p>
+                  <p className="text-foreground font-medium">"When the Worldview Exceeds the Index: American Sacred Nationalism and the Limits of Christian Nationalism Measurement"</p>
+                  <p className="text-muted-foreground text-sm">Under review at <em>Critical Research on Religion</em></p>
                 </div>
                 <div className="border-l-2 border-primary/50 pl-6 space-y-1">
                   <p className="text-foreground font-medium">"The Algorithmic Generalized Other: Extending Mead's Theory of Self"</p>
-                  <p className="text-muted-foreground text-sm"><em>Journal for the Theory of Social Behaviour</em> (under review, 07/28/2026)</p>
+                  <p className="text-muted-foreground text-sm">Under review</p>
+                </div>
+                <div className="border-l-2 border-primary/50 pl-6 space-y-1">
+                  <p className="text-foreground font-medium">"From Religious Identity to Perceived Dispossession: Political Powerlessness, Group Grievance, and Electoral Distrust in the 2020 ANES"</p>
+                  <p className="text-muted-foreground text-sm">Under review</p>
+                </div>
+                <div className="border-l-2 border-primary/50 pl-6 space-y-1">
+                  <p className="text-foreground font-medium">"Despertar: A Sociological Album Suite"</p>
+                  <p className="text-muted-foreground text-sm"><em>TRAILS</em> (under review, July 22, 2026)</p>
                 </div>
               </div>
             </div>
@@ -310,7 +317,7 @@ function App() {
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8">Teaching</h2>
           <div className="space-y-6 text-lg text-foreground leading-relaxed">
             <p>
-              My teaching is grounded in the transformative pedagogies of <strong>Paulo Freire</strong> and <strong> bell hooks</strong>. Education is not information transfer. It is a process of becoming: developing the capacity to name the world, question one's own formation, and act collectively to transform the structures that shape our lives.
+              My teaching draws on the pedagogies of <strong>Paulo Freire</strong> and <strong> bell hooks</strong>. Education is not information transfer. It is a process of inquiry: developing the capacity to name the world, question one's own formation, and act collectively within the structures that shape our lives.
             </p>
             <p>
               I structure courses around problem-posing rather than problem-solving. Students are not asked what to think but how to examine power, history, and possibility. Drawing from Freire's concept of conscientization, I invite students to interrogate how systems of meaning transform historically contingent arrangements into seemingly natural realities.
@@ -319,7 +326,7 @@ function App() {
               My own experience of incarceration and reentry shapes how I teach. I know what it means to be written off by institutions, to have your claim on recognition suspended. That experience grounds my commitment to ensuring that all students, especially those historically marginalized, are recognized as knowers, thinkers, and agents of change.
             </p>
             <p>
-              Despertar, my eighteen-track concept album on sociological theory, is integrated into my teaching practice. It translates critical theory into accessible, affective, and dialogical form, reflecting a central commitment: knowledge becomes transformative when it is lived, shared, and connected to experience.
+              Despertar, my eighteen-track concept album on sociological theory, is integrated into my teaching practice. It translates critical theory into accessible, affective, and dialogical form, reflecting a commitment to knowledge that is lived, shared, and connected to experience.
             </p>
           </div>
         </div>
@@ -330,9 +337,10 @@ function App() {
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8">Curriculum Vitae</h2>
           <div className="space-y-6 text-lg text-foreground leading-relaxed">
             <div className="space-y-4"><h3 className="text-xl font-semibold text-foreground">Education</h3><p>M.A. Sociology, San Diego State University</p></div>
+            <div className="space-y-4"><h3 className="text-xl font-semibold text-foreground">Professional Appointments</h3><p>2026–2027 San Diego and Imperial Counties Community College Association Regional Fellow, assigned to Palomar College; fellowship housed through San Diego State University.</p></div>
             <div className="space-y-4">
               <h3 className="text-xl font-semibold text-foreground">Research Interests</h3>
-              <p>Sociology of religion, political sociology, critical race theory, AI ethics, critical pedagogy, sociology of knowledge, nationalism studies, sociology of liberation</p>
+              <p>Political sociology, sociology of religion, nationalism, power and recognition, social inequality, democratic trust, human–AI sociality, critical pedagogy, and sociology of knowledge</p>
             </div>
             <div className="space-y-4">
               <h3 className="text-xl font-semibold text-foreground">Theoretical Foundations</h3>
@@ -358,10 +366,10 @@ function App() {
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8">Connect</h2>
           <div className="space-y-6 text-lg text-foreground leading-relaxed">
             <p>
-              I am interested in connecting with scholars, organizers, educators, and practitioners working on questions of dignity, power, liberation, and systemic transformation. I welcome conversations about research collaboration, speaking engagements, and pedagogical partnerships.
+              I am interested in connecting with scholars, organizers, educators, and practitioners working on questions of power, recognition, institutional exclusion, and human-centered technology. I welcome conversations about research collaboration, speaking engagements, and pedagogical partnerships.
             </p>
             <p>
-              I am particularly interested in work that refuses to separate critique from construction, that centers the voices of those most affected by systems of exclusion, and that takes seriously the question of what social arrangements make collective flourishing possible.
+              I am particularly interested in work that centers the voices of those most affected by systems of exclusion and takes seriously the social conditions that shape recognition, belonging, and legitimacy.
             </p>
             <div className="pt-8">
               <div className="bg-muted/50 border border-border rounded-lg p-8 space-y-4">
@@ -377,8 +385,8 @@ function App() {
       <footer className="py-12 px-4 sm:px-6 lg:px-8 border-t border-border">
         <div className="max-w-4xl mx-auto">
           <div className="text-center space-y-2 text-muted-foreground">
-            <p className="text-sm">Dean T. Hall | Sociologist of Liberation</p>
-            <p className="text-xs">San Diego State University</p>
+            <p className="text-sm">Dean T. Hall</p>
+            <p className="text-xs">Sociologist of power, recognition, and social formation.</p>
             <p className="text-xs mt-4">&copy; {new Date().getFullYear()} Dean T. Hall. All rights reserved.</p>
           </div>
         </div>
