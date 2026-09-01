@@ -42,4 +42,4 @@
 - [x] Add the Springer Nature Research Communities Behind the Paper feature beside the published AI & SOCIETY article, clearly separated from peer-reviewed scholarship and using the supplied short URL.
 - [x] Verify the feature’s visual fit, link target, and labeling during the restored-site quality review.
 - [x] Correct the M.A. thesis year from 2024 to 2026 in the public publication record and verify the revised local build and test suite.
-- [ ] Save an unpublished review checkpoint containing the corrected 2026 thesis year.
+- [x] Save an unpublished review checkpoint containing the corrected 2026 thesis year: `850dda65`.
