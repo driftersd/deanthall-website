@@ -22,7 +22,7 @@
 - [x] Save an unpublished checkpoint containing the deployment repair: `2c5b99fb`.
 - [x] Diagnose the redirect loop reported when `deanthall.com` redirects to `www.deanthall.com`: the apex returns a 301 to `www`, while `www` returns a 301 to the apex.
 - [x] Identify the conflicting DNS target or custom-domain canonical-host setting and provide the minimal repair: retain DNS-only target records and remove the competing Cloudflare host redirects.
-- [ ] After the restored checkpoint is activated, verify that both custom-domain URLs render the updated site without a redirect loop.
+- [x] After the restored checkpoint is activated, verify that both custom-domain URLs render the updated site without a redirect loop.
 - [x] Locate and remove the visible Manus tag from the public academic site without changing the site’s established visual design: the user disabled the host-level branding toggle, with no site-code workaround needed.
 - [x] Verify the public site no longer exposes visible Manus branding and confirm the DNS-only custom domain remains reachable.
 - [x] Verify that the hosting-level branding toggle removed the live “Made with Manus” badge from the custom domain.
@@ -37,9 +37,11 @@
 - [x] Add Stagecraft-AI as the primary current technology and research project, retain CogniMap and Alumbra as less-prominent earlier projects when present in the indexed baseline, and preserve their intellectual connection to the broader scholarship.
 - [x] Add the fellowship to the professional appointments portion of the CV and remove inactive manuscript claims.
 - [x] Verify no unintended current-use “liberation” framing remains, then verify metadata, visual fidelity, mobile presentation, links, checks, production build, and deep-link behavior in the project preview and local production server.
-- [ ] After the restored checkpoint is activated, verify that the live custom domains show the updated title and framing rather than the prior published version.
+- [x] After the restored checkpoint is activated, verify that the live custom domains show the updated title and framing rather than the prior published version.
 - [x] Save an unpublished review checkpoint for the restored and corrected academic-site baseline: `b6c56566`.
 - [x] Add the Springer Nature Research Communities Behind the Paper feature beside the published AI & SOCIETY article, clearly separated from peer-reviewed scholarship and using the supplied short URL.
 - [x] Verify the feature’s visual fit, link target, and labeling during the restored-site quality review.
 - [x] Correct the M.A. thesis year from 2024 to 2026 in the public publication record and verify the revised local build and test suite.
-- [x] Save an unpublished review checkpoint containing the corrected 2026 thesis year: `850dda65`.
+- [x] Save an unpublished review checkpoint containing the corrected 2026 thesis year: `03325f7c`.
+- [x] Verify the published apex and www domains show the restored title, non-liberation framing, corrected 2026 thesis date, and Springer Nature feature, including the live thesis entry `M.A. Thesis, San Diego State University (2026)`.
+- [x] Verify the published custom domains retain clean routing and no visible Made with Manus badge.
