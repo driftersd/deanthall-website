@@ -35,6 +35,11 @@ describe("academic profile content", () => {
     expect(appSource).toContain("Behind the Paper (August 27, 2026)");
   });
 
+  it("shows the corrected 2026 M.A. thesis year", () => {
+    expect(appSource).toContain("M.A. Thesis, San Diego State University (2026)");
+    expect(appSource).not.toContain("M.A. Thesis, San Diego State University (2024)");
+  });
+
   it("separates current manuscripts from published work using verified statuses", () => {
     expect(appSource).toContain("Current Research / Manuscripts");
     expect(appSource).toContain("Critical Research on Religion");

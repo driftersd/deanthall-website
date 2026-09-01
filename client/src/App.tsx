@@ -264,7 +264,7 @@ function App() {
               <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><FileText className="w-5 h-5 text-primary" />Thesis</h3>
               <div className="border-l-2 border-primary/50 pl-6 space-y-1">
                 <p className="text-foreground font-medium"><em>Dismantling the Sacred Veil: American Sacred Nationalism as America's Embedded Worldview</em></p>
-                <p className="text-muted-foreground text-sm">M.A. Thesis, San Diego State University (2024)</p>
+                <p className="text-muted-foreground text-sm">M.A. Thesis, San Diego State University (2026)</p>
               </div>
             </div>
           </div>
