@@ -23,7 +23,7 @@ describe("redesigned academic site", () => {
     expect(contentSource).toContain("Algorithmic Mediation and Social Formation");
     expect(contentSource).toContain("Artificial Intelligence, Agency, and Institutional Power");
     expect(contentSource).toContain("Critical Pedagogy and Knowledge Production");
-    expect(appSource).toContain("Power · Recognition · Social formation");
+    expect(contentSource).toContain("The six areas describe different sites where power, recognition, and social formation become organized.");
   });
 
   it("records the published AI & SOCIETY article and verified DOI", () => {
@@ -40,7 +40,7 @@ describe("redesigned academic site", () => {
     expect(contentSource).toContain("Public scholarship");
   });
 
-  it("includes the corrected 2026 thesis record and ProQuest placeholder for verification", () => {
+  it("includes the corrected 2026 thesis record and ProQuest link", () => {
     expect(contentSource).toContain("M.A. thesis, August 2026. ProQuest Publication No. 32858364.");
     expect(contentSource).toContain("https://www.proquest.com/");
     expect(sitemap).toContain("/publications/dismantling-sacred-veil");
@@ -64,16 +64,19 @@ describe("redesigned academic site", () => {
   });
 
   it("records the verified SOC 350 course without inventing a Critical AI course", () => {
-    expect(contentSource).toContain("SOC 350: Cultural Diversity");
+    expect(contentSource).toContain("SOC 350 — Cultural Diversity");
+    expect(contentSource).toContain("National University");
+    expect(contentSource).toContain("social and historical construction of sex, gender, race, ethnicity, and class");
     expect(contentSource).toContain("essentialist framing and Cartesian dualism");
     expect(contentSource).toContain("normal, natural, or inevitable");
     expect(contentSource).not.toContain("Critical AI literacy and social inquiry");
-    expect(appSource).toContain("A pedagogical approach, not a named course");
+    expect(contentSource).toContain("It is not presented as a separately taught course.");
+    expect(contentSource).toContain("Critical AI literacy encourages students to interrogate algorithmically mediated knowledge");
   });
 
   it("includes permanent concept URLs and the required AGO distinction", () => {
     expect(contentSource).toContain("Algorithmic Generalized Other");
-    expect(contentSource).toContain("formed by a subject that becomes distorted through recursive, individuated algorithmic mediation");
+    expect(contentSource).toContain("the generalized other constituted by the subject that becomes distorted through recursive, individuated algorithmic mediation");
     expect(sitemap).toContain("/concepts/algorithmic-generalized-other");
     expect(sitemap).toContain("/concepts/experimental-constitution");
   });
@@ -112,5 +115,17 @@ describe("redesigned academic site", () => {
     expect(contentSource).toContain("ida-b-wells-english-unisex-long-sleeve-tee");
     expect(contentSource).toContain("garment-dyed-heavyweight-long-sleeve-shirt-gramsci-english");
     expect(sitemap).toContain("https://deanthall.com/store");
+    expect(appSource).toContain("Shopping and Fulfillment");
+    expect(appSource).not.toContain("Commerce boundary");
+  });
+
+  it("removes public implementation language and preserves the approved publications introduction", () => {
+    expect(appSource).toContain("My scholarship spans theoretical development, empirical research, critical pedagogy, and public sociology.");
+    expect(appSource).toContain("Theoretical Contributions");
+    expect(appSource).not.toContain("structured record");
+    expect(appSource).not.toContain("owner verification");
+    expect(appSource).not.toContain("Materials structure");
+    expect(appSource).not.toContain("contact-information gate");
+    expect(appSource).not.toContain("publication record");
   });
 });
