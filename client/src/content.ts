@@ -109,7 +109,11 @@ export const thinkers = [
   ["Paulo Freire", "Dialogue, critical consciousness, praxis, humanization"], ["Antonio Gramsci", "Hegemony, common sense, cultural and political formation"], ["Karl Marx", "Political economy, material conditions, domination"], ["George Herbert Mead", "Social formation of the self, reflexivity, role-taking"], ["Pierre Bourdieu", "Habitus, symbolic power, reproduction"], ["Ida B. Wells", "Counter-knowledge, empirical inquiry, racialized violence"], ["bell hooks", "Engaged pedagogy, domination, education as liberation"], ["Michel Foucault", "Subject formation, disciplinary power, knowledge"],
 ] as const;
 
-export const courses = ["Sociology 101: Introductory Sociology", "Community Engagement Lab", "Critical AI literacy and social inquiry"];
+export const courses = [
+  "Sociology 101: Introductory Sociology",
+  "Community Engagement Lab",
+  "SOC 350: Cultural Diversity — an exploration of how essentialist framing and Cartesian dualism shape inequality through common sense: the things we come to believe as normal, natural, or inevitable.",
+];
 
 export const getPublication = (slug: string) => publications.find((item) => item.slug === slug);
 export const getConcept = (slug: string) => concepts.find((item) => item.slug === slug);

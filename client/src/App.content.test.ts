@@ -63,6 +63,14 @@ describe("redesigned academic site", () => {
     expect(contentSource).toContain("https://alumbra.app");
   });
 
+  it("records the verified SOC 350 course without inventing a Critical AI course", () => {
+    expect(contentSource).toContain("SOC 350: Cultural Diversity");
+    expect(contentSource).toContain("essentialist framing and Cartesian dualism");
+    expect(contentSource).toContain("normal, natural, or inevitable");
+    expect(contentSource).not.toContain("Critical AI literacy and social inquiry");
+    expect(appSource).toContain("A pedagogical approach, not a named course");
+  });
+
   it("includes permanent concept URLs and the required AGO distinction", () => {
     expect(contentSource).toContain("Algorithmic Generalized Other");
     expect(contentSource).toContain("formed by a subject that becomes distorted through recursive, individuated algorithmic mediation");
