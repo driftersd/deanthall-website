@@ -235,20 +235,12 @@ function App() {
               <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><FileText className="w-5 h-5 text-primary" />Current Research / Manuscripts</h3>
               <div className="space-y-6">
                 <div className="border-l-2 border-primary/50 pl-6 space-y-1">
-                  <p className="text-foreground font-medium">"When the Worldview Exceeds the Index: American Sacred Nationalism and the Limits of Christian Nationalism Measurement"</p>
-                  <p className="text-muted-foreground text-sm">Under review at <em>Critical Research on Religion</em></p>
-                </div>
-                <div className="border-l-2 border-primary/50 pl-6 space-y-1">
                   <p className="text-foreground font-medium">"The Algorithmic Generalized Other: Extending Mead's Theory of Self"</p>
                   <p className="text-muted-foreground text-sm">Under review</p>
                 </div>
                 <div className="border-l-2 border-primary/50 pl-6 space-y-1">
                   <p className="text-foreground font-medium">"From Religious Identity to Perceived Dispossession: Political Powerlessness, Group Grievance, and Electoral Distrust in the 2020 ANES"</p>
                   <p className="text-muted-foreground text-sm">Under review</p>
-                </div>
-                <div className="border-l-2 border-primary/50 pl-6 space-y-1">
-                  <p className="text-foreground font-medium">"Despertar: A Sociological Album Suite"</p>
-                  <p className="text-muted-foreground text-sm"><em>TRAILS</em> (under review, July 22, 2026)</p>
                 </div>
                 <div className="border-l-2 border-primary/50 pl-6 space-y-1">
                   <p className="text-foreground font-medium">"Who Designed the Game? Artificial Intelligence and the Production of the Future It Predicts"</p>
@@ -258,13 +250,10 @@ function App() {
             </div>
 
             <div className="mt-10">
-              <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><BookOpen className="w-5 h-5 text-primary" />Book Project</h3>
+              <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><BookOpen className="w-5 h-5 text-primary" />Book</h3>
               <div className="border-l-2 border-primary/50 pl-6 space-y-2">
-                <p className="text-foreground font-medium"><em>The Sacred Nation: Why "Christian Nationalism" Misnames America's Sacred Political Formation</em></p>
-                <p className="text-muted-foreground text-sm">Proposal under review at Springer Nature</p>
-                <p className="text-foreground text-sm mt-2">
-                  A nine-chapter monograph developing American Sacred Nationalism as a four-century pedagogical regime. Traces the formation from colonial theology and the Doctrine of Discovery through law, schooling, civic ritual, sport, prosperity-gospel economics, media, and state violence.
-                </p>
+                <p className="text-foreground font-medium"><em>The 12 Steps for the Rest of Us: Honesty, Responsibility, and a Practical Path to Living in Alignment</em></p>
+                <p className="text-muted-foreground text-sm">Independently published (2026)</p>
               </div>
             </div>
 

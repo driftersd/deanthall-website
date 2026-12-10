@@ -55,12 +55,19 @@ describe("academic profile content", () => {
 
   it("separates current manuscripts from published work using verified statuses", () => {
     expect(appSource).toContain("Current Research / Manuscripts");
-    expect(appSource).toContain("Critical Research on Religion");
     expect(appSource).toContain("The Algorithmic Generalized Other: Extending Mead's Theory of Self");
-    expect(appSource).toContain("Despertar: A Sociological Album Suite");
     expect(appSource).toContain("From Religious Identity to Perceived Dispossession: Political Powerlessness, Group Grievance, and Electoral Distrust in the 2020 ANES");
+    expect(appSource).toContain("Who Designed the Game? Artificial Intelligence and the Production of the Future It Predicts");
+    expect(appSource).not.toContain("When the Worldview Exceeds the Index");
+    expect(appSource).not.toContain("Despertar: A Sociological Album Suite");
     expect(appSource).not.toContain("Politics and Religion");
     expect(appSource).not.toContain("Journal for the Theory of Social Behaviour");
+  });
+
+  it("shows the current independently published book", () => {
+    expect(appSource).toContain("The 12 Steps for the Rest of Us: Honesty, Responsibility, and a Practical Path to Living in Alignment");
+    expect(appSource).toContain("Independently published (2026)");
+    expect(appSource).not.toContain("The Sacred Nation: Why \"Christian Nationalism\" Misnames America's Sacred Political Formation");
   });
 
   it("places Stagecraft-AI at the center of the current technology research area", () => {
