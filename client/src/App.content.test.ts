@@ -3,77 +3,76 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const appSource = readFileSync(path.resolve(process.cwd(), "client/src/App.tsx"), "utf8");
+const contentSource = readFileSync(path.resolve(process.cwd(), "client/src/content.ts"), "utf8");
 const documentHead = readFileSync(path.resolve(process.cwd(), "client/index.html"), "utf8");
+const sitemap = readFileSync(path.resolve(process.cwd(), "client/public/sitemap.xml"), "utf8");
 
-describe("academic profile content", () => {
-  it("shows the current fellowship accurately in the About section and CV", () => {
-    expect(appSource).toContain("2026–2027 San Diego and Imperial Counties Community College Association Regional Fellow assigned to Palomar College");
-    expect(appSource).toContain("Professional Appointments");
-    expect(appSource).toContain("fellowship housed through San Diego State University");
+describe("redesigned academic site", () => {
+  it("uses the approved scholarly identity and homepage statement", () => {
+    expect(appSource).toContain("Dean T. Hall");
+    expect(appSource).toContain("Sociologist of Power, Recognition, and Social Formation");
+    expect(appSource).toContain("I study how social worlds constitute subjects, organize recognition, and reproduce power.");
+    expect(appSource).toContain("Explore My Research");
+    expect(appSource).toContain("Download CV");
   });
 
-  it("uses the restored public identity across the hero, footer, and metadata", () => {
-    const legacyFramework = ["Sociology", "of", "Liber" + "ation"].join(" ");
-    expect(`${appSource}\n${documentHead}`.toLocaleLowerCase()).not.toContain(legacyFramework.toLocaleLowerCase());
-    expect(appSource).toContain("Sociologist of power, recognition, and social formation.");
-    expect(documentHead).toContain("Dean T. Hall | Sociologist of Power, Recognition, and Social Formation");
-    expect(documentHead).toContain("human-AI sociality");
+  it("centralizes six research areas and the three overarching concerns", () => {
+    expect(contentSource).toContain("Sacred Authority and Political Formation");
+    expect(contentSource).toContain("Recognition, Dignity, and Institutional Exclusion");
+    expect(contentSource).toContain("Democratic Legitimacy and Political Alienation");
+    expect(contentSource).toContain("Algorithmic Mediation and Social Formation");
+    expect(contentSource).toContain("Artificial Intelligence, Agency, and Institutional Power");
+    expect(contentSource).toContain("Critical Pedagogy and Knowledge Production");
+    expect(appSource).toContain("Power · Recognition · Social formation");
+  });
+
+  it("records the published AI & SOCIETY article and verified DOI", () => {
+    expect(contentSource).toContain("The precautionary principle of dignity: toward a Freirean ethic of human–AI collaboration");
+    expect(contentSource).toContain("10.1007/s00146-026-03305-1");
+    expect(contentSource).toContain("https://link.springer.com/article/10.1007%2Fs00146-026-03305-1");
+    expect(contentSource).toContain("Published online August 25, 2026");
+  });
+
+  it("distinguishes the Behind the Paper feature from peer-reviewed scholarship", () => {
+    expect(contentSource).toContain("Even Solo-Authored Papers Aren’t Really Solo");
+    expect(contentSource).toContain("Springer Nature Research Communities, Behind the Paper");
+    expect(contentSource).toContain("https://go.nature.com/4zHGcX6");
+    expect(contentSource).toContain("Public scholarship");
+  });
+
+  it("includes the corrected 2026 thesis record and ProQuest placeholder for verification", () => {
+    expect(contentSource).toContain("M.A. thesis, August 2026. ProQuest Publication No. 32858364.");
+    expect(contentSource).toContain("https://www.proquest.com/");
+    expect(sitemap).toContain("/publications/dismantling-sacred-veil");
+  });
+
+  it("keeps current manuscripts and statuses explicit", () => {
+    expect(contentSource).toContain("The Algorithmic Generalized Other: Extending Mead's Theory of Self");
+    expect(contentSource).toContain("From Religious Identity to Perceived Dispossession");
+    expect(contentSource).toContain("Who Designed the Game? Artificial Intelligence and the Production of the Future It Predicts");
+    expect(contentSource).toContain('category: "Under review"');
+    expect(contentSource).not.toContain("When the Worldview Exceeds the Index");
+    expect(contentSource).not.toContain("Despertar: A Sociological Album Suite");
+  });
+
+  it("preserves the book, project directory, and approved professional links", () => {
+    expect(contentSource).toContain("The 12 Steps for the Rest of Us");
+    expect(contentSource).toContain("https://therestofusbook.com");
+    expect(contentSource).toContain("Stagecraft-AI");
+    expect(contentSource).toContain("https://cognimap.org");
+    expect(contentSource).toContain("https://alumbra.app");
+  });
+
+  it("includes permanent concept URLs and the required AGO distinction", () => {
+    expect(contentSource).toContain("Algorithmic Generalized Other");
+    expect(contentSource).toContain("formed by a subject that becomes distorted through recursive, individuated algorithmic mediation");
+    expect(sitemap).toContain("/concepts/algorithmic-generalized-other");
+    expect(sitemap).toContain("/concepts/experimental-constitution");
+  });
+
+  it("contains the new top-level routes and metadata defaults", () => {
+    for (const route of ["/research", "/concepts", "/publications", "/teaching", "/projects", "/genealogy", "/about", "/cv"]) expect(appSource).toContain(`"${route}"`);
     expect(documentHead).toContain('"@type": "Person"');
-  });
-
-  it("links the published AI & SOCIETY article with its publication date", () => {
-    expect(appSource).toContain("Selected Publications");
-    expect(appSource).toContain("10.1007%2Fs00146-026-03305-1");
-    expect(appSource).toContain("The precautionary principle of dignity: toward a Freirean ethic of human–AI collaboration");
-    expect(appSource).toContain("published August 25, 2026");
-  });
-
-  it("distinguishes the Springer Nature Behind the Paper feature from peer-reviewed scholarship", () => {
-    expect(appSource).toContain("Even Solo-Authored Papers Aren’t Really Solo");
-    expect(appSource).toContain("https://go.nature.com/4zHGcX6");
-    expect(appSource).toContain("Springer Nature Research Communities");
-    expect(appSource).toContain("Behind the Paper (August 27, 2026)");
-  });
-
-  it("shows the corrected 2026 M.A. thesis year", () => {
-    expect(appSource).toContain("M.A. Thesis, San Diego State University (2026)");
-    expect(appSource).not.toContain("M.A. Thesis, San Diego State University (2024)");
-  });
-
-  it("includes the current CV education, appointment, and research records", () => {
-    expect(appSource).toContain("B.A. Social Sciences, California State University San Marcos (December 2023)");
-    expect(appSource).toContain("Adjunct Professor of Sociology, National University (October 2026–present)");
-    expect(appSource).toContain("Species Line Research Program");
-  });
-
-  it("includes the CV's added publication and public-writing records", () => {
-    expect(appSource).toContain("Serving Hungry College Students: An Investigation into Barriers to CalFresh at a Hispanic-Serving University");
-    expect(appSource).toContain("Who Designed the Game? Artificial Intelligence and the Production of the Future It Predicts");
-    expect(appSource).toContain("An AI apocalypse isn’t inevitable. Neither is AI safety.");
-    expect(appSource).toContain("What We Owe to Uncertainty");
-  });
-
-  it("separates current manuscripts from published work using verified statuses", () => {
-    expect(appSource).toContain("Current Research / Manuscripts");
-    expect(appSource).toContain("The Algorithmic Generalized Other: Extending Mead's Theory of Self");
-    expect(appSource).toContain("From Religious Identity to Perceived Dispossession: Political Powerlessness, Group Grievance, and Electoral Distrust in the 2020 ANES");
-    expect(appSource).toContain("Who Designed the Game? Artificial Intelligence and the Production of the Future It Predicts");
-    expect(appSource).not.toContain("When the Worldview Exceeds the Index");
-    expect(appSource).not.toContain("Despertar: A Sociological Album Suite");
-    expect(appSource).not.toContain("Politics and Religion");
-    expect(appSource).not.toContain("Journal for the Theory of Social Behaviour");
-  });
-
-  it("shows the current independently published book", () => {
-    expect(appSource).toContain("The 12 Steps for the Rest of Us: Honesty, Responsibility, and a Practical Path to Living in Alignment");
-    expect(appSource).toContain("https://therestofusbook.com");
-    expect(appSource).toContain("Independently published (2026)");
-    expect(appSource).not.toContain("The Sacred Nation: Why \"Christian Nationalism\" Misnames America's Sacred Political Formation");
-  });
-
-  it("places Stagecraft-AI at the center of the current technology research area", () => {
-    expect(appSource).toContain("Stagecraft-AI");
-    expect(appSource).toContain("human-centered multi-agent AI system");
-    expect(appSource).toContain("CogniMap and Alumbra are earlier projects");
+    expect(readFileSync(path.resolve(process.cwd(), "client/public/robots.txt"), "utf8")).toContain("Sitemap: https://deanthall.com/sitemap.xml");
   });
 });

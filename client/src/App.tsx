@@ -1,418 +1,122 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, BookOpen, ChevronDown, ExternalLink, FileText, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown, BookOpen, FileText, Download, ExternalLink } from "lucide-react";
+import { concepts, courses, getConcept, getProject, getPublication, projects, publications, researchAreas, siteMeta, thinkers } from "./content";
 
-const deanHallPhoto = "/manus-storage/public/WarmLibraryPortraitofaSmilingMan_7599743a.png";
+const intro = [
+  "I study how social worlds constitute subjects, organize recognition, and reproduce power. My research examines how institutions, cultural formations, and technological systems shape what people come to understand as natural, legitimate, possible, and true.",
+  "Across political sociology, social theory, critical pedagogy, and science and technology studies, my work asks how these arrangements are produced, whose agency they enable or constrain, and how they might be transformed.",
+  "My scholarship combines theoretical development, empirical investigation, public sociology, and experimental practice.",
+];
 
-function App() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+const nav = [
+  ["/", "Home"], ["/research", "Research"], ["/concepts", "Concepts"], ["/publications", "Publications"], ["/teaching", "Teaching"], ["/projects", "Projects"], ["/genealogy", "Intellectual Genealogy"], ["/about", "About"], ["/cv", "CV"],
+] as const;
 
+function usePath() {
+  const [path, setPath] = useState(window.location.pathname.replace(/\/$/, "") || "/");
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = ["home", "about", "research", "publications", "writing", "teaching", "cv", "connect"];
-      const scrollPosition = window.scrollY + 100;
-
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const { offsetTop, offsetHeight } = element;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handler = () => setPath(window.location.pathname.replace(/\/$/, "") || "/");
+    window.addEventListener("popstate", handler);
+    return () => window.removeEventListener("popstate", handler);
   }, []);
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setMobileMenuOpen(false);
-    }
-  };
-
-  return (
-    <div className="min-h-screen bg-background">
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <button onClick={() => scrollToSection("home")} className="text-xl font-bold text-foreground hover:text-accent-foreground transition-colors">
-              Dean T. Hall
-            </button>
-
-            <div className="hidden md:flex space-x-8">
-              {[
-                { id: "about", label: "About" },
-                { id: "research", label: "Research" },
-                { id: "publications", label: "Publications" },
-                { id: "writing", label: "Writing" },
-                { id: "teaching", label: "Teaching" },
-                { id: "cv", label: "CV" },
-                { id: "connect", label: "Connect" },
-              ].map(item => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`text-sm font-medium transition-colors ${
-                    activeSection === item.id ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-
-            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden p-2 text-foreground">
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-
-          {mobileMenuOpen && (
-            <div className="md:hidden py-4 space-y-2">
-              {[
-                { id: "about", label: "About" },
-                { id: "research", label: "Research" },
-                { id: "publications", label: "Publications" },
-                { id: "writing", label: "Writing" },
-                { id: "teaching", label: "Teaching" },
-                { id: "cv", label: "CV" },
-                { id: "connect", label: "Connect" },
-              ].map(item => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className="block w-full text-left px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted rounded-md transition-colors"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      </nav>
-
-      <section id="home" className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6 order-2 md:order-1">
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground leading-tight">Dean T. Hall</h1>
-              <p className="text-2xl sm:text-3xl text-muted-foreground font-light">Sociologist of power, recognition, and social formation.</p>
-              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed italic">
-                American Sacred Nationalism · Critical Pedagogy · AI &amp; Society
-              </p>
-              <p className="text-lg sm:text-xl text-foreground leading-relaxed">
-                I study how social orders determine who and what becomes recognizable, legitimate, sacred, deviant, or disposable. My research follows those questions across religion, nationalism, punishment, democratic life, and technology.
-              </p>
-              <div className="pt-4">
-                <Button onClick={() => scrollToSection("research")} size="lg" className="text-lg px-8 py-6">Explore the Work</Button>
-              </div>
-            </div>
-
-            <div className="order-1 md:order-2">
-              <div className="relative">
-                <img src={deanHallPhoto} alt="Dean T. Hall" className="w-full max-w-md mx-auto rounded-lg shadow-2xl" />
-              </div>
-            </div>
-          </div>
-
-          <button onClick={() => scrollToSection("about")} className="mt-16 mx-auto block text-muted-foreground hover:text-foreground transition-colors animate-bounce">
-            <ChevronDown size={32} />
-          </button>
-        </div>
-      </section>
-
-      <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8">About</h2>
-          <div className="space-y-6 text-lg text-foreground leading-relaxed">
-            <p>
-              Dean Thomas Hall is a sociologist whose work examines power, recognition, nationalism, inequality, and the social consequences of emerging technologies. He earned his M.A. in Sociology from San Diego State University, where his thesis developed the concept of American Sacred Nationalism to examine the historical and cultural processes through which nationalism, religion, and social hierarchy become mutually reinforcing. His current research extends this work into questions of recognition, human–AI collaboration, and emergent sociality.
-            </p>
-            <p>
-              Hall is an Adjunct Professor of Sociology at National University and a 2026–2027 San Diego and Imperial Counties Community College Association Regional Fellow assigned to Palomar College, with the fellowship housed through San Diego State University. He has also taught sociology at SDSU. His scholarship is informed by his experience as a formerly incarcerated scholar and by a commitment to understanding how institutions produce exclusion, whose knowledge is recognized, and how those processes might be transformed.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="research" className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">Research Program</h2>
-          <p className="text-xl text-muted-foreground mb-12 max-w-3xl">
-            I study how power becomes ordinary: how institutions, stories, moral vocabularies, and technologies organize recognition, belonging, and legitimacy.
-          </p>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-muted/50 border border-border rounded-lg p-8 space-y-4">
-              <div className="text-sm font-semibold text-primary uppercase tracking-wide">Research Area</div>
-              <h3 className="text-2xl font-bold text-foreground">Sacred Nation &amp; Political Formation</h3>
-              <p className="text-sm text-muted-foreground italic">American Sacred Nationalism, Christian nationalism, race, religion, and political legitimacy.</p>
-              <p className="text-foreground">
-                American Sacred Nationalism examines how national authority, hierarchy, and belonging become sacralized in American political life. It traces the historical and cultural processes through which nationalism, religion, and social hierarchy become mutually reinforcing.
-              </p>
-              <p className="text-sm text-muted-foreground">Book proposal under review at Springer Nature.</p>
-            </div>
-
-            <div className="bg-muted/50 border border-border rounded-lg p-8 space-y-4">
-              <div className="text-sm font-semibold text-primary uppercase tracking-wide">Research Area</div>
-              <h3 className="text-2xl font-bold text-foreground">Recognition, Dignity &amp; Social Sorting</h3>
-              <p className="text-sm text-muted-foreground italic">How institutions classify persons, distribute worth, and make inequality feel natural or deserved.</p>
-              <p className="text-foreground">
-                This work examines the institutional practices and moral vocabularies through which persons and groups are granted recognition, legitimacy, and belonging while others are rendered deviant, disposable, or outside the circle of concern.
-              </p>
-              <p className="text-sm text-muted-foreground">
-                Includes <em>The Precautionary Principle of Dignity</em>, published in <a href="https://link.springer.com/article/10.1007%2Fs00146-026-03305-1?utm_medium=organic_social&utm_source=partner&utm_content=null&utm_term=null&utm_campaign=CONR_JRNLS_LYLT_GL_PJNL_06PJ3_ARTPROMTK" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary transition-colors"><em>AI &amp; Society</em></a>.
-              </p>
-            </div>
-
-            <div className="bg-muted/50 border border-border rounded-lg p-8 space-y-4">
-              <div className="text-sm font-semibold text-primary uppercase tracking-wide">Research Area</div>
-              <h3 className="text-2xl font-bold text-foreground">Democratic Trust &amp; Political Alienation</h3>
-              <p className="text-sm text-muted-foreground italic">Election conspiracism, grievance, evangelical identity, and the conditions of democratic legitimacy.</p>
-              <p className="text-foreground">
-                This research examines how political powerlessness, group grievance, and religious identity shape electoral distrust and the conditions under which democratic institutions are viewed as legitimate.
-              </p>
-              <p className="text-sm text-muted-foreground"><em>From Religious Identity to Perceived Dispossession</em> is under review.</p>
-            </div>
-
-            <div className="bg-muted/50 border border-border rounded-lg p-8 space-y-4">
-              <div className="text-sm font-semibold text-primary uppercase tracking-wide">Research Area</div>
-              <h3 className="text-2xl font-bold text-foreground">AI, Technology &amp; Human Dignity</h3>
-              <p className="text-sm text-muted-foreground italic">Human-AI collaboration, critical pedagogy, and technical systems designed to preserve human agency.</p>
-              <p className="text-foreground">
-                The Species Line Research Program investigates the constitutive role of socialization in artificial intelligence and autonomous agency. It develops a theoretical and ethical framework through The Social Actor Orientation and an operational research framework through Engineering a Developing Social Actor. <strong>Stagecraft-AI</strong> is a human-centered multi-agent AI system designed to improve human-AI collaboration by bringing multiple structured perspectives into a single reasoning process. Rather than relying on one model response, Stagecraft organizes distinct AI roles and synthesizes their contributions while preserving human judgment and agency. Dean Hall is the founder of Stagecraft-AI. The underlying system is patent pending.
-              </p>
-              <p className="text-sm text-muted-foreground">CogniMap and Alumbra are earlier projects arising from related concerns with recognition, agency, dignity, social systems, and human-centered technology.</p>
-            </div>
-          </div>
-
-          <div className="mt-12 p-8 border-l-4 border-primary bg-muted/20 rounded-r-lg">
-            <p className="text-lg text-foreground leading-relaxed">
-              These research areas are related strands of one research program, not separate brands. Together they examine how social orders produce recognition, legitimacy, belonging, exclusion, and particular kinds of subjects.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="publications" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8">Publications & Manuscripts</h2>
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><FileText className="w-5 h-5 text-primary" />Selected Publications</h3>
-              <div className="space-y-6">
-                <div className="border-l-2 border-border pl-6 space-y-1">
-                  <p className="text-foreground font-medium">"Serving Hungry College Students: An Investigation into Barriers to CalFresh at a Hispanic-Serving University"</p>
-                  <p className="text-muted-foreground text-sm"><em>Project Rebound Journal</em> (2026)</p>
-                </div>
-                <div className="border-l-2 border-primary/50 pl-6 space-y-1">
-                  <p className="text-foreground font-medium">
-                    <a href="https://link.springer.com/article/10.1007%2Fs00146-026-03305-1?utm_medium=organic_social&utm_source=partner&utm_content=null&utm_term=null&utm_campaign=CONR_JRNLS_LYLT_GL_PJNL_06PJ3_ARTPROMTK" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
-                      "The precautionary principle of dignity: toward a Freirean ethic of human–AI collaboration" <ExternalLink className="w-4 h-4 inline ml-1" />
-                    </a>
-                  </p>
-                  <p className="text-muted-foreground text-sm"><em>AI &amp; SOCIETY</em> (published August 25, 2026)</p>
-                </div>
-                <div className="border-l-2 border-border pl-6 space-y-1">
-                  <p className="text-foreground font-medium">
-                    <a href="https://go.nature.com/4zHGcX6" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
-                      "Even Solo-Authored Papers Aren’t Really Solo" <ExternalLink className="w-4 h-4 inline ml-1" />
-                    </a>
-                  </p>
-                  <p className="text-muted-foreground text-sm"><em>Springer Nature Research Communities</em>, Behind the Paper (August 27, 2026)</p>
-                  <p className="text-muted-foreground text-sm">A feature on the intellectual development of the Precautionary Principle of Dignity, including its connections to Despertar, George Herbert Mead, Paulo Freire, and human–AI collaboration.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-10">
-              <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><FileText className="w-5 h-5 text-primary" />Current Research / Manuscripts</h3>
-              <div className="space-y-6">
-                <div className="border-l-2 border-primary/50 pl-6 space-y-1">
-                  <p className="text-foreground font-medium">"The Algorithmic Generalized Other: Extending Mead's Theory of Self"</p>
-                  <p className="text-muted-foreground text-sm">Under review</p>
-                </div>
-                <div className="border-l-2 border-primary/50 pl-6 space-y-1">
-                  <p className="text-foreground font-medium">"From Religious Identity to Perceived Dispossession: Political Powerlessness, Group Grievance, and Electoral Distrust in the 2020 ANES"</p>
-                  <p className="text-muted-foreground text-sm">Under review</p>
-                </div>
-                <div className="border-l-2 border-primary/50 pl-6 space-y-1">
-                  <p className="text-foreground font-medium">"Who Designed the Game? Artificial Intelligence and the Production of the Future It Predicts"</p>
-                  <p className="text-muted-foreground text-sm">Under review at <em>Social Epistemology</em></p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-10">
-              <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><BookOpen className="w-5 h-5 text-primary" />Book</h3>
-              <div className="border-l-2 border-primary/50 pl-6 space-y-2">
-                <p className="text-foreground font-medium"><a href="https://therestofusbook.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors"><em>The 12 Steps for the Rest of Us: Honesty, Responsibility, and a Practical Path to Living in Alignment</em> <ExternalLink className="w-4 h-4 inline ml-1" /></a></p>
-                <p className="text-muted-foreground text-sm">Independently published (2026)</p>
-              </div>
-            </div>
-
-            <div className="mt-10">
-              <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><FileText className="w-5 h-5 text-primary" />Thesis</h3>
-              <div className="border-l-2 border-primary/50 pl-6 space-y-1">
-                <p className="text-foreground font-medium"><em>Dismantling the Sacred Veil: American Sacred Nationalism as America's Embedded Worldview</em></p>
-                <p className="text-muted-foreground text-sm">M.A. Thesis, San Diego State University (2026)</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="writing" className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">Writing</h2>
-          <p className="text-xl text-muted-foreground mb-8">Public scholarship through <strong className="text-foreground">Structure and Biography</strong>, my Substack newsletter.</p>
-          <div className="space-y-6 text-lg text-foreground leading-relaxed">
-            <p>
-              I write to make sociological analysis available beyond the academy. <em>Structure and Biography</em> reads current events through the lens of American Sacred Nationalism, examining how Christian nationalism becomes American identity before anyone calls it politics. It is writing from inside that formation: naming the structures that shaped me, and tracing how they shape the country.
-            </p>
-
-            <div className="mt-8 bg-muted/50 border border-border rounded-lg p-8 space-y-6">
-              <h3 className="text-xl font-semibold text-foreground">Recent Essays</h3>
-              <div className="space-y-4">
-                <div className="border-l-2 border-primary/50 pl-6">
-                  <p className="text-foreground font-medium">"An AI apocalypse isn’t inevitable. Neither is AI safety."</p>
-                  <p className="text-sm text-muted-foreground"><em>The Washington Post</em>, Letters to the Editor (September 14, 2026)</p>
-                </div>
-                <div className="border-l-2 border-primary/50 pl-6">
-                  <p className="text-foreground font-medium">"What We Owe to Uncertainty"</p>
-                  <p className="text-sm text-muted-foreground"><em>Structure and Biography</em> (March 20, 2026)</p>
-                </div>
-                <div className="border-l-2 border-primary/50 pl-6">
-                  <a href="https://deanthall.substack.com/p/read-the-world" target="_blank" rel="noopener noreferrer" className="text-foreground font-medium hover:text-primary transition-colors">
-                    "Read the World" <ExternalLink className="w-4 h-4 inline ml-1" />
-                  </a>
-                  <p className="text-sm text-muted-foreground">Formation and the Broken Relationships Left Along the Way</p>
-                </div>
-                <div className="border-l-2 border-primary/50 pl-6">
-                  <a href="https://deanthall.substack.com/p/recognition-the-conversation-i-didnt" target="_blank" rel="noopener noreferrer" className="text-foreground font-medium hover:text-primary transition-colors">
-                    "Recognition: The Conversation I Didn't Know I Belonged To" <ExternalLink className="w-4 h-4 inline ml-1" />
-                  </a>
-                  <p className="text-sm text-muted-foreground">On Finding an Intellectual Home</p>
-                </div>
-                <div className="border-l-2 border-primary/50 pl-6">
-                  <a href="https://deanthall.substack.com/p/twenty-procedural-tools-senate-democrats" target="_blank" rel="noopener noreferrer" className="text-foreground font-medium hover:text-primary transition-colors">
-                    "Twenty Procedural Tools Senate Democrats Have" <ExternalLink className="w-4 h-4 inline ml-1" />
-                  </a>
-                  <p className="text-sm text-muted-foreground">Used as Tactics, Never as Strategy</p>
-                </div>
-              </div>
-              <div className="pt-4">
-                <a href="https://deanthall.substack.com" target="_blank" rel="noopener noreferrer" className="inline-block">
-                  <Button size="lg" className="text-base px-6 py-4"><ExternalLink className="w-5 h-5 mr-2" />Subscribe on Substack</Button>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="teaching" className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8">Teaching</h2>
-          <div className="space-y-6 text-lg text-foreground leading-relaxed">
-            <p>
-              I currently teach sociology as an Adjunct Professor at National University. My recent teaching includes Sociology 101 and linked community-engagement sections, along with bilingual English-Spanish office hours and scaffolded assignment support.
-            </p>
-            <p>
-              My teaching draws on the pedagogies of <strong>Paulo Freire</strong> and <strong> bell hooks</strong>. Education is not information transfer. It is a process of inquiry: developing the capacity to name the world, question one's own formation, and act collectively within the structures that shape our lives.
-            </p>
-            <p>
-              I structure courses around problem-posing rather than problem-solving. Students are not asked what to think but how to examine power, history, and possibility. Drawing from Freire's concept of conscientization, I invite students to interrogate how systems of meaning transform historically contingent arrangements into seemingly natural realities.
-            </p>
-            <p>
-              My own experience of incarceration and reentry shapes how I teach. I know what it means to be written off by institutions, to have your claim on recognition suspended. That experience grounds my commitment to ensuring that all students, especially those historically marginalized, are recognized as knowers, thinkers, and agents of change.
-            </p>
-            <p>
-              Despertar, my eighteen-track concept album on sociological theory, is integrated into my teaching practice. It translates critical theory into accessible, affective, and dialogical form, reflecting a commitment to knowledge that is lived, shared, and connected to experience.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="cv" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8">Curriculum Vitae</h2>
-          <div className="space-y-6 text-lg text-foreground leading-relaxed">
-            <div className="space-y-4"><h3 className="text-xl font-semibold text-foreground">Education</h3><p>M.A. Sociology, San Diego State University (August 2026)</p><p>B.A. Social Sciences, California State University San Marcos (December 2023), with primary study in Psychology and secondary study in Communications and Political Science</p></div>
-            <div className="space-y-4"><h3 className="text-xl font-semibold text-foreground">Professional Appointments</h3><p>Adjunct Professor of Sociology, National University (October 2026–present)</p><p>2026–2027 San Diego and Imperial Counties Community College Association Regional Fellow, assigned to Palomar College; fellowship housed through San Diego State University.</p></div>
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">Research Interests</h3>
-              <p>Political sociology, sociology of religion, nationalism, power and recognition, social inequality, democratic trust, human–AI sociality, critical pedagogy, and sociology of knowledge</p>
-            </div>
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">Theoretical Foundations</h3>
-              <p>Antonio Gramsci, Paulo Freire, Pierre Bourdieu, George Herbert Mead, W.E.B. Du Bois, Ida B. Wells, bell hooks, Frantz Fanon, Angela Davis, Loic Wacquant</p>
-            </div>
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">Research Experience</h3>
-              <p>Species Line Research Program; graduate research at San Diego State University; Project Rebound Research Lab study of food insecurity and CalFresh barriers at Hispanic-Serving Institutions.</p>
-            </div>
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">Presentations &amp; Public Engagement</h3>
-              <p>Presented research at the Pacific Sociological Association Annual Conference, SDSU Student Research Symposium, the Dignified Learning Projects Praxis in Education Student Conference, and Project Rebound Research Lab conferences. Guest lectures have addressed human–AI interaction, design and human capacity, autoethnography, American Sacred Nationalism, and incarceration and LGBTQIA+ experience.</p>
-            </div>
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">Innovation &amp; Community Technology</h3>
-              <p>Founder and lead developer of Alumbra, CogniMap, and Stagecraft-AI. Research and development interests include multi-agent AI coordination, sociological theory, survey and mixed-methods research, Python, JavaScript, SQL, and human-centered technology.</p>
-            </div>
-
-            <div className="mt-8 bg-muted/50 border border-border rounded-lg p-8">
-              <div className="flex items-start gap-4">
-                <FileText className="w-8 h-8 text-primary flex-shrink-0 mt-1" />
-                <div className="flex-1 space-y-4">
-                  <h3 className="text-2xl font-semibold text-foreground">Full CV</h3>
-                  <p className="text-muted-foreground">A complete curriculum vitae is available upon request.</p>
-                  <div className="pt-4"><a href="mailto:dean@deanthall.com?subject=CV%20Request" className="inline-block"><Button size="lg" className="text-base px-6 py-4"><Download className="w-5 h-5 mr-2" />Request CV</Button></a></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="connect" className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8">Connect</h2>
-          <div className="space-y-6 text-lg text-foreground leading-relaxed">
-            <p>
-              I am interested in connecting with scholars, organizers, educators, and practitioners working on questions of power, recognition, institutional exclusion, and human-centered technology. I welcome conversations about research collaboration, speaking engagements, and pedagogical partnerships.
-            </p>
-            <p>
-              I am particularly interested in work that centers the voices of those most affected by systems of exclusion and takes seriously the social conditions that shape recognition, belonging, and legitimacy.
-            </p>
-            <div className="pt-8">
-              <div className="bg-muted/50 border border-border rounded-lg p-8 space-y-4">
-                <h3 className="text-2xl font-semibold text-foreground">Get in Touch</h3>
-                <p className="text-muted-foreground">For collaboration, speaking, or research inquiries.</p>
-                <div className="pt-4 flex flex-wrap gap-4"><a href="mailto:dean@deanthall.com" className="inline-block"><Button size="lg" className="text-lg px-8 py-6">Email Me</Button></a><a href="https://www.linkedin.com/in/deanthallsd" target="_blank" rel="noopener noreferrer" className="inline-block"><Button variant="outline" size="lg" className="text-lg px-8 py-6">LinkedIn</Button></a></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <footer className="py-12 px-4 sm:px-6 lg:px-8 border-t border-border">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center space-y-2 text-muted-foreground">
-            <p className="text-sm">Dean T. Hall</p>
-            <p className="text-xs">Sociologist of power, recognition, and social formation.</p>
-            <p className="text-xs mt-4">&copy; {new Date().getFullYear()} Dean T. Hall. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
-    </div>
-  );
+  return path;
 }
 
-export default App;
+function SiteLink({ href, children, className = "", onClick: afterClick }: { href: string; children: React.ReactNode; className?: string; onClick?: () => void }) {
+  const internal = href.startsWith("/");
+  const onClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!internal) return;
+    event.preventDefault();
+    window.history.pushState({}, "", href);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    afterClick?.();
+  };
+  return <a href={href} onClick={onClick} className={className}>{children}</a>;
+}
+
+function Layout({ children }: { children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  return <div className="min-h-screen bg-[#f8f7f4] text-[#202428]">
+    <header className="sticky top-0 z-40 border-b border-[#d9dcda] bg-[#f8f7f4]/95 backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-10">
+        <SiteLink href="/" className="font-serif text-xl font-semibold tracking-tight">Dean T. Hall</SiteLink>
+        <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex">
+          {nav.slice(0, 6).map(([href, label]) => <SiteLink key={href} href={href} className="text-sm text-[#58616a] transition-colors hover:text-[#283f52]">{label}</SiteLink>)}
+          <details className="relative">
+            <summary className="cursor-pointer list-none text-sm text-[#58616a] hover:text-[#283f52]">More <ChevronDown className="inline h-3 w-3" /></summary>
+            <div className="absolute right-0 mt-3 w-56 border border-[#d9dcda] bg-[#f8f7f4] p-3 shadow-lg">
+              {nav.slice(6).map(([href, label]) => <SiteLink key={href} href={href} className="block px-3 py-2 text-sm text-[#58616a] hover:bg-[#eeefec] hover:text-[#283f52]">{label}</SiteLink>)}
+            </div>
+          </details>
+        </nav>
+        <button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)} className="rounded p-2 text-[#283f52] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b423e] lg:hidden">{open ? <X /> : <Menu />}</button>
+      </div>
+      {open && <nav aria-label="Mobile navigation" className="border-t border-[#d9dcda] px-5 py-3 lg:hidden">{nav.map(([href, label]) => <SiteLink key={href} href={href} onClick={close} className="block py-2 text-sm text-[#58616a]">{label}</SiteLink>)}</nav>}
+    </header>
+    <main>{children}</main>
+    <footer className="border-t border-[#d9dcda] bg-[#eeefec] px-5 py-12 lg:px-10">
+      <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-3">
+        <div><p className="font-serif text-xl">Dean T. Hall</p><p className="mt-2 max-w-sm text-sm leading-6 text-[#58616a]">Sociologist of power, recognition, and social formation.</p></div>
+        <div><p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#283f52]">Academic profiles</p><div className="mt-3 space-y-2 text-sm"><a href={siteMeta.linkedin} target="_blank" rel="noopener noreferrer" className="block underline-offset-4 hover:underline">LinkedIn</a><SiteLink href={siteMeta.substack} className="block underline-offset-4 hover:underline">Structure and Biography</SiteLink></div></div>
+        <div><p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#283f52]">Contact</p><a href={`mailto:${siteMeta.email}`} className="mt-3 block text-sm underline-offset-4 hover:underline">{siteMeta.email}</a><p className="mt-5 text-xs text-[#58616a]">This site uses no mandatory registration and no invasive behavioral profiling.</p></div>
+      </div>
+    </footer>
+  </div>;
+}
+
+function Eyebrow({ children }: { children: React.ReactNode }) { return <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#8b423e]">{children}</p>; }
+function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: string; children: React.ReactNode }) { return <section className="border-b border-[#d9dcda] px-5 py-20 lg:px-10"><div className="mx-auto max-w-4xl"><Eyebrow>{eyebrow}</Eyebrow><h1 className="max-w-4xl font-serif text-4xl leading-tight text-[#283f52] md:text-6xl">{title}</h1><div className="mt-7 max-w-3xl text-lg leading-8 text-[#58616a]">{children}</div></div></section>; }
+function Section({ title, children, muted = false }: { title: string; children: React.ReactNode; muted?: boolean }) { return <section className={`px-5 py-16 lg:px-10 ${muted ? "bg-[#eeefec]" : ""}`}><div className="mx-auto max-w-7xl"><h2 className="font-serif text-3xl text-[#283f52] md:text-4xl">{title}</h2><div className="mt-8">{children}</div></div></section>; }
+function Card({ children }: { children: React.ReactNode }) { return <article className="border-t-2 border-[#283f52] pt-5">{children}</article>; }
+function ArrowLink({ href, children }: { href: string; children: React.ReactNode }) { return <SiteLink href={href} className="inline-flex items-center gap-2 text-sm font-semibold text-[#8b423e] underline-offset-4 hover:underline">{children}<ArrowRight className="h-4 w-4" /></SiteLink>; }
+
+function Home() { return <>
+  <section className="px-5 py-20 lg:px-10 lg:py-28"><div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center"><div><Eyebrow>Sociology · social theory · knowledge and technology</Eyebrow><h1 className="font-serif text-5xl leading-[1.05] text-[#283f52] md:text-7xl">Dean T. Hall</h1><p className="mt-6 max-w-2xl font-serif text-2xl leading-tight text-[#58616a] md:text-4xl">Sociologist of Power, Recognition, and Social Formation</p><div className="mt-8 max-w-2xl space-y-5 text-lg leading-8 text-[#202428]">{intro.map((p) => <p key={p}>{p}</p>)}</div><div className="mt-9 flex flex-wrap gap-3"><Button asChild><SiteLink href="/research">Explore My Research</SiteLink></Button><Button variant="outline" asChild><SiteLink href="/publications">Publications</SiteLink></Button><Button variant="outline" asChild><a href={siteMeta.cv}>Download CV</a></Button></div></div><figure><img src={siteMeta.portrait} alt="Dean T. Hall in a library" className="mx-auto aspect-[4/5] w-full max-w-md object-cover grayscale" /><figcaption className="mt-3 text-xs text-[#58616a]">Dean T. Hall</figcaption></figure></div></section>
+  <Section title="One sociological inquiry"><div className="grid gap-8 md:grid-cols-3"><Card><h3 className="font-serif text-2xl text-[#283f52]">Power</h3><p className="mt-3 leading-7 text-[#58616a]">How authority, hierarchy, and legitimacy become ordinary within institutions and cultural formations.</p></Card><Card><h3 className="font-serif text-2xl text-[#283f52]">Recognition</h3><p className="mt-3 leading-7 text-[#58616a]">How subjects and populations are granted dignity, belonging, and intelligibility, or rendered disposable.</p></Card><Card><h3 className="font-serif text-2xl text-[#283f52]">Social formation</h3><p className="mt-3 leading-7 text-[#58616a]">How people become capable of knowing, acting, taking roles, and imagining alternatives within social worlds.</p></Card></div></Section>
+  <Section title="Featured theoretical contributions" muted><div className="grid gap-8 md:grid-cols-3">{concepts.slice(0, 3).map((c) => <Card key={c.slug}><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8b423e]">{c.short}</p><h3 className="mt-2 font-serif text-2xl text-[#283f52]">{c.title}</h3><p className="mt-3 leading-7 text-[#58616a]">{c.summary}</p><div className="mt-4"><ArrowLink href={`/concepts/${c.slug}`}>Read the concept</ArrowLink></div></Card>)}</div></Section>
+  <Section title="Selected scholarship"><div className="grid gap-8 md:grid-cols-2">{publications.slice(0, 4).map((p) => <Card key={p.slug}><p className="text-xs uppercase tracking-[0.16em] text-[#8b423e]">{p.category} · {p.year}</p><h3 className="mt-2 font-serif text-2xl text-[#283f52]">{p.title}</h3><p className="mt-2 text-sm text-[#58616a]">{p.venue || "Current research"} · {p.status}</p><div className="mt-4"><ArrowLink href={`/publications/${p.slug}`}>View record</ArrowLink></div></Card>)}</div></Section>
+  <Section title="Teaching, practice, and public sociology" muted><div className="grid gap-8 md:grid-cols-3"><Card><h3 className="font-serif text-2xl text-[#283f52]">Teaching</h3><p className="mt-3 leading-7 text-[#58616a]">Dialogical, critical, and grounded in the capacity to read and transform social worlds.</p><div className="mt-4"><ArrowLink href="/teaching">Teaching portfolio</ArrowLink></div></Card><Card><h3 className="font-serif text-2xl text-[#283f52]">Applied sociology</h3><p className="mt-3 leading-7 text-[#58616a]">Experimental practice connecting sociological knowledge to technological and institutional alternatives.</p><div className="mt-4"><ArrowLink href="/projects">Projects</ArrowLink></div></Card><Card><h3 className="font-serif text-2xl text-[#283f52]">Public scholarship</h3><p className="mt-3 leading-7 text-[#58616a]">Writing that carries sociological questions beyond the academy without flattening them.</p><div className="mt-4"><ArrowLink href="/publications?category=Public%20scholarship">Public writing</ArrowLink></div></Card></div></Section>
+</>; }
+
+function Research() { return <><PageIntro eyebrow="Research program" title="How do social arrangements constitute subjects, distribute recognition, reproduce power, and establish the conditions under which people understand and act within their worlds?"><p>This is one integrated research program. Its six areas are distinct enough to study and connected enough to illuminate one another.</p></PageIntro><Section title="A relational map"><div className="grid gap-8 lg:grid-cols-[1fr_0.8fr]"><div className="grid gap-5 sm:grid-cols-2">{researchAreas.map((area) => <Card key={area.slug}><h3 className="font-serif text-xl text-[#283f52]">{area.title}</h3><p className="mt-3 text-sm leading-6 text-[#58616a]">{area.summary}</p><p className="mt-3 text-xs leading-5 text-[#58616a]"><span className="font-semibold text-[#202428]">Associated:</span> {area.associated.join(" · ")}</p></Card>)}</div><aside className="border border-[#c8ceca] bg-[#eeefec] p-7"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8b423e]">Text alternative</p><p className="mt-3 font-serif text-2xl leading-tight text-[#283f52]">Power · Recognition · Social formation</p><p className="mt-4 text-sm leading-7 text-[#58616a]">Each research area asks how social arrangements become durable, how recognition is distributed, and how subjects are formed. The areas are mutually informing strands rather than a ranked list.</p><ul className="mt-5 space-y-2 text-sm leading-6 text-[#202428]">{researchAreas.map((a) => <li key={a.slug}><SiteLink href={`/research#${a.slug}`} className="underline underline-offset-4">{a.title}</SiteLink> connects these overarching concerns to a distinct sociological problem.</li>)}</ul></aside></div></Section></>; }
+
+function Concepts() { return <><PageIntro eyebrow="Concepts" title="Theoretical contributions in development"><p>These concepts name problems, mechanisms, and interventions that connect Hall's research across political sociology, social theory, critical pedagogy, and science and technology studies.</p></PageIntro><Section title="Concept index"><div className="grid gap-8 md:grid-cols-2">{concepts.map((c) => <Card key={c.slug}><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8b423e]">{c.short}</p><h2 className="mt-2 font-serif text-3xl text-[#283f52]"><SiteLink href={`/concepts/${c.slug}`} className="hover:underline">{c.title}</SiteLink></h2><p className="mt-3 leading-7 text-[#58616a]">{c.summary}</p><p className="mt-3 text-sm text-[#58616a]">Status: {c.status}</p></Card>)}</div></Section></>; }
+
+function ConceptDetail({ slug }: { slug: string }) { const c = getConcept(slug); if (!c) return <NotFound />; const linked = c.publicationSlugs.map(getPublication).filter(Boolean); return <><PageIntro eyebrow={`Concept · ${c.short}`} title={c.title}><p>{c.summary}</p></PageIntro><Section title="Concept overview"><div className="grid gap-10 lg:grid-cols-[1fr_0.7fr]"><div className="space-y-8 leading-8 text-[#58616a]"><div><h2 className="font-serif text-2xl text-[#283f52]">Sociological problem</h2><p className="mt-3">How are subjects, institutions, and forms of knowledge shaped by the arrangements through which power and recognition become ordinary?</p></div><div><h2 className="font-serif text-2xl text-[#283f52]">Central theoretical intervention</h2><p className="mt-3">{c.summary}</p></div><div><h2 className="font-serif text-2xl text-[#283f52]">Proposed mechanisms</h2><p className="mt-3">The concept directs attention to institutional conditions, recursive feedback, role-taking, classification, and the social production of what later appears natural or technical. Specific mechanisms remain differentiated by the associated research program.</p></div><div><h2 className="font-serif text-2xl text-[#283f52]">Implications</h2><p className="mt-3">The contribution asks researchers and practitioners to examine how arrangements enable or constrain agency, recognition, reflexivity, and alternative forms of collective life.</p></div></div><aside className="border-l-2 border-[#8b423e] pl-6"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8b423e]">Current status</p><p className="mt-3 leading-7 text-[#58616a]">{c.status}</p><p className="mt-7 text-xs font-semibold uppercase tracking-[0.16em] text-[#8b423e]">Foundations</p><p className="mt-3 leading-7 text-[#58616a]">{c.foundations}</p></aside></div></Section><Section title="Associated scholarship" muted><div className="space-y-6">{linked.map((p) => p && <Card key={p.slug}><h3 className="font-serif text-2xl text-[#283f52]">{p.title}</h3><p className="mt-2 text-sm text-[#58616a]">{p.venue || "Current research"} · {p.status}</p><p className="mt-3 leading-7 text-[#58616a]">{p.description}</p><div className="mt-4"><ArrowLink href={`/publications/${p.slug}`}>View publication record</ArrowLink></div></Card>)}</div></Section><Section title="Related concepts"><div className="flex flex-wrap gap-3">{c.related.map((item) => <span key={item} className="border border-[#c8ceca] px-3 py-2 text-sm text-[#58616a]">{item}</span>)}</div></Section></>; }
+
+function Publications() { const [category, setCategory] = useState("All"); const filtered = useMemo(() => category === "All" ? publications : publications.filter((p) => p.category === category), [category]); return <><PageIntro eyebrow="Publications and scholarship" title="A searchable record of academic, public, and pedagogical work"><p>Publication status is maintained in one structured record so the same work is not described differently across the site.</p></PageIntro><Section title="Publication index"><div className="mb-8 flex flex-wrap gap-3">{["All", "Published", "Under review", "Thesis", "Public scholarship"].map((item) => <button key={item} onClick={() => setCategory(item)} className={`border px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b423e] ${category === item ? "border-[#283f52] bg-[#283f52] text-white" : "border-[#c8ceca] text-[#58616a]"}`}>{item}</button>)}</div><div className="space-y-8">{filtered.map((p) => <Card key={p.slug}><div className="grid gap-4 lg:grid-cols-[1fr_0.35fr]"><div><p className="text-xs uppercase tracking-[0.16em] text-[#8b423e]">{p.category} · {p.year}</p><h2 className="mt-2 font-serif text-2xl text-[#283f52]"><SiteLink href={`/publications/${p.slug}`} className="hover:underline">{p.title}</SiteLink></h2><p className="mt-2 text-sm text-[#58616a]">{p.authors} · {p.venue || "Venue not supplied"}</p><p className="mt-3 leading-7 text-[#58616a]">{p.description}</p></div><div className="text-sm leading-7 text-[#58616a]"><p><strong>Status:</strong> {p.status}</p>{p.doi && <p className="mt-2 break-words"><strong>DOI:</strong> {p.doi}</p>}{p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-[#8b423e] underline underline-offset-4">Publisher or source <ExternalLink className="h-3 w-3" /></a>}</div></div></Card>)}</div></Section></>; }
+function PublicationDetail({ slug }: { slug: string }) { const p = getPublication(slug); if (!p) return <NotFound />; return <><PageIntro eyebrow={`${p.category} · ${p.year}`} title={p.title}><p>{p.description}</p></PageIntro><Section title="Publication record"><div className="grid gap-10 md:grid-cols-2"><div className="space-y-4 text-[#58616a]"><p><strong>Author:</strong> {p.authors}</p><p><strong>Venue:</strong> {p.venue || "Not supplied"}</p><p><strong>Status:</strong> {p.status}</p><p><strong>Research areas:</strong> {p.areas.map((a) => researchAreas.find((r) => r.slug === a)?.title).filter(Boolean).join(" · ")}</p></div><div className="space-y-4 text-[#58616a]">{p.doi && <p><strong>DOI:</strong> {p.doi}</p>}{p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#8b423e] underline underline-offset-4">Open verified source <ExternalLink className="h-4 w-4" /></a>}<p className="pt-4 text-sm">Recommended citation: Hall, D. ({p.year}). “{p.title}.” {p.venue}.</p></div></div></Section></>; }
+
+function Teaching() { return <><PageIntro eyebrow="Teaching portfolio" title="Teaching as dialogical social inquiry"><p>Teaching is a practice through which students develop the capacity to read, interrogate, and act within their social worlds.</p></PageIntro><Section title="Teaching philosophy"><div className="prose prose-slate max-w-3xl text-[#58616a]"><p>My teaching draws on Freirean pedagogy and engaged traditions that treat students as knowers. Courses are organized around problem-posing, reflexivity, sociological imagination, and the examination of how historically contingent arrangements become naturalized.</p><p>My recent teaching includes Sociology 101 and linked community-engagement sections. I have provided bilingual English–Spanish office hours and scaffolded assignment support.</p></div></Section><Section title="Pedagogical approaches" muted><div className="grid gap-8 md:grid-cols-2"><Card><h3 className="font-serif text-2xl text-[#283f52]">Freirean pedagogy</h3><p className="mt-3 leading-7 text-[#58616a]">Dialogical engagement, critical consciousness, praxis, and humanization.</p></Card><Card><h3 className="font-serif text-2xl text-[#283f52]">Despertar and Read the World</h3><p className="mt-3 leading-7 text-[#58616a]">Pedagogical interventions that cultivate critical consciousness and sociological imagination.</p></Card><Card><h3 className="font-serif text-2xl text-[#283f52]">Critical AI literacy</h3><p className="mt-3 leading-7 text-[#58616a]">Students interrogate AI-generated knowledge, algorithmic mediation, epistemological assumptions, and institutional power.</p></Card><Card><h3 className="font-serif text-2xl text-[#283f52]">Intellectual diversity</h3><p className="mt-3 leading-7 text-[#58616a]">Students encounter traditions and scholars historically marginalized within dominant curricula.</p></Card></div></Section><Section title="Courses and teaching evidence"><div className="grid gap-8 md:grid-cols-2"><div><h3 className="font-serif text-2xl text-[#283f52]">Courses taught</h3><ul className="mt-4 space-y-3 text-[#58616a]">{courses.map((c) => <li key={c}>{c}</li>)}</ul></div><div><h3 className="font-serif text-2xl text-[#283f52]">Materials structure</h3><p className="mt-4 leading-7 text-[#58616a]">Syllabi, sample assignments, lecture slides, classroom activities, assessment materials, teaching demonstrations, and anonymized testimonials can be added here as they are approved for public release. No identifiable student information is published without permission.</p></div></div></Section></>; }
+
+function Projects() { return <><PageIntro eyebrow="Projects" title="Applied Sociology and Experimental Practice"><p>These projects investigate how sociological knowledge can inform the design of technological, educational, and institutional alternatives. They are not all businesses or products.</p></PageIntro><Section title="Project directory"><div className="grid gap-8 md:grid-cols-2">{projects.map((p) => <Card key={p.slug}><p className="text-xs uppercase tracking-[0.16em] text-[#8b423e]">{p.type}</p><h2 className="mt-2 font-serif text-3xl text-[#283f52]"><SiteLink href={`/projects/${p.slug}`} className="hover:underline">{p.title}</SiteLink></h2><p className="mt-2 text-sm text-[#58616a]">{p.purpose}</p><p className="mt-4 leading-7 text-[#58616a]">{p.description}</p><p className="mt-4 text-sm text-[#58616a]"><strong>Status:</strong> {p.status}</p></Card>)}</div><p className="mt-10 border-l-2 border-[#8b423e] pl-5 text-sm leading-7 text-[#58616a]">Where a project link or current status still requires owner verification, the record says so directly. It is not presented as a completed product or as a verified public application.</p></Section></>; }
+function ProjectDetail({ slug }: { slug: string }) { const p = getProject(slug); if (!p) return <NotFound />; return <><PageIntro eyebrow={`${p.type} · Projects`} title={p.title}><p>{p.purpose}</p></PageIntro><Section title="Project record"><div className="grid gap-10 md:grid-cols-2"><div className="space-y-5 leading-7 text-[#58616a]"><p><strong>Social problem:</strong> {p.description}</p><p><strong>Sociological foundations:</strong> social formation, institutional power, recognition, agency, and the conditions under which knowledge is produced.</p><p><strong>Design intervention:</strong> {p.purpose}.</p></div><aside className="border-l-2 border-[#8b423e] pl-6 leading-7 text-[#58616a]"><p><strong>Audience:</strong> scholars, educators, collaborators, and communities affected by the relevant institutional or technological arrangement.</p><p className="mt-4"><strong>Development status:</strong> {p.status}</p>{p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-[#8b423e] underline underline-offset-4">Open project <ExternalLink className="h-4 w-4" /></a>}</aside></div></Section></>; }
+
+function Genealogy() { return <><PageIntro eyebrow="Intellectual genealogy" title="Ongoing interlocutors, not an exhaustive canon"><p>Hall's thinking has been formed, challenged, and extended through engagement with intellectual traditions. These interlocutors are not presented as a unified school or a closed list. The structure is intentionally expandable across African, Asian, Latin American, Indigenous, diasporic, and other traditions.</p></PageIntro><Section title="Interlocutors"><div className="grid gap-8 md:grid-cols-2">{thinkers.map(([name, area]) => <Card key={name}><h2 className="font-serif text-2xl text-[#283f52]">{name}</h2><p className="mt-3 leading-7 text-[#58616a]">{area}</p><p className="mt-3 text-sm italic text-[#58616a]">Engaged as an interlocutor through affinities, tensions, and questions for further development.</p></Card>)}</div></Section><Section title="Connected practice" muted><div className="grid gap-8 md:grid-cols-2"><Card><h3 className="font-serif text-2xl text-[#283f52]">CogniMap</h3><p className="mt-3 leading-7 text-[#58616a]">A knowledge-mapping project for tracing relationships among concepts and intellectual lineages.</p><div className="mt-4"><a href="https://cognimap.org" target="_blank" rel="noopener noreferrer" className="text-[#8b423e] underline underline-offset-4">Visit CogniMap</a></div></Card><Card><h3 className="font-serif text-2xl text-[#283f52]">Intellectual Lineage Project</h3><p className="mt-3 leading-7 text-[#58616a]">A developing project for expanding access to diverse intellectual traditions. Public description and link require further owner verification.</p></Card></div></Section></>; }
+
+function About() { return <><PageIntro eyebrow="About" title="Biography, institutions, and scholarly trajectory"><p>Dean T. Hall is a sociologist whose work examines power, recognition, social formation, institutional exclusion, and technological mediation.</p></PageIntro><Section title="Trajectory"><div className="max-w-3xl space-y-6 text-lg leading-8 text-[#58616a]"><p>Hall's educational trajectory includes San Diego City College, California State University San Marcos, and San Diego State University, where he completed an M.A. in Sociology in 2026. Project Rebound was part of his educational and intellectual development and informed research into food insecurity, institutional barriers, and the conditions under which knowledge is recognized.</p><p>His biography illuminates the institutional experiences and questions that inform his scholarship. It does not determine the boundaries of his research agenda, which spans political sociology, social theory, critical pedagogy, and science and technology studies.</p><p>He is an Adjunct Professor of Sociology at National University and a 2026–2027 SDICCCA Regional Fellow assigned to Palomar College, with the fellowship housed through SDSU.</p></div></Section><Section title="Download the CV" muted><p className="max-w-2xl leading-7 text-[#58616a]">The public curriculum vitae is available directly, without a contact-information gate.</p><div className="mt-5"><Button asChild><a href={siteMeta.cv}><FileText className="mr-2 h-4 w-4" />Download CV</a></Button></div></Section></>; }
+function CV() { return <><PageIntro eyebrow="Curriculum vitae" title="Current academic curriculum vitae"><p>Last updated December 2026. The public CV includes education, appointments, publications, research experience, teaching, presentations, professional activities, fellowships, and technical and methodological competencies.</p></PageIntro><Section title="CV access"><div className="border-t-2 border-[#283f52] pt-5"><Button asChild><a href={siteMeta.cv}><FileText className="mr-2 h-4 w-4" />Download Dean T. Hall CV</a></Button></div></Section></>; }
+function NotFound() { return <PageIntro eyebrow="Not found" title="This page is not available"><p>The requested scholarly record could not be found.</p></PageIntro>; }
+
+function Seo({ path }: { path: string }) {
+  useEffect(() => {
+    const slug = path.split("/").filter(Boolean).pop() || "";
+    const concept = path.startsWith("/concepts/") ? getConcept(slug) : undefined;
+    const publication = path.startsWith("/publications/") ? getPublication(slug) : undefined;
+    const project = path.startsWith("/projects/") ? getProject(slug) : undefined;
+    const title = concept?.title || publication?.title || project?.title || ({ "/": "Dean T. Hall | Sociologist of Power, Recognition, and Social Formation", "/research": "Research | Dean T. Hall", "/concepts": "Concepts | Dean T. Hall", "/publications": "Publications | Dean T. Hall", "/teaching": "Teaching | Dean T. Hall", "/projects": "Applied Sociology and Experimental Practice | Dean T. Hall", "/genealogy": "Intellectual Genealogy | Dean T. Hall", "/about": "About | Dean T. Hall", "/cv": "Curriculum Vitae | Dean T. Hall" }[path] || "Dean T. Hall | Sociology");
+    const description = concept?.summary || publication?.description || project?.description || "Dean T. Hall is a sociologist studying power, recognition, social formation, institutional exclusion, and technological mediation.";
+    document.title = title;
+    const setMeta = (name: string, content: string, property = false) => { const selector = property ? `meta[property=\"${name}\"]` : `meta[name=\"${name}\"]`; let element = document.head.querySelector(selector) as HTMLMetaElement | null; if (!element) { element = document.createElement("meta"); element.setAttribute(property ? "property" : "name", name); document.head.appendChild(element); } element.content = content; };
+    setMeta("description", description); setMeta("og:title", title, true); setMeta("og:description", description, true);
+    const canonical = `https://deanthall.com${path === "/" ? "/" : path}`; let link = document.head.querySelector("link[rel=canonical]") as HTMLLinkElement | null; if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.appendChild(link); } link.href = canonical;
+    const data = publication ? { "@context": "https://schema.org", "@type": publication.category === "Published" ? "ScholarlyArticle" : "CreativeWork", name: publication.title, author: { "@type": "Person", name: "Dean T. Hall" }, datePublished: publication.year.toString(), isPartOf: publication.venue, identifier: publication.doi } : { "@context": "https://schema.org", "@type": "Person", name: "Dean T. Hall", url: canonical, jobTitle: siteMeta.title, sameAs: [siteMeta.linkedin, siteMeta.substack] };
+    let script = document.head.querySelector("script[data-site-schema]") as HTMLScriptElement | null; if (!script) { script = document.createElement("script"); script.type = "application/ld+json"; script.dataset.siteSchema = "true"; document.head.appendChild(script); } script.textContent = JSON.stringify(data);
+  }, [path]);
+  return null;
+}
+
+export default function App() { const path = usePath(); let page: React.ReactNode; if (path === "/") page = <Home />; else if (path === "/research") page = <Research />; else if (path === "/concepts") page = <Concepts />; else if (path.startsWith("/concepts/")) page = <ConceptDetail slug={path.split("/")[2] || ""} />; else if (path === "/publications") page = <Publications />; else if (path.startsWith("/publications/")) page = <PublicationDetail slug={path.split("/")[2] || ""} />; else if (path === "/teaching") page = <Teaching />; else if (path === "/projects") page = <Projects />; else if (path.startsWith("/projects/")) page = <ProjectDetail slug={path.split("/")[2] || ""} />; else if (path === "/genealogy") page = <Genealogy />; else if (path === "/about") page = <About />; else if (path === "/cv") page = <CV />; else page = <NotFound />; return <><Seo path={path} /><Layout>{page}</Layout></>; }

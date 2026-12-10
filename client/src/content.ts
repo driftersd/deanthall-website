@@ -1,0 +1,77 @@
+export type PublicationStatus = "Published" | "Under review" | "Working paper" | "Thesis" | "Public scholarship" | "Conference presentation";
+
+export type Publication = {
+  slug: string;
+  title: string;
+  authors: string;
+  year: number;
+  venue: string;
+  category: PublicationStatus;
+  status: string;
+  description: string;
+  doi?: string;
+  url?: string;
+  areas: string[];
+  concepts: string[];
+};
+
+export const siteMeta = {
+  name: "Dean T. Hall",
+  title: "Sociologist of Power, Recognition, and Social Formation",
+  email: "dean@deanthall.com",
+  linkedin: "https://www.linkedin.com/in/deanthallsd",
+  substack: "https://deanthall.substack.com",
+  book: "https://therestofusbook.com",
+  cv: "/dean-hall-cv.pdf",
+  portrait: "/manus-storage/public/WarmLibraryPortraitofaSmilingMan_7599743a.png",
+};
+
+export const researchAreas = [
+  { slug: "sacred-authority", title: "Sacred Authority and Political Formation", summary: "How historically embedded worldviews, religious authority, political institutions, and cultural practices naturalize hierarchy and legitimate power.", associated: ["American Sacred Nationalism", "Religious and political authority", "Historical and institutional reproduction", "Sacred legitimation of inequality"] },
+  { slug: "recognition-dignity", title: "Recognition, Dignity, and Institutional Exclusion", summary: "How institutions distribute dignity, legitimacy, recognition, and belonging, and how people and populations become marginalized or excluded.", associated: ["Precautionary Principle of Dignity", "Institutional classification", "Recognition and exclusion", "Human agency within institutional arrangements"] },
+  { slug: "democratic-legitimacy", title: "Democratic Legitimacy and Political Alienation", summary: "Relationships between political alienation, perceived discrimination, religious belief, conspiracism, and democratic legitimacy.", associated: ["2020 American National Election Studies", "Political alienation", "Conspiratorial belief", "Perceived discrimination and social grievance"] },
+  { slug: "algorithmic-mediation", title: "Algorithmic Mediation and Social Formation", summary: "How algorithmically mediated environments influence the self, reflexivity, role-taking, and the generalized other.", associated: ["Algorithmic Generalized Other", "Recursive, individuated mediation", "Narrowing of social worlds", "Algorithmically mediated political formation"] },
+  { slug: "ai-agency", title: "Artificial Intelligence, Agency, and Institutional Power", summary: "The institutional, epistemological, experimental, and technical conditions through which AI systems are constituted, evaluated, governed, and understood.", associated: ["Who Designed the Game?", "Experimental Constitution of a Social Actor", "AI evaluation and experimental design", "Sociology of artificial intelligence"] },
+  { slug: "critical-pedagogy", title: "Critical Pedagogy and Knowledge Production", summary: "How educational practices can cultivate reflexivity, sociological imagination, critical consciousness, and the capacity to interrogate and transform social worlds.", associated: ["Despertar", "Read the World", "Critical AI literacy", "Freirean pedagogy"] },
+] as const;
+
+export const concepts = [
+  { slug: "american-sacred-nationalism", short: "ASN", title: "American Sacred Nationalism", summary: "A reconceptualization of Christian nationalism as a historically embedded American worldview and pedagogical regime through which political authority, social hierarchy, and national belonging are sacralized and reproduced.", foundations: "Paulo Freire, Pierre Bourdieu, Antonio Gramsci", status: "Developed through thesis research and continuing book-length work.", related: ["Sacred Authority and Political Formation", "Institutional reproduction", "Critical pedagogy"], publicationSlugs: ["dismantling-sacred-veil"] },
+  { slug: "precautionary-principle-of-dignity", short: "PPoD", title: "Precautionary Principle of Dignity", summary: "A Freirean ethical framework for human–AI collaboration that centers human dignity, agency, dialogue, and the development of human capacities.", foundations: "Paulo Freire, critical pedagogy, human-centered technology", status: "Published framework.", related: ["Recognition, Dignity, and Institutional Exclusion", "Artificial Intelligence, Agency, and Institutional Power"], publicationSlugs: ["precautionary-principle-of-dignity"] },
+  { slug: "algorithmic-generalized-other", short: "AGO", title: "Algorithmic Generalized Other", summary: "A theoretical extension of George Herbert Mead's account of social formation under conditions of algorithmic mediation. The generalized other is formed by a subject that becomes distorted through recursive, individuated algorithmic mediation; the algorithm itself is not the generalized other.", foundations: "George Herbert Mead, symbolic interactionism, social formation", status: "Theoretical argument under development; associated manuscript is under review.", related: ["Algorithmic Mediation and Social Formation", "Reflexivity", "Role-taking"], publicationSlugs: ["algorithmic-generalized-other"] },
+  { slug: "who-designed-the-game", short: "WDG", title: "Who Designed the Game?", summary: "An inquiry into the institutional and experimental arrangements through which knowledge about artificial intelligence behavior is produced.", foundations: "Sociology of knowledge, experimental design, institutional analysis", status: "Manuscript under review; research program in development.", related: ["Artificial Intelligence, Agency, and Institutional Power", "Evaluation environments", "Institutional production of knowledge"], publicationSlugs: ["who-designed-the-game"] },
+  { slug: "experimental-constitution", short: "ECSA", title: "Experimental Constitution of a Social Actor", summary: "A developing research program investigating whether alternative arrangements for constituting artificial systems might produce different forms of behavior and relational engagement.", foundations: "Mead's account of sociality, experimental design, laboratory ethnography", status: "Proposed research program, not an established empirical finding.", related: ["Artificial Intelligence, Agency, and Institutional Power", "Orientation and traceability", "Scalar-reward ablation"], publicationSlugs: [] },
+] as const;
+
+export const publications: Publication[] = [
+  { slug: "precautionary-principle-of-dignity", title: "The precautionary principle of dignity: toward a Freirean ethic of human–AI collaboration", authors: "Dean T. Hall", year: 2026, venue: "AI & SOCIETY", category: "Published", status: "Published online August 25, 2026", description: "A published ethical framework for human–AI collaboration centered on dignity, agency, dialogue, and human capacities.", doi: "10.1007/s00146-026-03305-1", url: "https://link.springer.com/article/10.1007%2Fs00146-026-03305-1", areas: ["recognition-dignity", "ai-agency"], concepts: ["precautionary-principle-of-dignity"] },
+  { slug: "calfresh-barriers", title: "Serving Hungry College Students: An Investigation into Barriers to CalFresh at a Hispanic-Serving University", authors: "Dean T. Hall", year: 2026, venue: "Project Rebound Journal", category: "Published", status: "Published", description: "An investigation of food insecurity and barriers to CalFresh access at a Hispanic-Serving Institution.", areas: ["recognition-dignity"], concepts: [] },
+  { slug: "algorithmic-generalized-other", title: "The Algorithmic Generalized Other: Extending Mead's Theory of Self", authors: "Dean T. Hall", year: 2026, venue: "Journal for the Theory of Social Behaviour", category: "Under review", status: "Under review", description: "A theoretical extension of Mead's account of the generalized other under recursive, individuated algorithmic mediation. The manuscript concerns how mediation can distort the generalized other constituted by the human subject.", areas: ["algorithmic-mediation"], concepts: ["algorithmic-generalized-other"] },
+  { slug: "electoral-distrust", title: "From Religious Identity to Perceived Dispossession: Political Powerlessness, Group Grievance, and Electoral Distrust in the 2020 ANES", authors: "Dean T. Hall", year: 2026, venue: "", category: "Under review", status: "Under review", description: "A quantitative study of religious identity, political alienation, perceived powerlessness, group grievance, and electoral distrust using 2020 ANES data.", areas: ["democratic-legitimacy"], concepts: [] },
+  { slug: "who-designed-the-game", title: "Who Designed the Game? Artificial Intelligence and the Production of the Future It Predicts", authors: "Dean T. Hall", year: 2026, venue: "Social Epistemology", category: "Under review", status: "Under review", description: "An inquiry into how evaluation environments, reward structures, experimental constraints, institutional incentives, and interpretive frameworks shape the behavior later attributed to AI systems.", areas: ["ai-agency"], concepts: ["who-designed-the-game"] },
+  { slug: "dismantling-sacred-veil", title: "Dismantling the Sacred Veil: American Sacred Nationalism as America's Embedded Worldview", authors: "Dean T. Hall", year: 2026, venue: "San Diego State University", category: "Thesis", status: "M.A. thesis, August 2026. ProQuest Publication No. 32858364.", description: "A historical, critical-theory, and autoethnographic analysis developing American Sacred Nationalism as an embedded worldview.", url: "https://www.proquest.com/", areas: ["sacred-authority"], concepts: ["american-sacred-nationalism"] },
+  { slug: "even-solo-authored", title: "Even Solo-Authored Papers Aren’t Really Solo", authors: "Dean T. Hall", year: 2026, venue: "Springer Nature Research Communities, Behind the Paper", category: "Public scholarship", status: "Published August 27, 2026", description: "A Behind the Paper feature on the intellectual development of the Precautionary Principle of Dignity, Despertar, Mead, Freire, and human–AI collaboration.", url: "https://go.nature.com/4zHGcX6", areas: ["ai-agency", "critical-pedagogy"], concepts: ["precautionary-principle-of-dignity"] },
+  { slug: "washington-post-letter", title: "An AI apocalypse isn’t inevitable. Neither is AI safety.", authors: "Dean T. Hall", year: 2026, venue: "The Washington Post, Letters to the Editor", category: "Public scholarship", status: "Published September 14, 2026", description: "A public intervention on the social and political choices shaping AI futures.", areas: ["ai-agency"], concepts: [] },
+  { slug: "uncertainty", title: "What We Owe to Uncertainty", authors: "Dean T. Hall", year: 2026, venue: "Structure and Biography", category: "Public scholarship", status: "Published March 20, 2026", description: "Public sociology through Hall's Substack publication.", url: siteMeta.substack, areas: ["critical-pedagogy"], concepts: [] },
+  { slug: "12-steps-rest-of-us", title: "The 12 Steps for the Rest of Us: Honesty, Responsibility, and a Practical Path to Living in Alignment", authors: "Dean T. Hall", year: 2026, venue: "Independent publication", category: "Public scholarship", status: "Independently published in 2026", description: "A book-length reframing of the Twelve Steps as a practical moral technology of accountability, repair, and honest self-examination.", url: siteMeta.book, areas: ["critical-pedagogy"], concepts: [] },
+];
+
+export const projects = [
+  { slug: "clearscribe", title: "ClearScribe", type: "Experimental prototype", purpose: "Human–AI writing and collaboration", description: "A proposed writing environment for examining how AI can support expression without displacing authorial judgment or agency.", status: "Description and application link require owner verification.", url: "" },
+  { slug: "alumbra", title: "Alumbra", type: "Active application", purpose: "Immigration detention notification and information accessibility", description: "A community-powered alert system intended to notify trusted contacts when users are detained by law enforcement or immigration authorities.", status: "Active project; current deployment and public link require owner verification.", url: "https://alumbra.app" },
+  { slug: "cognimap", title: "CogniMap", type: "Research tool", purpose: "Intellectual genealogy and knowledge mapping", description: "A platform for mapping relationships among scholarly concepts and tracing intellectual lineages.", status: "Earlier project; current application status requires owner verification.", url: "https://cognimap.org" },
+  { slug: "stagecraft-ai", title: "Stagecraft-AI", type: "Experimental research and development", purpose: "Multi-agent AI coordination and human–AI collaboration", description: "A sociologically informed coordination layer for structured perspectives, role-taking, contextual reasoning, and human judgment in multi-agent AI systems.", status: "Active research and development; underlying system described as patent pending in the current site record.", url: "" },
+  { slug: "read-the-room", title: "Read the Room", type: "Participatory practice", purpose: "Educational and participatory engagement", description: "A developing practice for reading social situations, audiences, and institutional contexts as objects of shared inquiry.", status: "Description and development status require owner verification.", url: "" },
+  { slug: "despertar", title: "Despertar", type: "Completed pedagogical practice", purpose: "Critical pedagogical practice", description: "An eighteen-track sociological album suite used to translate theory into accessible, affective, and dialogical form.", status: "Existing teaching practice and public scholarship record.", url: "" },
+  { slug: "intellectual-lineage", title: "Intellectual Lineage Project", type: "Developing research project", purpose: "Expanding access to diverse intellectual traditions", description: "A proposed project connected to CogniMap that makes intellectual genealogy more visible, plural, and open to traditions beyond a narrow canon.", status: "Developing project; description and application link require owner verification.", url: "" },
+] as const;
+
+export const thinkers = [
+  ["Paulo Freire", "Dialogue, critical consciousness, praxis, humanization"], ["Antonio Gramsci", "Hegemony, common sense, cultural and political formation"], ["Karl Marx", "Political economy, material conditions, domination"], ["George Herbert Mead", "Social formation of the self, reflexivity, role-taking"], ["Pierre Bourdieu", "Habitus, symbolic power, reproduction"], ["Ida B. Wells", "Counter-knowledge, empirical inquiry, racialized violence"], ["bell hooks", "Engaged pedagogy, domination, education as liberation"], ["Michel Foucault", "Subject formation, disciplinary power, knowledge"],
+] as const;
+
+export const courses = ["Sociology 101: Introductory Sociology", "Community Engagement Lab", "Critical AI literacy and social inquiry"];
+
+export const getPublication = (slug: string) => publications.find((item) => item.slug === slug);
+export const getConcept = (slug: string) => concepts.find((item) => item.slug === slug);
+export const getProject = (slug: string) => projects.find((item) => item.slug === slug);
