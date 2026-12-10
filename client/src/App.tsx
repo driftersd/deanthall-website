@@ -252,7 +252,7 @@ function App() {
             <div className="mt-10">
               <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><BookOpen className="w-5 h-5 text-primary" />Book</h3>
               <div className="border-l-2 border-primary/50 pl-6 space-y-2">
-                <p className="text-foreground font-medium"><em>The 12 Steps for the Rest of Us: Honesty, Responsibility, and a Practical Path to Living in Alignment</em></p>
+                <p className="text-foreground font-medium"><a href="https://therestofusbook.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors"><em>The 12 Steps for the Rest of Us: Honesty, Responsibility, and a Practical Path to Living in Alignment</em> <ExternalLink className="w-4 h-4 inline ml-1" /></a></p>
                 <p className="text-muted-foreground text-sm">Independently published (2026)</p>
               </div>
             </div>

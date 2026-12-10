@@ -66,6 +66,7 @@ describe("academic profile content", () => {
 
   it("shows the current independently published book", () => {
     expect(appSource).toContain("The 12 Steps for the Rest of Us: Honesty, Responsibility, and a Practical Path to Living in Alignment");
+    expect(appSource).toContain("https://therestofusbook.com");
     expect(appSource).toContain("Independently published (2026)");
     expect(appSource).not.toContain("The Sacred Nation: Why \"Christian Nationalism\" Misnames America's Sacred Political Formation");
   });
