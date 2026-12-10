@@ -22,3 +22,11 @@ The homepage introduces the integrated research program. Research explains the s
 ## Implementation boundary
 
 This is a staging implementation. It has not been published. Owner-sensitive records, including ORCID, institutional profiles, ProQuest destination, project URLs and statuses, teaching evidence, permitted manuscript downloads, and the exact public CV file, remain verification items before publication.
+
+## Public Sociology and store audit
+
+The staging site now includes a primary Public Sociology route with three areas: Public Writing and Commentary, Sociology Beyond the Classroom, and The Sociological Imagination Store. The store is framed as a creative expression of public sociology and remains distinct from academic publications, teaching materials, and research pages.
+
+The supplied public storefront URL, `https://sociologicalimagination.printful.me/`, is reachable and displays The Sociological Imagination brand with a public apparel catalog. The public audit verified category navigation, visible product names referencing Harriet Martineau, Ida B. Wells, Antonio Gramsci, and Michel Foucault, English and Spanish variants on multiple products, direct product slugs, public CDN mockup URLs, a cart entry point, and privacy, cookie, terms, and help links. The audit did not enter checkout or submit a transaction. The project still contains no platform credentials, checkout code, payment integration, fulfillment configuration, customer records, or order data. Therefore the redesign links to the existing storefront and does not migrate, duplicate, or modify commerce infrastructure.
+
+The new review-only `/store` route uses the complete supplied introduction and tagline, presents four verified public product URLs as educationally extensible records, and labels image reuse and scholarly associations as pending authorization or owner verification. Printful documents a custom website address during Quick Store creation, but its public documentation does not confirm that an arbitrary branded subdomain such as `shop.deanthall.com` can be connected. No DNS change was made.

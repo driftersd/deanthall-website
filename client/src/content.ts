@@ -15,6 +15,18 @@ export type Publication = {
   concepts: string[];
 };
 
+export type StoreProduct = {
+  title: string;
+  printfulUrl: string;
+  imageUrl?: string;
+  imageStatus: string;
+  concept: string;
+  theoristTradition: string;
+  explanation: string;
+  suggestedReadings: string[];
+  relatedSiteLinks: string[];
+};
+
 export const siteMeta = {
   name: "Dean T. Hall",
   title: "Sociologist of Power, Recognition, and Social Formation",
@@ -25,6 +37,33 @@ export const siteMeta = {
   cv: "/dean-hall-cv.pdf",
   portrait: "/manus-storage/public/WarmLibraryPortraitofaSmilingMan_7599743a.png",
 };
+
+export const publicSociology = {
+  title: "Public Sociology",
+  summary: "A bridge between academic sociology and audiences beyond universities, scholarly journals, and traditional educational institutions.",
+  areas: [
+    { slug: "public-writing", title: "Public Writing and Commentary", description: "Accessible essays and commentary that carry sociological questions into public conversations about power, recognition, biography, history, and social change.", href: "/publications?category=Public%20scholarship" },
+    { slug: "beyond-classroom", title: "Sociology Beyond the Classroom", description: "Teaching, creative practice, and everyday inquiry that make sociological imagination available as a way of reading the world rather than as knowledge confined to a course or institution.", href: "/teaching" },
+    { slug: "sociological-imagination-store", title: "The Sociological Imagination Store", description: "A distinct creative and commercial expression of public sociology through apparel, artwork, and other forms of sociological thought.", href: "https://sociologicalimagination.printful.me/" },
+  ],
+  store: {
+    title: "The Sociological Imagination — Sociology Beyond the Classroom",
+    tagline: "Wear the Question. Challenge the Ordinary.",
+    introduction: [
+      "The Sociological Imagination brings sociology into everyday life. Through creative expressions of social theory, critical inquiry, and sociological thought, we invite people to question what appears natural, connect biography with history, and recognize the social forces shaping our worlds.",
+      "Sociology does not belong exclusively in classrooms, textbooks, or academic journals. It belongs wherever people encounter, question, and construct their social worlds.",
+    ],
+    url: "https://sociologicalimagination.printful.me/",
+    status: "Public storefront URL, visible catalog, direct product slugs, and public CDN image URLs verified. Image authorization and educational associations remain owner-review items.",
+    catalogNote: "The public catalog currently shows apparel referencing Harriet Martineau, Ida B. Wells, Antonio Gramsci, and Michel Foucault, including English and Spanish variants on multiple products. Prices, variants, inventory, checkout, and fulfillment remain authoritative at Printful.",
+    products: [
+      { title: "Harriet Martineau — Long-Sleeve Tee (English)", printfulUrl: "https://sociologicalimagination.printful.me/product/harriett-martineau-english-unisex-long-sleeve-tee", imageStatus: "Public image observed; authorization to reuse on deanthall.com is pending.", concept: "Intellectual genealogy", theoristTradition: "Harriet Martineau", explanation: "Catalog title identifies Harriet Martineau as the referenced intellectual figure.", suggestedReadings: [], relatedSiteLinks: [] },
+      { title: "Ida B. Wells — Long-Sleeve Tee (English)", printfulUrl: "https://sociologicalimagination.printful.me/product/ida-b-wells-english-unisex-long-sleeve-tee", imageStatus: "Public image observed; authorization to reuse on deanthall.com is pending.", concept: "Intellectual genealogy", theoristTradition: "Ida B. Wells", explanation: "Catalog title identifies Ida B. Wells as the referenced intellectual figure.", suggestedReadings: [], relatedSiteLinks: [] },
+      { title: "Antonio Gramsci — Garment-Dyed Heavyweight Long-Sleeve Tee (English)", printfulUrl: "https://sociologicalimagination.printful.me/product/garment-dyed-heavyweight-long-sleeve-shirt-gramsci-english", imageStatus: "Public image observed; authorization to reuse on deanthall.com is pending.", concept: "Intellectual genealogy", theoristTradition: "Antonio Gramsci", explanation: "Catalog title identifies Antonio Gramsci as the referenced intellectual figure.", suggestedReadings: [], relatedSiteLinks: [] },
+      { title: "Michel Foucault #2, The Panopticon — Garment-Dyed Heavyweight Tee (English)", printfulUrl: "https://sociologicalimagination.printful.me/product/unisex-garment-dyed-heavyweight-t-shirt", imageStatus: "Public image observed; authorization to reuse on deanthall.com is pending.", concept: "Intellectual genealogy", theoristTradition: "Michel Foucault", explanation: "Catalog title identifies Michel Foucault and the Panopticon as the referenced intellectual tradition and concept.", suggestedReadings: [], relatedSiteLinks: [] },
+    ] satisfies StoreProduct[],
+  },
+} as const;
 
 export const researchAreas = [
   { slug: "sacred-authority", title: "Sacred Authority and Political Formation", summary: "How historically embedded worldviews, religious authority, political institutions, and cultural practices naturalize hierarchy and legitimate power.", associated: ["American Sacred Nationalism", "Religious and political authority", "Historical and institutional reproduction", "Sacred legitimation of inequality"] },

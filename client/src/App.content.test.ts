@@ -71,8 +71,34 @@ describe("redesigned academic site", () => {
   });
 
   it("contains the new top-level routes and metadata defaults", () => {
-    for (const route of ["/research", "/concepts", "/publications", "/teaching", "/projects", "/genealogy", "/about", "/cv"]) expect(appSource).toContain(`"${route}"`);
+    for (const route of ["/research", "/concepts", "/publications", "/teaching", "/projects", "/public-sociology", "/genealogy", "/about", "/cv"]) expect(appSource).toContain(`"${route}"`);
     expect(documentHead).toContain('"@type": "Person"');
     expect(readFileSync(path.resolve(process.cwd(), "client/public/robots.txt"), "utf8")).toContain("Sitemap: https://deanthall.com/sitemap.xml");
+  });
+
+  it("adds Public Sociology without duplicating store commerce infrastructure", () => {
+    expect(contentSource).toContain("Public Writing and Commentary");
+    expect(contentSource).toContain("Sociology Beyond the Classroom");
+    expect(contentSource).toContain("The Sociological Imagination Store");
+    expect(contentSource).toContain("The Sociological Imagination brings sociology into everyday life.");
+    expect(contentSource).toContain("Sociology does not belong exclusively in classrooms, textbooks, or academic journals.");
+    expect(contentSource).toContain("Wear the Question. Challenge the Ordinary.");
+    expect(contentSource).toContain("https://sociologicalimagination.printful.me/");
+    expect(contentSource).toContain("Harriet Martineau, Ida B. Wells, Antonio Gramsci, and Michel Foucault");
+    expect(sitemap).toContain("https://deanthall.com/public-sociology");
+    expect(appSource).toContain("separate commercial destination");
+    expect(appSource).toContain("View on Printful");
+    expect(appSource).not.toContain("add to cart");
+  });
+
+  it("adds the dedicated store route and verified public catalog records", () => {
+    expect(appSource).toContain('path === "/store"');
+    expect(appSource).toContain("The Sociological Imagination — Sociology Beyond the Classroom");
+    expect(appSource).toContain("Explore the Collection");
+    expect(appSource).toContain("Custom domain finding");
+    expect(contentSource).toContain("harriett-martineau-english-unisex-long-sleeve-tee");
+    expect(contentSource).toContain("ida-b-wells-english-unisex-long-sleeve-tee");
+    expect(contentSource).toContain("garment-dyed-heavyweight-long-sleeve-shirt-gramsci-english");
+    expect(sitemap).toContain("https://deanthall.com/store");
   });
 });
