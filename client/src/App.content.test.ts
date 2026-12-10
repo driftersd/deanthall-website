@@ -80,22 +80,26 @@ describe("redesigned academic site", () => {
     expect(contentSource).toContain("Public Writing and Commentary");
     expect(contentSource).toContain("Sociology Beyond the Classroom");
     expect(contentSource).toContain("The Sociological Imagination Store");
-    expect(contentSource).toContain("The Sociological Imagination brings sociology into everyday life.");
-    expect(contentSource).toContain("Sociology does not belong exclusively in classrooms, textbooks, or academic journals.");
-    expect(contentSource).toContain("Wear the Question. Challenge the Ordinary.");
+    expect(contentSource).toContain("An independent collection of sociology-inspired apparel celebrating social theory, intellectual curiosity");
+    expect(contentSource).toContain("Featuring original designs in English and Spanish.");
+    expect(contentSource).toContain("Wear Your Sociology.");
     expect(contentSource).toContain("https://sociologicalimagination.printful.me/");
     expect(contentSource).toContain("Harriet Martineau, Ida B. Wells, Antonio Gramsci, and Michel Foucault");
     expect(sitemap).toContain("https://deanthall.com/public-sociology");
-    expect(appSource).toContain("separate commercial destination");
-    expect(appSource).toContain("View on Printful");
+    expect(appSource).toContain("Independent brand");
+    expect(appSource).toContain("View product");
     expect(appSource).not.toContain("add to cart");
   });
 
   it("adds the dedicated store route and verified public catalog records", () => {
     expect(appSource).toContain('path === "/store"');
     expect(appSource).toContain("The Sociological Imagination — Sociology Beyond the Classroom");
-    expect(appSource).toContain("Explore the Collection");
-    expect(appSource).toContain("Custom domain finding");
+    expect(appSource).toContain("Visit the Store");
+    expect(appSource).toContain('href="/store"');
+    expect(appSource).toContain('>Shop</SiteLink>');
+    expect(contentSource).toContain("harriet-martineau-english_cc845f04.webp");
+    expect(contentSource).toContain("ida-b-wells-english_03d2e4b8.webp");
+    expect(contentSource).toContain("antonio-gramsci-english_0fe773ea.webp");
     expect(contentSource).toContain("harriett-martineau-english-unisex-long-sleeve-tee");
     expect(contentSource).toContain("ida-b-wells-english-unisex-long-sleeve-tee");
     expect(contentSource).toContain("garment-dyed-heavyweight-long-sleeve-shirt-gramsci-english");
