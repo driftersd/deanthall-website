@@ -135,7 +135,7 @@ function App() {
               Dean Thomas Hall is a sociologist whose work examines power, recognition, nationalism, inequality, and the social consequences of emerging technologies. He earned his M.A. in Sociology from San Diego State University, where his thesis developed the concept of American Sacred Nationalism to examine the historical and cultural processes through which nationalism, religion, and social hierarchy become mutually reinforcing. His current research extends this work into questions of recognition, human–AI collaboration, and emergent sociality.
             </p>
             <p>
-              Hall is a 2026–2027 San Diego and Imperial Counties Community College Association Regional Fellow assigned to Palomar College, with the fellowship housed through San Diego State University, and has taught sociology at SDSU. His scholarship is informed by his experience as a formerly incarcerated scholar and by a commitment to understanding how institutions produce exclusion, whose knowledge is recognized, and how those processes might be transformed.
+              Hall is an Adjunct Professor of Sociology at National University and a 2026–2027 San Diego and Imperial Counties Community College Association Regional Fellow assigned to Palomar College, with the fellowship housed through San Diego State University. He has also taught sociology at SDSU. His scholarship is informed by his experience as a formerly incarcerated scholar and by a commitment to understanding how institutions produce exclusion, whose knowledge is recognized, and how those processes might be transformed.
             </p>
           </div>
         </div>
@@ -186,7 +186,7 @@ function App() {
               <h3 className="text-2xl font-bold text-foreground">AI, Technology &amp; Human Dignity</h3>
               <p className="text-sm text-muted-foreground italic">Human-AI collaboration, critical pedagogy, and technical systems designed to preserve human agency.</p>
               <p className="text-foreground">
-                <strong>Stagecraft-AI</strong> is a human-centered multi-agent AI system designed to improve human-AI collaboration by bringing multiple structured perspectives into a single reasoning process. Rather than relying on one model response, Stagecraft organizes distinct AI roles and synthesizes their contributions while preserving human judgment and agency. Dean Hall is the founder of Stagecraft-AI. The underlying system is patent pending.
+                The Species Line Research Program investigates the constitutive role of socialization in artificial intelligence and autonomous agency. It develops a theoretical and ethical framework through The Social Actor Orientation and an operational research framework through Engineering a Developing Social Actor. <strong>Stagecraft-AI</strong> is a human-centered multi-agent AI system designed to improve human-AI collaboration by bringing multiple structured perspectives into a single reasoning process. Rather than relying on one model response, Stagecraft organizes distinct AI roles and synthesizes their contributions while preserving human judgment and agency. Dean Hall is the founder of Stagecraft-AI. The underlying system is patent pending.
               </p>
               <p className="text-sm text-muted-foreground">CogniMap and Alumbra are earlier projects arising from related concerns with recognition, agency, dignity, social systems, and human-centered technology.</p>
             </div>
@@ -207,6 +207,10 @@ function App() {
             <div>
               <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2"><FileText className="w-5 h-5 text-primary" />Selected Publications</h3>
               <div className="space-y-6">
+                <div className="border-l-2 border-border pl-6 space-y-1">
+                  <p className="text-foreground font-medium">"Serving Hungry College Students: An Investigation into Barriers to CalFresh at a Hispanic-Serving University"</p>
+                  <p className="text-muted-foreground text-sm"><em>Project Rebound Journal</em> (2026)</p>
+                </div>
                 <div className="border-l-2 border-primary/50 pl-6 space-y-1">
                   <p className="text-foreground font-medium">
                     <a href="https://link.springer.com/article/10.1007%2Fs00146-026-03305-1?utm_medium=organic_social&utm_source=partner&utm_content=null&utm_term=null&utm_campaign=CONR_JRNLS_LYLT_GL_PJNL_06PJ3_ARTPROMTK" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
@@ -246,6 +250,10 @@ function App() {
                   <p className="text-foreground font-medium">"Despertar: A Sociological Album Suite"</p>
                   <p className="text-muted-foreground text-sm"><em>TRAILS</em> (under review, July 22, 2026)</p>
                 </div>
+                <div className="border-l-2 border-primary/50 pl-6 space-y-1">
+                  <p className="text-foreground font-medium">"Who Designed the Game? Artificial Intelligence and the Production of the Future It Predicts"</p>
+                  <p className="text-muted-foreground text-sm">Under review at <em>Social Epistemology</em></p>
+                </div>
               </div>
             </div>
 
@@ -284,6 +292,14 @@ function App() {
               <h3 className="text-xl font-semibold text-foreground">Recent Essays</h3>
               <div className="space-y-4">
                 <div className="border-l-2 border-primary/50 pl-6">
+                  <p className="text-foreground font-medium">"An AI apocalypse isn’t inevitable. Neither is AI safety."</p>
+                  <p className="text-sm text-muted-foreground"><em>The Washington Post</em>, Letters to the Editor (September 14, 2026)</p>
+                </div>
+                <div className="border-l-2 border-primary/50 pl-6">
+                  <p className="text-foreground font-medium">"What We Owe to Uncertainty"</p>
+                  <p className="text-sm text-muted-foreground"><em>Structure and Biography</em> (March 20, 2026)</p>
+                </div>
+                <div className="border-l-2 border-primary/50 pl-6">
                   <a href="https://deanthall.substack.com/p/read-the-world" target="_blank" rel="noopener noreferrer" className="text-foreground font-medium hover:text-primary transition-colors">
                     "Read the World" <ExternalLink className="w-4 h-4 inline ml-1" />
                   </a>
@@ -317,6 +333,9 @@ function App() {
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8">Teaching</h2>
           <div className="space-y-6 text-lg text-foreground leading-relaxed">
             <p>
+              I currently teach sociology as an Adjunct Professor at National University. My recent teaching includes Sociology 101 and linked community-engagement sections, along with bilingual English-Spanish office hours and scaffolded assignment support.
+            </p>
+            <p>
               My teaching draws on the pedagogies of <strong>Paulo Freire</strong> and <strong> bell hooks</strong>. Education is not information transfer. It is a process of inquiry: developing the capacity to name the world, question one's own formation, and act collectively within the structures that shape our lives.
             </p>
             <p>
@@ -336,8 +355,8 @@ function App() {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8">Curriculum Vitae</h2>
           <div className="space-y-6 text-lg text-foreground leading-relaxed">
-            <div className="space-y-4"><h3 className="text-xl font-semibold text-foreground">Education</h3><p>M.A. Sociology, San Diego State University</p></div>
-            <div className="space-y-4"><h3 className="text-xl font-semibold text-foreground">Professional Appointments</h3><p>2026–2027 San Diego and Imperial Counties Community College Association Regional Fellow, assigned to Palomar College; fellowship housed through San Diego State University.</p></div>
+            <div className="space-y-4"><h3 className="text-xl font-semibold text-foreground">Education</h3><p>M.A. Sociology, San Diego State University (August 2026)</p><p>B.A. Social Sciences, California State University San Marcos (December 2023), with primary study in Psychology and secondary study in Communications and Political Science</p></div>
+            <div className="space-y-4"><h3 className="text-xl font-semibold text-foreground">Professional Appointments</h3><p>Adjunct Professor of Sociology, National University (October 2026–present)</p><p>2026–2027 San Diego and Imperial Counties Community College Association Regional Fellow, assigned to Palomar College; fellowship housed through San Diego State University.</p></div>
             <div className="space-y-4">
               <h3 className="text-xl font-semibold text-foreground">Research Interests</h3>
               <p>Political sociology, sociology of religion, nationalism, power and recognition, social inequality, democratic trust, human–AI sociality, critical pedagogy, and sociology of knowledge</p>
@@ -346,6 +365,18 @@ function App() {
               <h3 className="text-xl font-semibold text-foreground">Theoretical Foundations</h3>
               <p>Antonio Gramsci, Paulo Freire, Pierre Bourdieu, George Herbert Mead, W.E.B. Du Bois, Ida B. Wells, bell hooks, Frantz Fanon, Angela Davis, Loic Wacquant</p>
             </div>
+            <div className="space-y-4">
+              <h3 className="text-xl font-semibold text-foreground">Research Experience</h3>
+              <p>Species Line Research Program; graduate research at San Diego State University; Project Rebound Research Lab study of food insecurity and CalFresh barriers at Hispanic-Serving Institutions.</p>
+            </div>
+            <div className="space-y-4">
+              <h3 className="text-xl font-semibold text-foreground">Presentations &amp; Public Engagement</h3>
+              <p>Presented research at the Pacific Sociological Association Annual Conference, SDSU Student Research Symposium, the Dignified Learning Projects Praxis in Education Student Conference, and Project Rebound Research Lab conferences. Guest lectures have addressed human–AI interaction, design and human capacity, autoethnography, American Sacred Nationalism, and incarceration and LGBTQIA+ experience.</p>
+            </div>
+            <div className="space-y-4">
+              <h3 className="text-xl font-semibold text-foreground">Innovation &amp; Community Technology</h3>
+              <p>Founder and lead developer of Alumbra, CogniMap, and Stagecraft-AI. Research and development interests include multi-agent AI coordination, sociological theory, survey and mixed-methods research, Python, JavaScript, SQL, and human-centered technology.</p>
+            </div>
 
             <div className="mt-8 bg-muted/50 border border-border rounded-lg p-8">
               <div className="flex items-start gap-4">
@@ -353,7 +384,7 @@ function App() {
                 <div className="flex-1 space-y-4">
                   <h3 className="text-2xl font-semibold text-foreground">Full CV</h3>
                   <p className="text-muted-foreground">A complete curriculum vitae is available upon request.</p>
-                  <div className="pt-4"><a href="mailto:dthall@sdsu.edu?subject=CV%20Request" className="inline-block"><Button size="lg" className="text-base px-6 py-4"><Download className="w-5 h-5 mr-2" />Request CV</Button></a></div>
+                  <div className="pt-4"><a href="mailto:dean@deanthall.com?subject=CV%20Request" className="inline-block"><Button size="lg" className="text-base px-6 py-4"><Download className="w-5 h-5 mr-2" />Request CV</Button></a></div>
                 </div>
               </div>
             </div>
@@ -375,7 +406,7 @@ function App() {
               <div className="bg-muted/50 border border-border rounded-lg p-8 space-y-4">
                 <h3 className="text-2xl font-semibold text-foreground">Get in Touch</h3>
                 <p className="text-muted-foreground">For collaboration, speaking, or research inquiries.</p>
-                <div className="pt-4 flex flex-wrap gap-4"><a href="mailto:dthall@sdsu.edu" className="inline-block"><Button size="lg" className="text-lg px-8 py-6">Email Me</Button></a></div>
+                <div className="pt-4 flex flex-wrap gap-4"><a href="mailto:dean@deanthall.com" className="inline-block"><Button size="lg" className="text-lg px-8 py-6">Email Me</Button></a><a href="https://www.linkedin.com/in/deanthallsd" target="_blank" rel="noopener noreferrer" className="inline-block"><Button variant="outline" size="lg" className="text-lg px-8 py-6">LinkedIn</Button></a></div>
               </div>
             </div>
           </div>

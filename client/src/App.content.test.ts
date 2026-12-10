@@ -40,6 +40,19 @@ describe("academic profile content", () => {
     expect(appSource).not.toContain("M.A. Thesis, San Diego State University (2024)");
   });
 
+  it("includes the current CV education, appointment, and research records", () => {
+    expect(appSource).toContain("B.A. Social Sciences, California State University San Marcos (December 2023)");
+    expect(appSource).toContain("Adjunct Professor of Sociology, National University (October 2026–present)");
+    expect(appSource).toContain("Species Line Research Program");
+  });
+
+  it("includes the CV's added publication and public-writing records", () => {
+    expect(appSource).toContain("Serving Hungry College Students: An Investigation into Barriers to CalFresh at a Hispanic-Serving University");
+    expect(appSource).toContain("Who Designed the Game? Artificial Intelligence and the Production of the Future It Predicts");
+    expect(appSource).toContain("An AI apocalypse isn’t inevitable. Neither is AI safety.");
+    expect(appSource).toContain("What We Owe to Uncertainty");
+  });
+
   it("separates current manuscripts from published work using verified statuses", () => {
     expect(appSource).toContain("Current Research / Manuscripts");
     expect(appSource).toContain("Critical Research on Religion");
