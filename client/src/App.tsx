@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronDown, BookOpen, FileText, Download, ExternalLink } from "lucide-react";
 
-const deanHallPhoto = "/manus-storage/dean-hall_3dc2a682.jpeg";
+const deanHallPhoto = "/manus-storage/public/WarmLibraryPortraitofaSmilingMan_7599743a.png";
 
 function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
