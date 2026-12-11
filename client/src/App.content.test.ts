@@ -128,4 +128,17 @@ describe("redesigned academic site", () => {
     expect(appSource).not.toContain("contact-information gate");
     expect(appSource).not.toContain("publication record");
   });
+
+  it("places the three foundational mentors before the academic genealogy", () => {
+    expect(appSource).toContain("Before I Had the Language");
+    expect(appSource).toContain("My intellectual formation did not begin in a university classroom.");
+    expect(contentSource).toContain("Ricardo Núñez");
+    expect(contentSource).toContain("Ángel Bustos");
+    expect(contentSource).toContain("Jim Nelson");
+    expect(contentSource).toContain("Accountability · Care · Transformative Pedagogy");
+    expect(contentSource).toContain("Consistency · Informal Power · Love with Boundaries");
+    expect(contentSource).toContain("Spiritual Principles · Agency · Patience");
+    expect(appSource.indexOf("Before I Had the Language")).toBeLessThan(appSource.indexOf("<Section title=\"Interlocutors\">") );
+    expect(appSource).toContain("Ongoing interlocutors, not an exhaustive canon");
+  });
 });

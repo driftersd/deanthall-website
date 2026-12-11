@@ -1,0 +1,18 @@
+{
+  "routes": [
+    { "path": "/", "title": "Home" },
+    { "path": "/research", "title": "Research" },
+    { "path": "/concepts", "title": "Concepts" },
+    { "path": "/concepts/:slug", "title": "Concept detail" },
+    { "path": "/publications", "title": "Publications" },
+    { "path": "/publications/:slug", "title": "Publication detail" },
+    { "path": "/teaching", "title": "Teaching" },
+    { "path": "/projects", "title": "Projects" },
+    { "path": "/projects/:slug", "title": "Project detail" },
+    { "path": "/public-sociology", "title": "Public Sociology" },
+    { "path": "/store", "title": "The Sociological Imagination Store" },
+    { "path": "/genealogy", "title": "Intellectual Genealogy" },
+    { "path": "/about", "title": "About" },
+    { "path": "/cv", "title": "Curriculum Vitae" }
+  ]
+}

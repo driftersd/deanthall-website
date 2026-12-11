@@ -114,6 +114,53 @@ export const projects = [
   { slug: "intellectual-lineage", title: "Intellectual Lineage Project", type: "Developing research project", purpose: "Expanding access to diverse intellectual traditions", description: "A project connected to CogniMap that makes intellectual genealogy more visible, plural, and open to traditions beyond a narrow canon.", status: "Developing research project", url: "" },
 ] as const;
 
+export type FoundationalMentor = {
+  name: string;
+  themes: string;
+  paragraphs: readonly string[];
+  photo?: string;
+  photoAlt?: string;
+};
+
+export const foundationalMentors: readonly FoundationalMentor[] = [
+  {
+    name: "Ricardo Núñez",
+    themes: "Accountability · Care · Transformative Pedagogy",
+    paragraphs: [
+      "Ricardo was my mentor at CRASH and profoundly influenced the way I subsequently facilitated learning, both as a counselor and as an educator.",
+      "He taught me that the road to hell is not paved with enormous decisions but with the accumulation of seemingly insignificant ones. He also taught me that nobody cares how much you know until they know how much you care.",
+      "On my final day at CRASH in 2012, I was angry about receiving what I believed was an unfair disciplinary consequence. Ricardo listened before asking me to consider how many times my mother had endured consequences not because of her own behavior, but because of mine.",
+      "He then asked me what I wanted to do.",
+      "I realized that I could never sit on that bench long enough to make right what I had done.",
+      "That encounter continues to inform my understanding of accountability, reflexivity and the distinction between punishment and repair. It also informs how I facilitate learning: through questions, lived experience, genuine care and respect for another person’s capacity to arrive at understanding.",
+    ],
+  },
+  {
+    name: "Ángel Bustos",
+    themes: "Consistency · Informal Power · Love with Boundaries",
+    paragraphs: [
+      "Ángel taught me consistency. He also taught me about informal power: how it emerges, how it can be exercised responsibly and what obligations accompany its possession.",
+      "Ángel was the cook at CRASH, but describing him through his occupational title alone would obscure his significance within that community.",
+      "He is among the most genuinely decent people I have known. His honesty is dependable, his affection has boundaries, and his conduct consistently reflects his commitments.",
+      "From Ángel, I learned that influence does not necessarily accompany formal authority and that possessing influence does not entitle us to exercise it without restraint.",
+      "His relationship with me extended well beyond CRASH. He and his wife attended my graduation from California State University San Marcos in 2023.",
+      "His inclusion in this genealogy challenges the assumption that institutional position or academic credentials determine an individual’s intellectual and pedagogical significance.",
+    ],
+  },
+  {
+    name: "Jim Nelson",
+    themes: "Spiritual Principles · Agency · Patience",
+    paragraphs: [
+      "Jim, my sponsor, made concrete something I had encountered for years without fully understanding.",
+      "Whenever he shared his experience, he connected it to a spiritual principle associated with the Twelve Steps. Through his example, I came to understand spirituality as something embodied through practice.",
+      "That understanding subsequently informed my development of The Twelve Steps for the Rest of Us.",
+      "Jim never attempted to make my decisions for me. He asked questions, offered support and trusted that I would arrive at the right decision when the time was right.",
+      "He also taught me that sometimes the appropriate response to uncertainty is restraint. Sometimes we need to sit still, resist the impulse to intervene and allow further understanding to emerge.",
+      "His mentorship continues to inform my understanding of human agency, ethical facilitation and the responsibility that accompanies knowledge and experience.",
+    ],
+  },
+];
+
 export const thinkers = [
   { name: "Paulo Freire", area: "Dialogue, critical consciousness, praxis, humanization" }, { name: "Antonio Gramsci", area: "Hegemony, common sense, cultural and political formation" }, { name: "Karl Marx", area: "Political economy, material conditions, domination" }, { name: "George Herbert Mead", area: "Social formation of the self, reflexivity, role-taking" }, { name: "Pierre Bourdieu", area: "Habitus, symbolic power, reproduction" }, { name: "Ida B. Wells", area: "Counter-knowledge, empirical inquiry, racialized violence" }, { name: "bell hooks", area: "Engaged pedagogy, domination, education as liberation" }, { name: "Michel Foucault", area: "Subject formation, disciplinary power, knowledge" },
 ] as const;
