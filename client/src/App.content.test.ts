@@ -40,9 +40,11 @@ describe("redesigned academic site", () => {
     expect(contentSource).toContain("Public scholarship");
   });
 
-  it("includes the corrected 2026 thesis record and ProQuest link", () => {
+  it("includes the corrected 2026 thesis record and direct PDF link", () => {
     expect(contentSource).toContain("M.A. thesis, August 2026. ProQuest Publication No. 32858364.");
-    expect(contentSource).toContain("https://www.proquest.com/");
+    expect(contentSource).toContain("/manus-storage/public/Dismantling_the_Sacred_Veil_A_988177bc.pdf");
+    expect(contentSource).not.toContain("https://www.proquest.com/");
+    expect(appSource).toContain("Download thesis PDF");
     expect(sitemap).toContain("/publications/dismantling-sacred-veil");
   });
 

@@ -14,7 +14,7 @@ The site does not currently claim that any project is complete, commercially ava
 
 The current records identify the published AI & SOCIETY article, the Springer Nature Behind the Paper feature, the 2026 thesis, and the named manuscripts under review. The electoral-distrust manuscript now identifies *Politics and Religion* as its venue.
 
-The ProQuest entry uses the public ProQuest landing page and publication number 32858364. A direct dissertation record URL would improve the thesis entry if Dean supplies or confirms it.
+The thesis record retains ProQuest Publication No. 32858364 and now links directly to the complete thesis PDF supplied by Dean. A direct ProQuest dissertation record URL was not verified.
 
 The site distinguishes published scholarship, manuscripts under review, thesis research, and public scholarship. Working papers, conference presentations, and pedagogical scholarship do not yet have separate populated entries in the current public collection.
 
