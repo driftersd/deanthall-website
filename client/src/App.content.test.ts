@@ -60,6 +60,8 @@ describe("redesigned academic site", () => {
     expect(contentSource).toContain("The Algorithmic Generalized Other: Extending Mead's Theory of Self");
     expect(contentSource).toContain("From Religious Identity to Perceived Dispossession");
     expect(contentSource).toContain("Who Designed the Game? Artificial Intelligence and the Production of the Future It Predicts");
+    expect(contentSource).toContain("The Governable Interregnum: Adaptive Hegemony and the Algorithmic Domestication of Political Subjects");
+    expect(contentSource).toContain('status: "Under review, second round"');
     expect(contentSource).toContain('category: "Under review"');
     expect(contentSource).not.toContain("When the Worldview Exceeds the Index");
     expect(contentSource).not.toContain("Despertar: A Sociological Album Suite");
