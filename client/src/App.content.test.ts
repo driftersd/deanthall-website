@@ -33,6 +33,14 @@ describe("redesigned academic site", () => {
     expect(contentSource).toContain("Published online August 25, 2026");
   });
 
+  it("records the officially published CalFresh article with its repository citation", () => {
+    expect(contentSource).toContain("Serving Hungry College Students: An Investigation into Barriers to CalFresh at a Hispanic Serving University");
+    expect(contentSource).toContain("Project Rebound Journal: Vol. 1, Article 5");
+    expect(contentSource).toContain("Published December 9, 2026");
+    expect(contentSource).toContain("https://digitalcommons.humboldt.edu/projectrebound/vol1/iss1/5");
+    expect(sitemap).toContain("https://deanthall.com/publications/calfresh-barriers");
+  });
+
   it("distinguishes the Behind the Paper feature from peer-reviewed scholarship", () => {
     expect(contentSource).toContain("Even Solo-Authored Papers Aren’t Really Solo");
     expect(contentSource).toContain("Springer Nature Research Communities, Behind the Paper");
